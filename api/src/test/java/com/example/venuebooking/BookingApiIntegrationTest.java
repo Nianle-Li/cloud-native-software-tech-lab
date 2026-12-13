@@ -1,5 +1,7 @@
 package com.example.venuebooking;
 
+import com.example.venuebooking.api.dto.CreateReservationRequest;
+import com.example.venuebooking.service.ReservationService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -8,14 +10,21 @@ import org.flywaydb.core.api.MigrationVersion;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.actuate.observability.AutoConfigureObservability;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -25,6 +34,7 @@ import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.TimeZone;
@@ -47,8 +57,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
+@AutoConfigureObservability
 @Testcontainers
 class BookingApiIntegrationTest {
 
@@ -73,6 +84,15 @@ class BookingApiIntegrationTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    @Autowired
+    private TestRestTemplate http;
+
+    @Autowired
+    private TransactionTemplate transactionTemplate;
+
+    @Autowired
+    private ReservationService reservationService;
+
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
         registry.add("SPRING_DATASOURCE_URL", POSTGRES::getJdbcUrl);
@@ -83,6 +103,82 @@ class BookingApiIntegrationTest {
     @BeforeEach
     void verifyContainer() {
         assertTrue(POSTGRES.isRunning());
+    }
+
+    @Test
+    void prometheusMeasuresHttpRequestsAndCommittedReservationChanges() throws Exception {
+        long venueId = createVenue(10, "09:00", "18:00");
+        String marker = "lab3-private-label-check";
+        String payload = reservationJson(venueId, futureDate(), "10:00", "11:00", 1, marker);
+        String before = scrapeMetrics();
+
+        CreateReservationRequest rolledBack = objectMapper.readValue(payload, CreateReservationRequest.class);
+        transactionTemplate.executeWithoutResult(transaction -> {
+            reservationService.create(rolledBack);
+            transaction.setRollbackOnly();
+        });
+        assertEquals(metricValue(before, "venue_reservation_creations_total"),
+                metricValue(scrapeMetrics(), "venue_reservation_creations_total"));
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        HttpEntity<String> request = new HttpEntity<>(payload, headers);
+        ResponseEntity<JsonNode> created = http.postForEntity("/api/reservations", request, JsonNode.class);
+        assertEquals(HttpStatus.CREATED, created.getStatusCode());
+        long reservationId = created.getBody().get("id").asLong();
+
+        ResponseEntity<JsonNode> conflict = http.postForEntity("/api/reservations", request, JsonNode.class);
+        assertEquals(HttpStatus.CONFLICT, conflict.getStatusCode());
+        assertEquals("TIME_CONFLICT", conflict.getBody().at("/error/code").asText());
+
+        assertEquals(HttpStatus.OK, http.getForEntity(
+                "/api/venues/{id}?check={marker}", JsonNode.class, venueId, marker).getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, http.getForEntity(
+                "/api/reports/{jobId}", JsonNode.class, marker).getStatusCode());
+        for (int attempt = 0; attempt < 2; attempt++) {
+            ResponseEntity<JsonNode> cancelled = http.postForEntity(
+                    "/api/reservations/{id}/cancel", null, JsonNode.class, reservationId);
+            assertEquals(HttpStatus.OK, cancelled.getStatusCode());
+            assertEquals("CANCELLED", cancelled.getBody().get("status").asText());
+        }
+
+        String after = scrapeMetrics();
+        assertMetricIncrease(before, after, 1, "venue_reservation_creations_total");
+        assertMetricIncrease(before, after, 1, "venue_reservation_conflicts_total", "reason=\"time_conflict\"");
+        assertMetricIncrease(before, after, 1, "venue_reservations_cancelled_total");
+        assertMetricIncrease(before, after, 1, "http_server_requests_seconds_count",
+                "method=\"POST\"", "status=\"201\"", "uri=\"/api/reservations\"");
+        assertMetricIncrease(before, after, 1, "http_server_requests_seconds_count",
+                "method=\"POST\"", "status=\"409\"", "uri=\"/api/reservations\"");
+        assertMetricIncrease(before, after, 2, "http_server_requests_seconds_count",
+                "method=\"POST\"", "status=\"200\"", "uri=\"/api/reservations/{id}/cancel\"");
+        assertMetricIncrease(before, after, 1, "http_server_requests_seconds_count",
+                "method=\"GET\"", "status=\"404\"", "uri=\"/api/reports/{jobId}\"");
+        assertMetricIncrease(before, after, 1, "http_server_requests_seconds_bucket",
+                "method=\"GET\"", "status=\"200\"", "uri=\"/api/venues/{id}\"", "le=\"+Inf\"");
+        assertTrue(metricValue(after, "http_server_requests_seconds_sum",
+                "method=\"GET\"", "status=\"200\"", "uri=\"/api/venues/{id}\"") > 0);
+        assertFalse(after.contains(marker));
+        assertFalse(after.contains("uri=\"/api/venues/" + venueId + "\""));
+        assertFalse(after.contains("uri=\"/api/reservations/" + reservationId + "/cancel\""));
+    }
+
+    private String scrapeMetrics() {
+        ResponseEntity<String> response = http.getForEntity("/actuator/prometheus", String.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        return response.getBody();
+    }
+
+    private static void assertMetricIncrease(String before, String after, double increase, String name, String... labels) {
+        assertEquals(increase, metricValue(after, name, labels) - metricValue(before, name, labels), name);
+    }
+
+    private static double metricValue(String scrape, String name, String... labels) {
+        return scrape.lines()
+                .filter(line -> line.startsWith(name + "{") || line.startsWith(name + " "))
+                .filter(line -> Arrays.stream(labels).allMatch(line::contains))
+                .mapToDouble(line -> Double.parseDouble(line.substring(line.indexOf(' ') + 1)))
+                .sum();
     }
 
     @Test
