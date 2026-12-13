@@ -31,13 +31,16 @@ public class ReservationService {
     private final ReservationRepository reservationRepository;
     private final VenueRepository venueRepository;
     private final Clock businessClock;
+    private final ReservationMetrics metrics;
 
     public ReservationService(ReservationRepository reservationRepository,
                               VenueRepository venueRepository,
-                              Clock businessClock) {
+                              Clock businessClock,
+                              ReservationMetrics metrics) {
         this.reservationRepository = reservationRepository;
         this.venueRepository = venueRepository;
         this.businessClock = businessClock;
+        this.metrics = metrics;
     }
 
     @Transactional(readOnly = true)
@@ -80,6 +83,7 @@ public class ReservationService {
                 ReservationStatus.ACTIVE,
                 request.startTime(),
                 request.endTime()).isEmpty()) {
+            metrics.recordTimeConflict();
             throw new TimeConflictException();
         }
 
@@ -94,6 +98,7 @@ public class ReservationService {
                 ReservationStatus.ACTIVE,
                 databaseTimestamp(),
                 null);
+        metrics.recordCreationAfterCommit();
         return ReservationResponse.from(reservationRepository.save(reservation));
     }
 
@@ -114,6 +119,7 @@ public class ReservationService {
             throw new CancellationClosedException();
         }
         reservation.cancel(cancellationTime);
+        metrics.recordCancellationAfterCommit();
         return ReservationResponse.from(reservationRepository.save(reservation));
     }
 
