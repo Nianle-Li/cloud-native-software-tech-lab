@@ -63,7 +63,7 @@ kubectl --context "$context" -n monitoring get svc
 
 通过 `kubectl -n monitoring port-forward svc/<实际 Prometheus Service> 9090:9090` 本地访问 Prometheus，打开 **Status → Targets**，筛选 `serviceMonitor/monitoring/venue-booking-api/0`。对照 API Deployment 的就绪副本数、Targets 的 distinct `pod` 和 `up=1`。单 Pod 指标可通过 `kubectl -n venue-booking port-forward pod/<实际 API Pod> 18080:8080` 和 `curl http://127.0.0.1:18080/actuator/prometheus` 检查。多副本请求分布从集群内客户端经 `http://api:8080` 建立独立连接来验证。
 
-B 在隔离集群 `kind-venue-lab3-b` 使用 Kubernetes v1.34.11、Helm release `kps`、kube-prometheus-stack 96.2.1 和 Prometheus 3.17.0。API Deployment 为 2/2，两个 Pod 分别在两个 worker 上，Prometheus 目标各为 UP 且 `lastError` 为空。统一团队环境的 Targets 和 Dashboard 数据需由 A/C/B 按同一实际 context 复核。[Targets 截图](evidence/E-02-b-api-targets.png) · [抓取 JSON](evidence/E-03-b-prometheus.json)
+B 在隔离集群 `kind-venue-lab3-b` 使用 Kubernetes v1.34.11、Helm release `kps`、kube-prometheus-stack 96.2.1 和 Prometheus 3.17.0。API Deployment 为 2/2，两个 Pod 分别在两个 worker 上，Prometheus 目标各为 UP 且 `lastError` 为空。团队环境在统一 context 下复核 Targets 和 Dashboard 后，将结果登记在联调文档。[Targets 截图](evidence/E-02-b-api-targets.png) · [抓取 JSON](evidence/E-03-b-prometheus.json) · [团队联调记录](integration.md)
 
 ## 3.5 指标正确性验证
 

@@ -54,7 +54,7 @@ kubectl --context kind-venue-lab2 -n venue-booking-final port-forward service/fr
 
 ## Lab 3：API 指标接入
 
-Lab 3 的 API 采集清单位于 [`k8s/monitoring/`](k8s/monitoring/api-servicemonitor.yaml)，复用 `k8s/base/` 中的 API Service。部署与验证命令、Dashboard 使用的 PromQL 和 B 的隔离集群证据见[报告第三章](docs/lab3/report-b.md)。
+Lab 3 的 API 采集清单位于 [`k8s/monitoring/`](k8s/monitoring/api-servicemonitor.yaml)，复用 `k8s/base/` 中的 API Service。部署与验证命令、Dashboard 使用的 PromQL 和 B 的隔离集群证据见[报告第三章](docs/lab3/report-b.md)。团队部署信息和各成员的成果链接统一登记在 [Lab 3 联调与交付](docs/lab3/integration.md)。
 
 ## Lab 1：归档内容
 
