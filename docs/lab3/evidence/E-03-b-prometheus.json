@@ -325,5 +325,135 @@
         }
       ]
     }
-  ]
+  ],
+  "standard_image_recheck": {
+    "start": "2026-12-13T12:22:49+08:00",
+    "finished": "2026-12-13T12:23:06+08:00",
+    "venue_id": 4,
+    "measured": {
+      "responses": [
+        201,
+        409,
+        200,
+        200
+      ],
+      "conflict_code": "TIME_CONFLICT",
+      "reservation_id": 3,
+      "date": "2026-12-16",
+      "cancelled_at": "2026-12-13T12:22:55.779926+08:00"
+    },
+    "delta": {
+      "created": 1.0,
+      "conflict": 1.0,
+      "cancelled": 1.0,
+      "http_create_201": 1.0,
+      "http_create_409": 1.0,
+      "http_cancel_200": 2.0
+    },
+    "targets": [
+      {
+        "scrapePool": "serviceMonitor/monitoring/venue-booking-api/0",
+        "scrapeUrl": "http://10.244.1.11:8080/actuator/prometheus",
+        "health": "up",
+        "lastError": "",
+        "lastScrape": "2026-12-13T04:23:04.543192296Z",
+        "lastScrapeDuration": 0.038288792,
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "5s",
+        "labels": {
+          "container": "api",
+          "endpoint": "http",
+          "instance": "10.244.1.11:8080",
+          "job": "api",
+          "namespace": "venue-booking",
+          "pod": "api-78b7b9dc65-gfh9n",
+          "service": "api"
+        }
+      },
+      {
+        "scrapePool": "serviceMonitor/monitoring/venue-booking-api/0",
+        "scrapeUrl": "http://10.244.2.6:8080/actuator/prometheus",
+        "health": "up",
+        "lastError": "",
+        "lastScrape": "2026-12-13T04:23:00.069431043Z",
+        "lastScrapeDuration": 0.217990667,
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "5s",
+        "labels": {
+          "container": "api",
+          "endpoint": "http",
+          "instance": "10.244.2.6:8080",
+          "job": "api",
+          "namespace": "venue-booking",
+          "pod": "api-78b7b9dc65-kf7g4",
+          "service": "api"
+        }
+      }
+    ],
+    "histogram_inf_bucket": [
+      {
+        "metric": {
+          "__name__": "http_server_requests_seconds_bucket",
+          "container": "api",
+          "endpoint": "http",
+          "error": "none",
+          "exception": "none",
+          "instance": "10.244.2.6:8080",
+          "job": "api",
+          "le": "+Inf",
+          "method": "GET",
+          "namespace": "venue-booking",
+          "outcome": "SUCCESS",
+          "pod": "api-78b7b9dc65-kf7g4",
+          "service": "api",
+          "status": "200",
+          "uri": "/api/venues/{id}"
+        },
+        "value": [
+          1797135786.651,
+          "7"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "http_server_requests_seconds_bucket",
+          "container": "api",
+          "endpoint": "http",
+          "error": "none",
+          "exception": "none",
+          "instance": "10.244.1.11:8080",
+          "job": "api",
+          "le": "+Inf",
+          "method": "GET",
+          "namespace": "venue-booking",
+          "outcome": "SUCCESS",
+          "pod": "api-78b7b9dc65-gfh9n",
+          "service": "api",
+          "status": "200",
+          "uri": "/api/venues/{id}"
+        },
+        "value": [
+          1797135786.651,
+          "5"
+        ]
+      }
+    ],
+    "build_command": "docker build -t venue-booking-api:lab3-b-20261213-r1 api",
+    "docker_image_id": "sha256:3081c780ca3c0020d560b92d4ea3cf69f668c215cbbb2749085595057a79c9f3",
+    "api_image": "venue-booking-api:lab3-b-20261213-r1",
+    "kubernetes_pods": [
+      {
+        "pod": "api-78b7b9dc65-gfh9n",
+        "node": "venue-lab3-b-worker",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:01eeee7212aa6d7332311221e48d1de2d131c15fb9af49c55138fd59a57a4933",
+        "ready": true
+      },
+      {
+        "pod": "api-78b7b9dc65-kf7g4",
+        "node": "venue-lab3-b-worker2",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:01eeee7212aa6d7332311221e48d1de2d131c15fb9af49c55138fd59a57a4933",
+        "ready": true
+      }
+    ]
+  }
 }

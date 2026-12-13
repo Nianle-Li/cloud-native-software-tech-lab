@@ -20,6 +20,8 @@ HTTP 指标接入提交为 `8b0f2d5`，业务计数与回归提交为 `2ca7d6c`�
 
 三个 Counter 在每个 API 进程启动时从零开始。趋势图先对各时间序列计算 `rate()` 或 `increase()`，再跨 Pod 聚合。历史预约和短暂进程在两次抓取之间发生的事件应从数据库或日志核对。报告 Job 和 CronJob 的执行结果沿用 kube-state-metrics 的 Kubernetes 工作负载指标。
 
+首次抓取测试发现 Prometheus 客户端会处理保留的 `_created` 后缀。创建计数改用 `venue.reservation.creations` 注册，抓取和查询均验证了导出名 `venue_reservation_creations_total`。
+
 ## 3.3 指标目录
 
 | 指标 | 来源及类型 | 主要标签 | 用途 |
@@ -31,7 +33,7 @@ HTTP 指标接入提交为 `8b0f2d5`，业务计数与回归提交为 `2ca7d6c`�
 | `venue_reservation_conflicts_total` | Micrometer Counter | `reason` | 单独统计预约时段冲突 |
 | `up` | Prometheus Gauge | `namespace`、`service`、`pod`、`instance` | 核对每个 API Pod 的抓取状态 |
 
-ServiceMonitor 为抓取结果附加 Kubernetes 目标标签。应用端的 `pod` 和 `namespace` 与 Prometheus 采集时的目标元数据关联。
+抓取结果中的 `pod`、`namespace`、`service` 等目标标签来自 Kubernetes 服务发现。
 
 ## 3.4 ServiceMonitor 和部署
 
@@ -42,7 +44,7 @@ Lab 3 的应用采集 YAML 位于 [k8s/monitoring](../../k8s/monitoring/api-serv
 ```sh
 context=kind-venue-lab3
 namespace=venue-booking
-image=venue-booking-api:lab3-b-20261213
+image=venue-booking-api:lab3-b-20261213-r1
 
 docker build -t "$image" api
 kind load docker-image "$image" --name venue-lab3
@@ -81,6 +83,8 @@ B 在隔离集群 `kind-venue-lab3-b` 使用 Kubernetes v1.34.11、Helm release 
 | 报告回归 | 同一镜像启动的 `venue-report-lab3-b-20261213` Job 完成 1/1，经报告 API 查询为 `MANUAL / SUCCEEDED`。 |
 
 计数截图使用 `@ 1797134630` 固定至北京时间 12:03:50。201 和 409 各累计 2 次，分别包含预热的一次与正式核对的一次。HTTP 与业务计数的速率会受首次出现时间和抓取对齐影响，核对实际事件数使用请求前后的累计值差。[201/409 查询截图](evidence/E-03-b-http-counts.png)
+
+同日 12:22:49–12:23:06，对仓库 Dockerfile 从源码构建的 `venue-booking-api:lab3-b-20261213-r1` 单独复验。隔离集群滚动更新中出现探针超时，顺序启动首个副本后恢复至 2/2。两个新 Pod 均为 UP，预约 #3 的 HTTP 响应与计数增量再次匹配，并查询到场地详情接口的耗时直方图。[最终镜像、Pod 和复验结果](evidence/E-03-b-prometheus.json)
 
 后端使用 PostgreSQL Testcontainers 跑完 22 项测试。新增用例从真实内嵌 Tomcat 抓取指标，核对事务回滚、HTTP 计数与耗时桶、路径模板，以及查询参数、Job ID 和预约文本的测试标记没有进入指标正文。[后端测试摘要](evidence/E-03-b-backend-test-summary.txt)
 
