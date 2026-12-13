@@ -1,0 +1,329 @@
+{
+  "context": "kind-venue-lab3-b",
+  "namespace": "venue-booking",
+  "monitoring_namespace": "monitoring",
+  "helm_release": "kps",
+  "chart": "kube-prometheus-stack 96.2.1",
+  "prometheus_version": "3.17.0",
+  "api_source_commit": "2ca7d6c",
+  "servicemonitor_commit": "e645c14",
+  "api_image": "venue-booking-api:lab3-b-20261213-local",
+  "runtime_image_id": "docker.io/library/import-2026-12-13@sha256:bb46f4392c860126802f29c8c539870d73cd06294165d7fda89b2b80cc659346",
+  "client": "venue-booking/lab3-b-client (python:3.12-alpine), one HTTP connection per request",
+  "api_service": "http://api:8080",
+  "prometheus_service": "http://kps-kube-prometheus-stack-prometheus.monitoring:9090",
+  "request_time_zone": "Asia/Shanghai",
+  "manual_report_job": {
+    "job_id": "venue-report-lab3-b-20261213",
+    "source": "MANUAL",
+    "status": "SUCCEEDED",
+    "generated_at": "2026-12-13T12:03:30.303799+08:00",
+    "kubernetes_job_completions": "1/1"
+  },
+  "start": "2026-12-13T12:02:33+08:00",
+  "before": {
+    "time": "2026-12-13T12:03:09+08:00",
+    "counters": {
+      "created": 1.0,
+      "conflict": 1.0,
+      "cancelled": 1.0,
+      "http_create_201": 1.0,
+      "http_create_409": 1.0,
+      "http_cancel_200": 2.0
+    }
+  },
+  "measured_request_time": "2026-12-13T12:03:09+08:00",
+  "after": {
+    "time": "2026-12-13T12:03:50+08:00",
+    "counters": {
+      "created": 2.0,
+      "conflict": 2.0,
+      "cancelled": 2.0,
+      "http_create_201": 2.0,
+      "http_create_409": 2.0,
+      "http_cancel_200": 4.0
+    }
+  },
+  "finished": "2026-12-13T12:03:50+08:00",
+  "venue_id": 4,
+  "warmup": {
+    "responses": [
+      201,
+      409,
+      200,
+      200
+    ],
+    "conflict_code": "TIME_CONFLICT",
+    "reservation_id": 1,
+    "date": "2026-12-14",
+    "cancelled_at": "2026-12-13T12:02:36.342922+08:00"
+  },
+  "measured": {
+    "responses": [
+      201,
+      409,
+      200,
+      200
+    ],
+    "conflict_code": "TIME_CONFLICT",
+    "reservation_id": 2,
+    "date": "2026-12-15",
+    "cancelled_at": "2026-12-13T12:03:09.343048+08:00"
+  },
+  "delta": {
+    "created": 1.0,
+    "conflict": 1.0,
+    "cancelled": 1.0,
+    "http_create_201": 1.0,
+    "http_create_409": 1.0,
+    "http_cancel_200": 2.0
+  },
+  "service_instance_responses": {
+    "api-558c4bb77f-kc7zz": 12,
+    "api-558c4bb77f-kzshj": 20
+  },
+  "targets": [
+    {
+      "scrapePool": "serviceMonitor/monitoring/venue-booking-api/0",
+      "scrapeUrl": "http://10.244.1.8:8080/actuator/prometheus",
+      "health": "up",
+      "lastError": "",
+      "lastScrape": "2026-12-13T04:03:46.664585763Z",
+      "lastScrapeDuration": 0.179930458,
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "5s",
+      "labels": {
+        "container": "api",
+        "endpoint": "http",
+        "instance": "10.244.1.8:8080",
+        "job": "api",
+        "namespace": "venue-booking",
+        "pod": "api-558c4bb77f-kc7zz",
+        "service": "api"
+      }
+    },
+    {
+      "scrapePool": "serviceMonitor/monitoring/venue-booking-api/0",
+      "scrapeUrl": "http://10.244.2.5:8080/actuator/prometheus",
+      "health": "up",
+      "lastError": "",
+      "lastScrape": "2026-12-13T04:03:38.244730884Z",
+      "lastScrapeDuration": 0.15809025,
+      "scrapeInterval": "15s",
+      "scrapeTimeout": "5s",
+      "labels": {
+        "container": "api",
+        "endpoint": "http",
+        "instance": "10.244.2.5:8080",
+        "job": "api",
+        "namespace": "venue-booking",
+        "pod": "api-558c4bb77f-kzshj",
+        "service": "api"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "name": "抓取状态，按 Pod",
+      "expression": "up{namespace=\"venue-booking\",service=\"api\",endpoint=\"http\"}",
+      "samples": [
+        {
+          "metric": {
+            "__name__": "up",
+            "container": "api",
+            "endpoint": "http",
+            "instance": "10.244.2.5:8080",
+            "job": "api",
+            "namespace": "venue-booking",
+            "pod": "api-558c4bb77f-kzshj",
+            "service": "api"
+          },
+          "value": [
+            1797134630.092,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "container": "api",
+            "endpoint": "http",
+            "instance": "10.244.1.8:8080",
+            "job": "api",
+            "namespace": "venue-booking",
+            "pod": "api-558c4bb77f-kc7zz",
+            "service": "api"
+          },
+          "value": [
+            1797134630.092,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "每秒请求数，按接口、方法、状态码",
+      "expression": "sum by (uri, method, status) (\n  rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])\n)",
+      "samples": [
+        {
+          "metric": {
+            "method": "GET",
+            "status": "200",
+            "uri": "/api/instance"
+          },
+          "value": [
+            1797134630.093,
+            "0.06725957290746329"
+          ]
+        },
+        {
+          "metric": {
+            "method": "GET",
+            "status": "200",
+            "uri": "/api/venues/{id}"
+          },
+          "value": [
+            1797134630.093,
+            "0.06819533121065119"
+          ]
+        },
+        {
+          "metric": {
+            "method": "POST",
+            "status": "409",
+            "uri": "/api/reservations"
+          },
+          "value": [
+            1797134630.093,
+            "0.004408420435538811"
+          ]
+        },
+        {
+          "metric": {
+            "method": "POST",
+            "status": "200",
+            "uri": "/api/reservations/{id}/cancel"
+          },
+          "value": [
+            1797134630.093,
+            "0.008348961719483666"
+          ]
+        },
+        {
+          "metric": {
+            "method": "POST",
+            "status": "201",
+            "uri": "/api/reservations"
+          },
+          "value": [
+            1797134630.093,
+            "0.003940541283944854"
+          ]
+        },
+        {
+          "metric": {
+            "method": "POST",
+            "status": "201",
+            "uri": "/api/venues"
+          },
+          "value": [
+            1797134630.093,
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "每秒请求数，按 Pod",
+      "expression": "sum by (pod) (\n  rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])\n)",
+      "samples": [
+        {
+          "metric": {
+            "pod": "api-558c4bb77f-kzshj"
+          },
+          "value": [
+            1797134630.095,
+            "0.0969876945560427"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "api-558c4bb77f-kc7zz"
+          },
+          "value": [
+            1797134630.095,
+            "0.0551691338678936"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HTTP 409 与 5xx，按路径和状态码",
+      "expression": "sum by (uri, status) (\n  rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\",status=~\"409|5..\"}[5m])\n)",
+      "samples": [
+        {
+          "metric": {
+            "status": "409",
+            "uri": "/api/reservations"
+          },
+          "value": [
+            1797134630.098,
+            "0.0044086982735148175"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "预约时段冲突速率",
+      "expression": "sum(rate(venue_reservation_conflicts_total{namespace=\"venue-booking\",service=\"api\",reason=\"time_conflict\"}[5m]))",
+      "samples": [
+        {
+          "metric": {},
+          "value": [
+            1797134630.099,
+            "0.007720627130924916"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5xx 请求比例",
+      "expression": "(\n  sum(rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\",status=~\"5..\"}[5m]))\n  or\n  0 * sum(rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m]))\n)\n/\n(\n  sum(rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])) > 0\n)",
+      "samples": [
+        {
+          "metric": {},
+          "value": [
+            1797134630.101,
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "平均响应时间，秒",
+      "expression": "sum(rate(http_server_requests_seconds_sum{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m]))\n/\n(\n  sum(rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])) > 0\n)",
+      "samples": [
+        {
+          "metric": {},
+          "value": [
+            1797134630.102,
+            "0.0184036824707194"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "P95 响应时间，秒",
+      "expression": "histogram_quantile(\n  0.95,\n  sum by (le) (\n    rate(http_server_requests_seconds_bucket{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])\n  )\n)",
+      "samples": [
+        {
+          "metric": {},
+          "value": [
+            1797134630.103,
+            "0.11833713619884531"
+          ]
+        }
+      ]
+    }
+  ]
+}

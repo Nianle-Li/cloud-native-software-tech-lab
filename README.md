@@ -52,6 +52,10 @@ kubectl --context kind-venue-lab2 -n venue-booking-final port-forward service/fr
 
 验收人员从仓库根目录开始，先阅读 [`docs/lab2-report.md`](docs/lab2-report.md) 了解系统设计，再按 [`k8s/final/README.md`](k8s/final/README.md) 核对目标 context、镜像和资源状态，并通过端口转发查看固定展示数据。最后依据 [`docs/lab2/acceptance.md`](docs/lab2/acceptance.md) 逐项核对原始证据；报告的页面、API 响应和日志应按 context、命名空间及 Job ID 对应，其他资源按其 context、节点、Pod 和 PVC 标识对应。
 
+## Lab 3：API 指标接入
+
+Lab 3 的 API 采集清单位于 [`k8s/monitoring/`](k8s/monitoring/api-servicemonitor.yaml)，复用 `k8s/base/` 中的 API Service。部署与验证命令、Dashboard 使用的 PromQL 和 B 的隔离集群证据见[报告第三章](docs/lab3/report-b.md)。
+
 ## Lab 1：归档内容
 
 Lab 1 为 Docker Compose 版本，报告位于 [`docs/lab1-report.md`](docs/lab1-report.md)，其截图和验收材料位于 [`docs/lab1/`](docs/lab1/)。如需复现，在仓库根目录首次将 `.env.example` 复制为 `.env`，设置 `POSTGRES_PASSWORD`，然后执行：
