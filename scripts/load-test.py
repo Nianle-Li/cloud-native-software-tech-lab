@@ -5,13 +5,14 @@ import argparse
 import json
 import sys
 import time
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
 
 
-BUSINESS_ZONE = ZoneInfo("Asia/Shanghai")
+# The application's business clock is Asia/Shanghai (UTC+08:00, without DST).
+# A fixed offset also works in minimal Python containers without tzdata.
+BUSINESS_ZONE = timezone(timedelta(hours=8))
 
 
 def request(base_url, method, path, body=None, timeout=5):
@@ -51,17 +52,27 @@ def run(args):
     deadline = start + args.duration
     next_request = start
     counts = {"venues_200": 0, "reservations_200": 0, "created_201": 0,
-              "conflict_409": 0, "cancelled_200": 0}
+              "conflict_409": 0, "cancelled_200": 0, "read_failures": 0}
     cycle = 0
     try:
         while time.monotonic() < deadline:
             for path, key in (("/api/venues", "venues_200"),
                               ("/api/reservations", "reservations_200")):
-                status, body = request(args.base_url, "GET", path, timeout=args.timeout)
+                try:
+                    status, body = request(args.base_url, "GET", path, timeout=args.timeout)
+                except (URLError, ValueError):
+                    if args.phase != "fault":
+                        raise
+                    counts["read_failures"] += 1
+                    continue
+                if args.phase == "fault" and status != 200:
+                    counts["read_failures"] += 1
+                    counts[f"http_{status}"] = counts.get(f"http_{status}", 0) + 1
+                    continue
                 require(status, body, 200, path)
                 counts[key] += 1
             cycle += 1
-            if cycle % args.write_every == 0:
+            if args.phase != "fault" and cycle % args.write_every == 0:
                 payload = {"venue_id": args.venue_id, "booked_by": "lab3-load-test",
                            "reservation_date": args.reservation_date.isoformat(),
                            "start_time": args.start, "end_time": args.end,
@@ -95,7 +106,8 @@ def run(args):
                           "target": args.base_url, "venue_id": args.venue_id,
                           "reservation_date": args.reservation_date.isoformat(),
                           "window": [args.start, args.end],
-                          "interval_seconds": args.interval, "write_every": args.write_every,
+                          "phase": args.phase, "interval_seconds": args.interval,
+                          "write_every": args.write_every,
                           "cycles": cycle, "counts": counts}, ensure_ascii=False))
 
 
@@ -110,6 +122,8 @@ def parse_args(argv=None):
     parser.add_argument("--interval", type=float, default=2, help="seconds per cycle; default 2")
     parser.add_argument("--write-every", type=int, default=5, help="one create/conflict/cancel per N cycles")
     parser.add_argument("--timeout", type=float, default=5, help="HTTP timeout in seconds")
+    parser.add_argument("--phase", choices=("normal", "high", "fault"), default="normal",
+                        help="label recorded in the JSON summary")
     args = parser.parse_args(argv)
     args.base_url = args.base_url.rstrip("/")
     if not args.base_url.startswith(("http://", "https://")) or args.venue_id <= 0:
