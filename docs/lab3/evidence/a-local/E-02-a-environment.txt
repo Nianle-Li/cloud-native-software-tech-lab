@@ -1,4 +1,4 @@
-﻿captured_at=2026-12-14T17:16:54.8251416+08:00 context=kind-venue-lab2-a === kubectl version ===
+captured_at=2026-12-14T17:16:54.8251416+08:00 context=kind-venue-lab2-a === kubectl version ===
 Client Version: v1.34.1
 Kustomize Version: v5.7.1
 Server Version: v1.34.11
@@ -16,7 +16,7 @@ Architecture=x86_64 CPUs=22 MemoryBytes=16561905664
 v4.3.3+gcd79a89
 === helm release ===
 NAME	NAMESPACE 	REVISION	UPDATED                              	STATUS  	CHART                       	APP VERSION
-kps 	monitoring	7       	2026-12-14 17:02:37.5754598 +0800 CST	deployed	kube-prometheus-stack-96.2.1	v0.95.2    
+kps 	monitoring	7       	2026-12-14 17:02:37.5754598 +0800 CST	deployed	kube-prometheus-stack-96.2.1	v0.95.2
 === monitoring pods ===
 NAME                                                  READY   STATUS    RESTARTS   AGE   IP            NODE                         NOMINATED NODE   READINESS GATES
 kps-grafana-56fffbcb86-h2dvh                          3/3     Running   0          14m   10.244.2.18   venue-lab2-a-worker          <none>           <none>
