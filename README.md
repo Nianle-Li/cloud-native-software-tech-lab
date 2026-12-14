@@ -52,7 +52,7 @@ kubectl --context kind-venue-lab2 -n venue-booking-final port-forward service/fr
 
 验收人员从仓库根目录开始，先阅读 [`docs/lab2-report.md`](docs/lab2-report.md) 了解系统设计，再按 [`k8s/final/README.md`](k8s/final/README.md) 核对目标 context、镜像和资源状态，并通过端口转发查看固定展示数据。最后依据 [`docs/lab2/acceptance.md`](docs/lab2/acceptance.md) 逐项核对原始证据；报告的页面、API 响应和日志应按 context、命名空间及 Job ID 对应，其他资源按其 context、节点、Pod 和 PVC 标识对应。
 
-## Lab 3：API 指标接入
+## Lab 3：可观测性
 
 Lab 3 的 API 采集清单位于 [`k8s/monitoring/`](k8s/monitoring/api-servicemonitor.yaml)，复用 `k8s/base/` 中的 API Service。部署与验证命令、Dashboard 使用的 PromQL 和 B 的隔离集群证据见[报告第三章](docs/lab3/report-b.md)。团队部署信息和各成员的成果链接统一登记在 [Lab 3 联调与交付](docs/lab3/integration.md)。
 
@@ -80,3 +80,5 @@ docker compose ps
 | `frontend/` | 前端页面、测试和 Nginx 配置 |
 | `api/` | Spring Boot API、报告程序、迁移和测试 |
 | `docs/lab1-report.md`、`docs/lab1/` | Lab 1 归档报告及其材料 |
+
+团队监控栈安装、指标镜像部署、访问、Dashboard 导入与复现步骤见 [监控环境说明](observability/README.md)；C 的环境实测、工作负载实验 B、架构及证据见 [C 的报告章节](docs/lab3/report-c.md)。A 的完整实验 A/C 仍需在团队环境执行，不能将 C 的短时冒烟当作正式负载实验。

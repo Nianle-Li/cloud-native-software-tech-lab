@@ -1,0 +1,2 @@
+job.batch/venue-report-manual-lab3-c-20261214 created
+job_id=venue-report-manual-lab3-c-20261214

@@ -1,0 +1,105 @@
+{
+  "captured_at": "2026-12-14T10:37:32.855144+08:00",
+  "counts": {
+    "{\"instance_id\": \"api-7cc5874757-6bqm4\"}": 20,
+    "{\"instance_id\": \"api-7cc5874757-9r66k\"}": 12
+  },
+  "requests": [
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-9r66k"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    },
+    {
+      "instance_id": "api-7cc5874757-6bqm4"
+    }
+  ]
+}

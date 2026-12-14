@@ -1,0 +1,1777 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"api\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"api\",\"namespace\":\"venue-booking\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app.kubernetes.io/component\":\"api\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"api\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"SPRING_DATASOURCE_URL\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SPRING_DATASOURCE_URL\",\"name\":\"venue-config\"}}},{\"name\":\"SPRING_DATASOURCE_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_USER\",\"name\":\"venue-db-credentials\"}}},{\"name\":\"SPRING_DATASOURCE_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_PASSWORD\",\"name\":\"venue-db-credentials\"}}},{\"name\":\"POD_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.name\"}}}],\"image\":\"venue-booking-api:lab2-20261113\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/actuator/health/liveness\",\"port\":\"http\"},\"periodSeconds\":10},\"name\":\"api\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\"}],\"readinessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/actuator/health/readiness\",\"port\":\"http\"},\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"256Mi\"}},\"startupProbe\":{\"failureThreshold\":30,\"httpGet\":{\"path\":\"/actuator/health/liveness\",\"port\":\"http\"},\"periodSeconds\":5}}]}}}}\n"
+                },
+                "creationTimestamp": "2026-11-16T03:35:03Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "api",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "api",
+                "namespace": "venue-booking",
+                "resourceVersion": "774705",
+                "uid": "d76b177b-d92b-4b79-9825-9465dd82986d"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 2,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/component": "api",
+                        "app.kubernetes.io/name": "venue-booking"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": "25%",
+                        "maxUnavailable": "25%"
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "api",
+                            "app.kubernetes.io/name": "venue-booking"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "SPRING_DATASOURCE_URL",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "SPRING_DATASOURCE_URL",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_USER",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_PASSWORD",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "POD_NAME",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.name"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "venue-booking-api:lab2-20261113",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/actuator/health/liveness",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "name": "api",
+                                "ports": [
+                                    {
+                                        "containerPort": 8080,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/actuator/health/readiness",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "256Mi"
+                                    }
+                                },
+                                "startupProbe": {
+                                    "failureThreshold": 30,
+                                    "httpGet": {
+                                        "path": "/actuator/health/liveness",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 2,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-16T03:35:03Z",
+                        "lastUpdateTime": "2026-11-16T03:35:34Z",
+                        "message": "ReplicaSet \"api-d866875dd\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-07T10:00:28Z",
+                        "lastUpdateTime": "2026-12-07T10:00:28Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 2,
+                "replicas": 2,
+                "updatedReplicas": 2
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"frontend\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"frontend\",\"namespace\":\"venue-booking\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app.kubernetes.io/component\":\"frontend\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"frontend\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"image\":\"venue-booking-frontend:lab2-eda8edd\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/\",\"port\":\"http\"},\"periodSeconds\":10,\"timeoutSeconds\":2},\"name\":\"frontend\",\"ports\":[{\"containerPort\":80,\"name\":\"http\"}],\"readinessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/\",\"port\":\"http\"},\"periodSeconds\":5,\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"25m\",\"memory\":\"64Mi\"}},\"startupProbe\":{\"failureThreshold\":12,\"httpGet\":{\"path\":\"/\",\"port\":\"http\"},\"periodSeconds\":5,\"timeoutSeconds\":2},\"volumeMounts\":[{\"mountPath\":\"/etc/nginx/conf.d\",\"name\":\"nginx-config\",\"readOnly\":true}]}],\"volumes\":[{\"configMap\":{\"items\":[{\"key\":\"default.conf\",\"path\":\"default.conf\"}],\"name\":\"frontend-nginx\"},\"name\":\"nginx-config\"}]}}}}\n"
+                },
+                "creationTimestamp": "2026-11-16T04:27:47Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "frontend",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "frontend",
+                "namespace": "venue-booking",
+                "resourceVersion": "774597",
+                "uid": "fbdf2468-8c87-46e3-b2ef-018e9d7eae28"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/component": "frontend",
+                        "app.kubernetes.io/name": "venue-booking"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": "25%",
+                        "maxUnavailable": "25%"
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "frontend",
+                            "app.kubernetes.io/name": "venue-booking"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "image": "venue-booking-frontend:lab2-eda8edd",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "name": "frontend",
+                                "ports": [
+                                    {
+                                        "containerPort": 80,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "250m",
+                                        "memory": "256Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "25m",
+                                        "memory": "64Mi"
+                                    }
+                                },
+                                "startupProbe": {
+                                    "failureThreshold": 12,
+                                    "httpGet": {
+                                        "path": "/",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 2
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/etc/nginx/conf.d",
+                                        "name": "nginx-config",
+                                        "readOnly": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "items": [
+                                        {
+                                            "key": "default.conf",
+                                            "path": "default.conf"
+                                        }
+                                    ],
+                                    "name": "frontend-nginx"
+                                },
+                                "name": "nginx-config"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-16T04:27:47Z",
+                        "lastUpdateTime": "2026-11-16T04:27:53Z",
+                        "message": "ReplicaSet \"frontend-5dbcc7f84\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    },
+                    {
+                        "lastTransitionTime": "2026-12-07T09:59:52Z",
+                        "lastUpdateTime": "2026-12-07T09:59:52Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"StatefulSet\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"database\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"database\",\"namespace\":\"venue-booking\"},\"spec\":{\"persistentVolumeClaimRetentionPolicy\":{\"whenDeleted\":\"Retain\",\"whenScaled\":\"Retain\"},\"replicas\":1,\"selector\":{\"matchLabels\":{\"app.kubernetes.io/component\":\"database\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"serviceName\":\"database-headless\",\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"database\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"POSTGRES_DB\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"POSTGRES_DB\",\"name\":\"venue-config\"}}},{\"name\":\"PGDATA\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"PGDATA\",\"name\":\"venue-config\"}}},{\"name\":\"POSTGRES_USER\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_USER\",\"name\":\"venue-db-credentials\"}}},{\"name\":\"POSTGRES_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_PASSWORD\",\"name\":\"venue-db-credentials\"}}}],\"image\":\"postgres:16.15-bookworm\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"exec\":{\"command\":[\"sh\",\"-ec\",\"pg_isready -h 127.0.0.1 -U \\\"$POSTGRES_USER\\\" -d \\\"$POSTGRES_DB\\\"\"]},\"failureThreshold\":6,\"periodSeconds\":10,\"timeoutSeconds\":3},\"name\":\"database\",\"ports\":[{\"containerPort\":5432,\"name\":\"postgres\"}],\"readinessProbe\":{\"exec\":{\"command\":[\"sh\",\"-ec\",\"pg_isready -h 127.0.0.1 -U \\\"$POSTGRES_USER\\\" -d \\\"$POSTGRES_DB\\\"\"]},\"failureThreshold\":3,\"periodSeconds\":5,\"timeoutSeconds\":3},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"startupProbe\":{\"exec\":{\"command\":[\"sh\",\"-ec\",\"pg_isready -h 127.0.0.1 -U \\\"$POSTGRES_USER\\\" -d \\\"$POSTGRES_DB\\\"\"]},\"failureThreshold\":30,\"periodSeconds\":5,\"timeoutSeconds\":3},\"volumeMounts\":[{\"mountPath\":\"/var/lib/postgresql/data\",\"name\":\"postgres-data\"}]}],\"terminationGracePeriodSeconds\":30}},\"volumeClaimTemplates\":[{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"database\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"postgres-data\"},\"spec\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"1Gi\"}},\"storageClassName\":\"standard\"}}]}}\n"
+                },
+                "creationTimestamp": "2026-11-15T09:00:11Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "database",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "database",
+                "namespace": "venue-booking",
+                "resourceVersion": "131202",
+                "uid": "95091eca-c10d-4165-9b07-3b0dc177b842"
+            },
+            "spec": {
+                "persistentVolumeClaimRetentionPolicy": {
+                    "whenDeleted": "Retain",
+                    "whenScaled": "Retain"
+                },
+                "podManagementPolicy": "OrderedReady",
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/component": "database",
+                        "app.kubernetes.io/name": "venue-booking"
+                    }
+                },
+                "serviceName": "database-headless",
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "database",
+                            "app.kubernetes.io/name": "venue-booking"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "POSTGRES_DB",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "POSTGRES_DB",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "PGDATA",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "PGDATA",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "POSTGRES_USER",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_USER",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "POSTGRES_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_PASSWORD",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "postgres:16.15-bookworm",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "sh",
+                                            "-ec",
+                                            "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""
+                                        ]
+                                    },
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "name": "database",
+                                "ports": [
+                                    {
+                                        "containerPort": 5432,
+                                        "name": "postgres",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "sh",
+                                            "-ec",
+                                            "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "startupProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "sh",
+                                            "-ec",
+                                            "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""
+                                        ]
+                                    },
+                                    "failureThreshold": 30,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/var/lib/postgresql/data",
+                                        "name": "postgres-data"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "volumeClaimTemplates": [
+                    {
+                        "apiVersion": "v1",
+                        "kind": "PersistentVolumeClaim",
+                        "metadata": {
+                            "labels": {
+                                "app.kubernetes.io/component": "database",
+                                "app.kubernetes.io/name": "venue-booking"
+                            },
+                            "name": "postgres-data"
+                        },
+                        "spec": {
+                            "accessModes": [
+                                "ReadWriteOnce"
+                            ],
+                            "resources": {
+                                "requests": {
+                                    "storage": "1Gi"
+                                }
+                            },
+                            "storageClassName": "standard",
+                            "volumeMode": "Filesystem"
+                        },
+                        "status": {
+                            "phase": "Pending"
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "availableReplicas": 1,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "database-f74bb59bf",
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updateRevision": "database-f74bb59bf",
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "DaemonSet",
+            "metadata": {
+                "annotations": {
+                    "deprecated.daemonset.template.generation": "2",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"DaemonSet\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"node-check\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"node-check\",\"namespace\":\"venue-booking\"},\"spec\":{\"selector\":{\"matchLabels\":{\"app.kubernetes.io/component\":\"node-check\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"node-check\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"NODE_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"spec.nodeName\"}}},{\"name\":\"HOST_IP\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"status.hostIP\"}}}],\"image\":\"venue-booking-node-check:lab2-20261116-01\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"node-check\",\"readinessProbe\":{\"exec\":{\"command\":[\"sh\",\"-c\",\"nslookup kubernetes.default.svc.cluster.local \\u003e/dev/null 2\\u003e\\u00261\"]},\"failureThreshold\":2,\"periodSeconds\":10,\"timeoutSeconds\":3},\"resources\":{\"limits\":{\"cpu\":\"100m\",\"memory\":\"64Mi\"},\"requests\":{\"cpu\":\"10m\",\"memory\":\"16Mi\"}}}],\"terminationGracePeriodSeconds\":5}}}}\n"
+                },
+                "creationTimestamp": "2026-11-16T04:25:21Z",
+                "generation": 2,
+                "labels": {
+                    "app.kubernetes.io/component": "node-check",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "node-check",
+                "namespace": "venue-booking",
+                "resourceVersion": "774589",
+                "uid": "1195bfde-73c2-479c-9b4a-6b93dc48c379"
+            },
+            "spec": {
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/component": "node-check",
+                        "app.kubernetes.io/name": "venue-booking"
+                    }
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "node-check",
+                            "app.kubernetes.io/name": "venue-booking"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "NODE_NAME",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "spec.nodeName"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "HOST_IP",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "status.hostIP"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "venue-booking-node-check:lab2-20261116-01",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "node-check",
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "sh",
+                                            "-c",
+                                            "nslookup kubernetes.default.svc.cluster.local \u003e/dev/null 2\u003e\u00261"
+                                        ]
+                                    },
+                                    "failureThreshold": 2,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "100m",
+                                        "memory": "64Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "10m",
+                                        "memory": "16Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 5
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 0,
+                        "maxUnavailable": 1
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "currentNumberScheduled": 2,
+                "desiredNumberScheduled": 2,
+                "numberAvailable": 2,
+                "numberMisscheduled": 0,
+                "numberReady": 2,
+                "observedGeneration": 2,
+                "updatedNumberScheduled": 2
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "CronJob",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"CronJob\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"venue-report-daily\",\"namespace\":\"venue-booking\"},\"spec\":{\"concurrencyPolicy\":\"Forbid\",\"failedJobsHistoryLimit\":2,\"jobTemplate\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"activeDeadlineSeconds\":1800,\"backoffLimit\":1,\"completions\":1,\"parallelism\":1,\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"--spring.main.web-application-type=none\",\"--report.run=true\"],\"env\":[{\"name\":\"REPORT_JOB_ID\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.labels['batch.kubernetes.io/job-name']\"}}},{\"name\":\"REPORT_SOURCE\",\"value\":\"SCHEDULED\"},{\"name\":\"REPORT_WINDOW_MODE\",\"value\":\"PREVIOUS_DAY\"},{\"name\":\"SPRING_DATASOURCE_URL\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SPRING_DATASOURCE_URL\",\"name\":\"venue-config\"}}},{\"name\":\"SPRING_DATASOURCE_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_USER\",\"name\":\"venue-db-credentials\"}}},{\"name\":\"SPRING_DATASOURCE_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_PASSWORD\",\"name\":\"venue-db-credentials\"}}}],\"image\":\"venue-booking-api:lab2-20261113\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"report\",\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"256Mi\"}}}],\"restartPolicy\":\"Never\"}}}},\"schedule\":\"10 0 * * *\",\"startingDeadlineSeconds\":600,\"successfulJobsHistoryLimit\":3,\"timeZone\":\"Asia/Shanghai\"}}\n"
+                },
+                "creationTimestamp": "2026-11-16T04:30:57Z",
+                "generation": 3,
+                "labels": {
+                    "app.kubernetes.io/component": "report",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "venue-report-daily",
+                "namespace": "venue-booking",
+                "resourceVersion": "236832",
+                "uid": "4cfba395-f227-4dde-9653-363ad69268ce"
+            },
+            "spec": {
+                "concurrencyPolicy": "Forbid",
+                "failedJobsHistoryLimit": 2,
+                "jobTemplate": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "report",
+                            "app.kubernetes.io/name": "venue-booking"
+                        }
+                    },
+                    "spec": {
+                        "activeDeadlineSeconds": 1800,
+                        "backoffLimit": 1,
+                        "completions": 1,
+                        "parallelism": 1,
+                        "template": {
+                            "metadata": {
+                                "labels": {
+                                    "app.kubernetes.io/component": "report",
+                                    "app.kubernetes.io/name": "venue-booking"
+                                }
+                            },
+                            "spec": {
+                                "automountServiceAccountToken": false,
+                                "containers": [
+                                    {
+                                        "args": [
+                                            "--spring.main.web-application-type=none",
+                                            "--report.run=true"
+                                        ],
+                                        "env": [
+                                            {
+                                                "name": "REPORT_JOB_ID",
+                                                "valueFrom": {
+                                                    "fieldRef": {
+                                                        "apiVersion": "v1",
+                                                        "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "name": "REPORT_SOURCE",
+                                                "value": "SCHEDULED"
+                                            },
+                                            {
+                                                "name": "REPORT_WINDOW_MODE",
+                                                "value": "PREVIOUS_DAY"
+                                            },
+                                            {
+                                                "name": "SPRING_DATASOURCE_URL",
+                                                "valueFrom": {
+                                                    "configMapKeyRef": {
+                                                        "key": "SPRING_DATASOURCE_URL",
+                                                        "name": "venue-config"
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "name": "SPRING_DATASOURCE_USERNAME",
+                                                "valueFrom": {
+                                                    "secretKeyRef": {
+                                                        "key": "POSTGRES_USER",
+                                                        "name": "venue-db-credentials"
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "name": "SPRING_DATASOURCE_PASSWORD",
+                                                "valueFrom": {
+                                                    "secretKeyRef": {
+                                                        "key": "POSTGRES_PASSWORD",
+                                                        "name": "venue-db-credentials"
+                                                    }
+                                                }
+                                            }
+                                        ],
+                                        "image": "venue-booking-api:lab2-20261113",
+                                        "imagePullPolicy": "IfNotPresent",
+                                        "name": "report",
+                                        "resources": {
+                                            "limits": {
+                                                "cpu": "500m",
+                                                "memory": "512Mi"
+                                            },
+                                            "requests": {
+                                                "cpu": "100m",
+                                                "memory": "256Mi"
+                                            }
+                                        },
+                                        "terminationMessagePath": "/dev/termination-log",
+                                        "terminationMessagePolicy": "File"
+                                    }
+                                ],
+                                "dnsPolicy": "ClusterFirst",
+                                "restartPolicy": "Never",
+                                "schedulerName": "default-scheduler",
+                                "securityContext": {},
+                                "terminationGracePeriodSeconds": 30
+                            }
+                        }
+                    }
+                },
+                "schedule": "10 0 * * *",
+                "startingDeadlineSeconds": 600,
+                "successfulJobsHistoryLimit": 3,
+                "suspend": false,
+                "timeZone": "Asia/Shanghai"
+            },
+            "status": {
+                "lastScheduleTime": "2026-11-20T16:10:00Z",
+                "lastSuccessfulTime": "2026-11-20T16:25:37Z"
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "batch.kubernetes.io/cronjob-scheduled-timestamp": "2026-11-16T12:32:00+08:00"
+                },
+                "creationTimestamp": "2026-11-16T04:32:00Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "report",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "venue-report-daily-29913392",
+                "namespace": "venue-booking",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "batch/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "CronJob",
+                        "name": "venue-report-daily",
+                        "uid": "4cfba395-f227-4dde-9653-363ad69268ce"
+                    }
+                ],
+                "resourceVersion": "15649",
+                "uid": "04e37f18-6355-4534-90dc-750cbb8c959b"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 1800,
+                "backoffLimit": 1,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "04e37f18-6355-4534-90dc-750cbb8c959b"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "report",
+                            "app.kubernetes.io/name": "venue-booking",
+                            "batch.kubernetes.io/controller-uid": "04e37f18-6355-4534-90dc-750cbb8c959b",
+                            "batch.kubernetes.io/job-name": "venue-report-daily-29913392",
+                            "controller-uid": "04e37f18-6355-4534-90dc-750cbb8c959b",
+                            "job-name": "venue-report-daily-29913392"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "--spring.main.web-application-type=none",
+                                    "--report.run=true"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "REPORT_JOB_ID",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "REPORT_SOURCE",
+                                        "value": "SCHEDULED"
+                                    },
+                                    {
+                                        "name": "REPORT_WINDOW_MODE",
+                                        "value": "TODAY"
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_URL",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "SPRING_DATASOURCE_URL",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_USER",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_PASSWORD",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "venue-booking-api:lab2-20261113",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "report",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "256Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "completionTime": "2026-11-16T04:32:28Z",
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-11-16T04:32:28Z",
+                        "lastTransitionTime": "2026-11-16T04:32:28Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "SuccessCriteriaMet"
+                    },
+                    {
+                        "lastProbeTime": "2026-11-16T04:32:28Z",
+                        "lastTransitionTime": "2026-11-16T04:32:28Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "Complete"
+                    }
+                ],
+                "ready": 0,
+                "startTime": "2026-11-16T04:32:00Z",
+                "succeeded": 1,
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "batch.kubernetes.io/cronjob-scheduled-timestamp": "2026-11-16T12:34:00+08:00"
+                },
+                "creationTimestamp": "2026-11-16T04:34:00Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "report",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "venue-report-daily-29913394",
+                "namespace": "venue-booking",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "batch/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "CronJob",
+                        "name": "venue-report-daily",
+                        "uid": "4cfba395-f227-4dde-9653-363ad69268ce"
+                    }
+                ],
+                "resourceVersion": "15856",
+                "uid": "5adc0c3d-3c6d-4409-86fa-8b68c9e19f81"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 1800,
+                "backoffLimit": 1,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "5adc0c3d-3c6d-4409-86fa-8b68c9e19f81"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "report",
+                            "app.kubernetes.io/name": "venue-booking",
+                            "batch.kubernetes.io/controller-uid": "5adc0c3d-3c6d-4409-86fa-8b68c9e19f81",
+                            "batch.kubernetes.io/job-name": "venue-report-daily-29913394",
+                            "controller-uid": "5adc0c3d-3c6d-4409-86fa-8b68c9e19f81",
+                            "job-name": "venue-report-daily-29913394"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "--spring.main.web-application-type=none",
+                                    "--report.run=true"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "REPORT_JOB_ID",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "REPORT_SOURCE",
+                                        "value": "SCHEDULED"
+                                    },
+                                    {
+                                        "name": "REPORT_WINDOW_MODE",
+                                        "value": "TODAY"
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_URL",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "SPRING_DATASOURCE_URL",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_USER",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_PASSWORD",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "venue-booking-api:lab2-20261113",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "report",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "256Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "completionTime": "2026-11-16T04:34:29Z",
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-11-16T04:34:29Z",
+                        "lastTransitionTime": "2026-11-16T04:34:29Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "SuccessCriteriaMet"
+                    },
+                    {
+                        "lastProbeTime": "2026-11-16T04:34:29Z",
+                        "lastTransitionTime": "2026-11-16T04:34:29Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "Complete"
+                    }
+                ],
+                "ready": 0,
+                "startTime": "2026-11-16T04:34:00Z",
+                "succeeded": 1,
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "batch.kubernetes.io/cronjob-scheduled-timestamp": "2026-11-21T00:10:00+08:00"
+                },
+                "creationTimestamp": "2026-11-20T16:10:00Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "report",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "venue-report-daily-29919850",
+                "namespace": "venue-booking",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "batch/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "CronJob",
+                        "name": "venue-report-daily",
+                        "uid": "4cfba395-f227-4dde-9653-363ad69268ce"
+                    }
+                ],
+                "resourceVersion": "236830",
+                "uid": "6e49fb83-6642-40f9-ad31-45e73e5abf4a"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 1800,
+                "backoffLimit": 1,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "6e49fb83-6642-40f9-ad31-45e73e5abf4a"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "report",
+                            "app.kubernetes.io/name": "venue-booking",
+                            "batch.kubernetes.io/controller-uid": "6e49fb83-6642-40f9-ad31-45e73e5abf4a",
+                            "batch.kubernetes.io/job-name": "venue-report-daily-29919850",
+                            "controller-uid": "6e49fb83-6642-40f9-ad31-45e73e5abf4a",
+                            "job-name": "venue-report-daily-29919850"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "--spring.main.web-application-type=none",
+                                    "--report.run=true"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "REPORT_JOB_ID",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "REPORT_SOURCE",
+                                        "value": "SCHEDULED"
+                                    },
+                                    {
+                                        "name": "REPORT_WINDOW_MODE",
+                                        "value": "PREVIOUS_DAY"
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_URL",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "SPRING_DATASOURCE_URL",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_USER",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_PASSWORD",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "venue-booking-api:lab2-20261113",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "report",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "256Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "completionTime": "2026-11-20T16:25:37Z",
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-11-20T16:25:37Z",
+                        "lastTransitionTime": "2026-11-20T16:25:37Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "SuccessCriteriaMet"
+                    },
+                    {
+                        "lastProbeTime": "2026-11-20T16:25:37Z",
+                        "lastTransitionTime": "2026-11-20T16:25:37Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "Complete"
+                    }
+                ],
+                "ready": 0,
+                "startTime": "2026-11-20T16:10:00Z",
+                "succeeded": 1,
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"venue-report-manual-20261116033534-9f4175\",\"namespace\":\"venue-booking\"},\"spec\":{\"activeDeadlineSeconds\":1800,\"backoffLimit\":1,\"completions\":1,\"parallelism\":1,\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"--spring.main.web-application-type=none\",\"--report.run=true\"],\"env\":[{\"name\":\"REPORT_JOB_ID\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.labels['batch.kubernetes.io/job-name']\"}}},{\"name\":\"REPORT_SOURCE\",\"value\":\"MANUAL\"},{\"name\":\"REPORT_START_DATE\",\"value\":\"2026-11-01\"},{\"name\":\"REPORT_END_DATE\",\"value\":\"2026-11-06\"},{\"name\":\"SPRING_DATASOURCE_URL\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SPRING_DATASOURCE_URL\",\"name\":\"venue-config\"}}},{\"name\":\"SPRING_DATASOURCE_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_USER\",\"name\":\"venue-db-credentials\"}}},{\"name\":\"SPRING_DATASOURCE_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_PASSWORD\",\"name\":\"venue-db-credentials\"}}}],\"image\":\"venue-booking-api:lab2-20261113\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"report\",\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"256Mi\"}}}],\"restartPolicy\":\"Never\"}}}}\n"
+                },
+                "creationTimestamp": "2026-11-16T03:35:34Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "report",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "venue-report-manual-20261116033534-9f4175",
+                "namespace": "venue-booking",
+                "resourceVersion": "10428",
+                "uid": "0fd3a67a-ad3b-4068-a9fd-a56750c7f200"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 1800,
+                "backoffLimit": 1,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "0fd3a67a-ad3b-4068-a9fd-a56750c7f200"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "report",
+                            "app.kubernetes.io/name": "venue-booking",
+                            "batch.kubernetes.io/controller-uid": "0fd3a67a-ad3b-4068-a9fd-a56750c7f200",
+                            "batch.kubernetes.io/job-name": "venue-report-manual-20261116033534-9f4175",
+                            "controller-uid": "0fd3a67a-ad3b-4068-a9fd-a56750c7f200",
+                            "job-name": "venue-report-manual-20261116033534-9f4175"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "--spring.main.web-application-type=none",
+                                    "--report.run=true"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "REPORT_JOB_ID",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "REPORT_SOURCE",
+                                        "value": "MANUAL"
+                                    },
+                                    {
+                                        "name": "REPORT_START_DATE",
+                                        "value": "2026-11-01"
+                                    },
+                                    {
+                                        "name": "REPORT_END_DATE",
+                                        "value": "2026-11-06"
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_URL",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "SPRING_DATASOURCE_URL",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_USER",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_PASSWORD",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "venue-booking-api:lab2-20261113",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "report",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "256Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "completionTime": "2026-11-16T03:36:03Z",
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-11-16T03:36:03Z",
+                        "lastTransitionTime": "2026-11-16T03:36:03Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "SuccessCriteriaMet"
+                    },
+                    {
+                        "lastProbeTime": "2026-11-16T03:36:03Z",
+                        "lastTransitionTime": "2026-11-16T03:36:03Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "Complete"
+                    }
+                ],
+                "ready": 0,
+                "startTime": "2026-11-16T03:35:34Z",
+                "succeeded": 1,
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"venue-report-manual-20261116043018-208e0f\",\"namespace\":\"venue-booking\"},\"spec\":{\"activeDeadlineSeconds\":1800,\"backoffLimit\":1,\"completions\":1,\"parallelism\":1,\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"--spring.main.web-application-type=none\",\"--report.run=true\"],\"env\":[{\"name\":\"REPORT_JOB_ID\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.labels['batch.kubernetes.io/job-name']\"}}},{\"name\":\"REPORT_SOURCE\",\"value\":\"MANUAL\"},{\"name\":\"REPORT_START_DATE\",\"value\":\"2026-11-16\"},{\"name\":\"REPORT_END_DATE\",\"value\":\"2026-11-16\"},{\"name\":\"SPRING_DATASOURCE_URL\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SPRING_DATASOURCE_URL\",\"name\":\"venue-config\"}}},{\"name\":\"SPRING_DATASOURCE_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_USER\",\"name\":\"venue-db-credentials\"}}},{\"name\":\"SPRING_DATASOURCE_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_PASSWORD\",\"name\":\"venue-db-credentials\"}}}],\"image\":\"venue-booking-api:lab2-20261113\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"report\",\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"256Mi\"}}}],\"restartPolicy\":\"Never\"}}}}\n"
+                },
+                "creationTimestamp": "2026-11-16T04:30:18Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "report",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "venue-report-manual-20261116043018-208e0f",
+                "namespace": "venue-booking",
+                "resourceVersion": "15475",
+                "uid": "4a68296e-4ed4-4c42-9572-3746bfeed033"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 1800,
+                "backoffLimit": 1,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "4a68296e-4ed4-4c42-9572-3746bfeed033"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "report",
+                            "app.kubernetes.io/name": "venue-booking",
+                            "batch.kubernetes.io/controller-uid": "4a68296e-4ed4-4c42-9572-3746bfeed033",
+                            "batch.kubernetes.io/job-name": "venue-report-manual-20261116043018-208e0f",
+                            "controller-uid": "4a68296e-4ed4-4c42-9572-3746bfeed033",
+                            "job-name": "venue-report-manual-20261116043018-208e0f"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "--spring.main.web-application-type=none",
+                                    "--report.run=true"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "REPORT_JOB_ID",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "REPORT_SOURCE",
+                                        "value": "MANUAL"
+                                    },
+                                    {
+                                        "name": "REPORT_START_DATE",
+                                        "value": "2026-11-16"
+                                    },
+                                    {
+                                        "name": "REPORT_END_DATE",
+                                        "value": "2026-11-16"
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_URL",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "SPRING_DATASOURCE_URL",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_USER",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_PASSWORD",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "venue-booking-api:lab2-20261113",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "report",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "256Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "completionTime": "2026-11-16T04:30:46Z",
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-11-16T04:30:46Z",
+                        "lastTransitionTime": "2026-11-16T04:30:46Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "SuccessCriteriaMet"
+                    },
+                    {
+                        "lastProbeTime": "2026-11-16T04:30:46Z",
+                        "lastTransitionTime": "2026-11-16T04:30:46Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "Complete"
+                    }
+                ],
+                "ready": 0,
+                "startTime": "2026-11-16T04:30:18Z",
+                "succeeded": 1,
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"},\"name\":\"venue-report-manual-20261119102922-01fd83\",\"namespace\":\"venue-booking\"},\"spec\":{\"activeDeadlineSeconds\":1800,\"backoffLimit\":1,\"completions\":1,\"parallelism\":1,\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/component\":\"report\",\"app.kubernetes.io/name\":\"venue-booking\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"--spring.main.web-application-type=none\",\"--report.run=true\"],\"env\":[{\"name\":\"REPORT_JOB_ID\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.labels['batch.kubernetes.io/job-name']\"}}},{\"name\":\"REPORT_SOURCE\",\"value\":\"MANUAL\"},{\"name\":\"REPORT_START_DATE\",\"value\":\"2026-11-16\"},{\"name\":\"REPORT_END_DATE\",\"value\":\"2026-11-16\"},{\"name\":\"SPRING_DATASOURCE_URL\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SPRING_DATASOURCE_URL\",\"name\":\"venue-config\"}}},{\"name\":\"SPRING_DATASOURCE_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_USER\",\"name\":\"venue-db-credentials\"}}},{\"name\":\"SPRING_DATASOURCE_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_PASSWORD\",\"name\":\"venue-db-credentials\"}}}],\"image\":\"venue-booking-api:lab2-20261113\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"report\",\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"256Mi\"}}}],\"restartPolicy\":\"Never\"}}}}\n"
+                },
+                "creationTimestamp": "2026-11-19T10:29:57Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "report",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "venue-report-manual-20261119102922-01fd83",
+                "namespace": "venue-booking",
+                "resourceVersion": "131152",
+                "uid": "4b2ad586-9493-49d6-a4c3-20e96561e766"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 1800,
+                "backoffLimit": 1,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "4b2ad586-9493-49d6-a4c3-20e96561e766"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app.kubernetes.io/component": "report",
+                            "app.kubernetes.io/name": "venue-booking",
+                            "batch.kubernetes.io/controller-uid": "4b2ad586-9493-49d6-a4c3-20e96561e766",
+                            "batch.kubernetes.io/job-name": "venue-report-manual-20261119102922-01fd83",
+                            "controller-uid": "4b2ad586-9493-49d6-a4c3-20e96561e766",
+                            "job-name": "venue-report-manual-20261119102922-01fd83"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "--spring.main.web-application-type=none",
+                                    "--report.run=true"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "REPORT_JOB_ID",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "REPORT_SOURCE",
+                                        "value": "MANUAL"
+                                    },
+                                    {
+                                        "name": "REPORT_START_DATE",
+                                        "value": "2026-11-16"
+                                    },
+                                    {
+                                        "name": "REPORT_END_DATE",
+                                        "value": "2026-11-16"
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_URL",
+                                        "valueFrom": {
+                                            "configMapKeyRef": {
+                                                "key": "SPRING_DATASOURCE_URL",
+                                                "name": "venue-config"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_USER",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "SPRING_DATASOURCE_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "POSTGRES_PASSWORD",
+                                                "name": "venue-db-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "venue-booking-api:lab2-20261113",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "report",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "256Mi"
+                                    }
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "completionTime": "2026-11-19T10:30:24Z",
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-11-19T10:30:24Z",
+                        "lastTransitionTime": "2026-11-19T10:30:24Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "SuccessCriteriaMet"
+                    },
+                    {
+                        "lastProbeTime": "2026-11-19T10:30:24Z",
+                        "lastTransitionTime": "2026-11-19T10:30:24Z",
+                        "message": "Reached expected number of succeeded pods",
+                        "reason": "CompletionsReached",
+                        "status": "True",
+                        "type": "Complete"
+                    }
+                ],
+                "ready": 0,
+                "startTime": "2026-11-19T10:29:57Z",
+                "succeeded": 1,
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "metadata": {
+                "annotations": {
+                    "pv.kubernetes.io/bind-completed": "yes",
+                    "pv.kubernetes.io/bound-by-controller": "yes",
+                    "volume.beta.kubernetes.io/storage-provisioner": "rancher.io/local-path",
+                    "volume.kubernetes.io/selected-node": "venue-lab2-worker2",
+                    "volume.kubernetes.io/storage-provisioner": "rancher.io/local-path"
+                },
+                "creationTimestamp": "2026-11-15T09:00:11Z",
+                "finalizers": [
+                    "kubernetes.io/pvc-protection"
+                ],
+                "labels": {
+                    "app.kubernetes.io/component": "database",
+                    "app.kubernetes.io/name": "venue-booking"
+                },
+                "name": "postgres-data-database-0",
+                "namespace": "venue-booking",
+                "resourceVersion": "1447",
+                "uid": "aebde979-7e14-4e77-8590-1bfdc4afa95f"
+            },
+            "spec": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "resources": {
+                    "requests": {
+                        "storage": "1Gi"
+                    }
+                },
+                "storageClassName": "standard",
+                "volumeMode": "Filesystem",
+                "volumeName": "pvc-aebde979-7e14-4e77-8590-1bfdc4afa95f"
+            },
+            "status": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "capacity": {
+                    "storage": "1Gi"
+                },
+                "phase": "Bound"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

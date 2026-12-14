@@ -1,0 +1,159 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "annotations": {
+      "batch.kubernetes.io/cronjob-scheduled-timestamp": "2026-12-14T10:39:00+08:00"
+    },
+    "creationTimestamp": "2026-12-14T02:39:00Z",
+    "generation": 1,
+    "labels": {
+      "app.kubernetes.io/component": "report",
+      "app.kubernetes.io/name": "venue-booking"
+    },
+    "name": "venue-report-daily-29953599",
+    "namespace": "venue-booking",
+    "ownerReferences": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "CronJob",
+        "name": "venue-report-daily",
+        "uid": "4cfba395-f227-4dde-9653-363ad69268ce"
+      }
+    ],
+    "resourceVersion": "1073046",
+    "uid": "e1421aee-cb3b-4e93-a261-e15ccf12ccbf"
+  },
+  "spec": {
+    "activeDeadlineSeconds": 1800,
+    "backoffLimit": 1,
+    "completionMode": "NonIndexed",
+    "completions": 1,
+    "manualSelector": false,
+    "parallelism": 1,
+    "podReplacementPolicy": "TerminatingOrFailed",
+    "selector": {
+      "matchLabels": {
+        "batch.kubernetes.io/controller-uid": "e1421aee-cb3b-4e93-a261-e15ccf12ccbf"
+      }
+    },
+    "suspend": false,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/component": "report",
+          "app.kubernetes.io/name": "venue-booking",
+          "batch.kubernetes.io/controller-uid": "e1421aee-cb3b-4e93-a261-e15ccf12ccbf",
+          "batch.kubernetes.io/job-name": "venue-report-daily-29953599",
+          "controller-uid": "e1421aee-cb3b-4e93-a261-e15ccf12ccbf",
+          "job-name": "venue-report-daily-29953599"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "args": [
+              "--spring.main.web-application-type=none",
+              "--report.run=true"
+            ],
+            "env": [
+              {
+                "name": "REPORT_JOB_ID",
+                "valueFrom": {
+                  "fieldRef": {
+                    "apiVersion": "v1",
+                    "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                  }
+                }
+              },
+              {
+                "name": "REPORT_SOURCE",
+                "value": "SCHEDULED"
+              },
+              {
+                "name": "REPORT_WINDOW_MODE",
+                "value": "PREVIOUS_DAY"
+              },
+              {
+                "name": "SPRING_DATASOURCE_URL",
+                "valueFrom": {
+                  "configMapKeyRef": {
+                    "key": "SPRING_DATASOURCE_URL",
+                    "name": "venue-config"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_USERNAME",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "POSTGRES_USER",
+                    "name": "venue-db-credentials"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "POSTGRES_PASSWORD",
+                    "name": "venue-db-credentials"
+                  }
+                }
+              }
+            ],
+            "image": "venue-booking-api:lab3-c-2707100-20261214",
+            "imagePullPolicy": "IfNotPresent",
+            "name": "report",
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File"
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "terminationGracePeriodSeconds": 30
+      }
+    }
+  },
+  "status": {
+    "completionTime": "2026-12-14T02:39:24Z",
+    "conditions": [
+      {
+        "lastProbeTime": "2026-12-14T02:39:24Z",
+        "lastTransitionTime": "2026-12-14T02:39:24Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "SuccessCriteriaMet"
+      },
+      {
+        "lastProbeTime": "2026-12-14T02:39:24Z",
+        "lastTransitionTime": "2026-12-14T02:39:24Z",
+        "message": "Reached expected number of succeeded pods",
+        "reason": "CompletionsReached",
+        "status": "True",
+        "type": "Complete"
+      }
+    ],
+    "ready": 0,
+    "startTime": "2026-12-14T02:39:00Z",
+    "succeeded": 1,
+    "terminating": 0,
+    "uncountedTerminatedPods": {}
+  }
+}
