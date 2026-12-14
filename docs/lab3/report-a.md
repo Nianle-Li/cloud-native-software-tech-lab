@@ -55,7 +55,11 @@ Dashboard 由 [构建脚本](../../scripts/build-lab3-dashboard.py)生成，共 
 
 Dashboard 使用 Grafana 的 JSON 导入流程。导入后需核对数据源、命名空间、各查询是否返回实际工作负载，并将 Job、CronJob、DaemonSet 与 `kubectl get` 对照。Grafana 导入方式见 [官方文档](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/import-dashboards/)。本地 JSON 可解析、重复生成一致；15 个面板 ID 唯一，20 条 PromQL 与本表逐条一致且通过语法解析。2026-12-14 本机已安装监控栈、导入修正后的 Dashboard，Prometheus 数据源健康检查通过；实验 A 负载阶段的 20 条查询均有返回序列，见[同一时点原始查询](evidence/a-local/E-05-a-normal-end.json)。
 
-[本机完整 Dashboard 截图](evidence/a-local/dashboard-experiment-a-full.png)显示应用命名空间、绝对北京时间范围和六类面板；[Prometheus Targets 截图](evidence/a-local/prometheus-targets.png)显示两个不同 API Pod 均为 UP。
+下图截取 Prometheus Targets 页面中的本组 API 抓取池：`monitoring/venue-booking-api` 下两个不同 Pod 均为 UP，端点均为 `/actuator/prometheus`。[完整页面原图](evidence/a-local/prometheus-targets.png)保留了页面导航和搜索条件；原图顶部的蓝色提示仅表示搜索过滤后隐藏了其他抓取池。
+
+![图 1：Prometheus 中两个 API 抓取目标均为 UP](evidence/a-local/prometheus-api-targets-report.png)
+
+实验 A 的[完整 Dashboard 图](evidence/a-local/dashboard-experiment-a-report.png)放在第 5 节，包含六类面板；截图固定在指标镜像切换完成后的时间范围内，避免将切换前旧 Pod 的历史序列误认为本次实验故障。
 
 ## 5. 实验 A：业务负载观察
 
@@ -93,7 +97,9 @@ if ($LASTEXITCODE -ne 0) { throw '较高负载阶段失败，停止实验并检�
 
 Grafana 中将时间范围设为覆盖四阶段的**绝对北京时间范围**。保存一张完整 Dashboard 截图，以及请求速率（路由/Pod）、409 与时段冲突、平均/P95、CPU/内存面板的清晰截图；截图需显示查询条件、时间轴和图例。另保存 `kubectl get deployment api`、API Pod 列表和两个 `up=1` 的查询输出。按阶段记录开始/结束时间、脚本参数与 JSON 计数、各面板观察值和原因，重点核对两个 Pod 的请求速率均出现正值。若某面板无数据，先核对实际指标名、标签、namespace 和抓取窗口，再记录原因。
 
-[实验 A Dashboard 全景](evidence/a-local/dashboard-experiment-a-recovery.png)使用固定范围 `2026-12-14 16:42:00–17:11:30 +08:00`，完整覆盖超过 5 分钟的恢复期；页面上部的[清晰截图](evidence/a-local/dashboard-experiment-a.png)便于核对请求速率、409/冲突、5xx 和耗时，完整截图包含 CPU、内存和 Pod 分流。
+图 2 使用固定范围 `2026-12-14 16:50:00–17:11:30 +08:00`：正常负载前有约 5 分钟空闲窗口，结束后覆盖超过 5 分钟恢复期。图中同时显示请求速率、409/业务冲突、5xx、平均/P95、CPU、内存和 Pod 分流。最右端的 P95 受低流量与 5 分钟窗口影响，不用于判断恢复期系统性能退化。Pod 重启面板中的数据库累计值 7 在整个截图时段保持不变；`database-0` 当前为 Running/Ready，最近一次历史重启发生在本实验开始前。较早的[全景原图](evidence/a-local/dashboard-experiment-a-recovery.png)含指标镜像切换前的旧 Pod 历史序列，不作为本次结果图。
+
+![图 2：实验 A 空闲、正常负载、较高负载及恢复阶段的 Grafana Dashboard](evidence/a-local/dashboard-experiment-a-report.png)
 
 | 阶段 | 北京时间起止 | 脚本参数与请求计数 | Dashboard/PromQL 证据 | 结果解释 |
 | --- | --- | --- | --- | --- |
@@ -153,7 +159,9 @@ kubectl --context $ctx -n $ns get events --sort-by=.metadata.creationTimestamp
 
 Grafana 至少保存以下**同一绝对时间范围**的截图：① Deployment 期望/可用副本；② 按 Pod 的 API 请求速率；③ API 抓取状态。可补充 HTTP 5xx、平均/P95、Pod CPU 和重启计数。Prometheus 抓取每 15 秒一次、请求速率采用 5 分钟窗口，因此指标出现变化和恢复的时间可能滞后于 `kubectl` 事件；短暂故障也可能未落入抓取样本。旧 Pod 的 `up` 序列最终会消失，新 Pod 会以新标签出现，不能要求原 Pod 必然出现 `up=0`。结论须主要依据这些指标，`kubectl` 输出作为辅助证据。
 
-[实验 C Dashboard 全景](evidence/a-local/dashboard-experiment-c-full.png)使用固定范围 `2026-12-14 17:12:00–17:18:30 +08:00`，同时显示 Deployment 副本、按 Pod 的请求速率和 API 抓取状态；[完整负载时段截图](evidence/a-local/dashboard-experiment-c-complete.png)延伸至 17:23:00。
+图 3 使用固定范围 `2026-12-14 17:12:00–17:18:30 +08:00`，同时显示 Deployment 可用副本降至 1 后恢复至 2、存活 Pod 承接请求及替代 Pod 抓取状态从 0 变为 1。[完整负载时段截图](evidence/a-local/dashboard-experiment-c-complete.png)延伸至 17:23:00；旧 Pod 的请求速率因 5 分钟计算窗口暂留，不表示它删除后继续处理新请求。
+
+![图 3：实验 C 单个 API Pod 删除及自动恢复的 Grafana Dashboard](evidence/a-local/dashboard-experiment-c-full.png)
 
 | 时间点 | 北京时间 `+08:00` | 对应证据 | 观察与解释 |
 | --- | --- | --- | --- |
