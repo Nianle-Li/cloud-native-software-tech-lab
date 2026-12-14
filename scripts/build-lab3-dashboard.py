@@ -69,6 +69,8 @@ panel("CronJob 最近调度距今", "无调度记录时无数据；此面板不�
 panel("DaemonSet 调度/就绪", "比较本组 DaemonSet 期望节点数与就绪数。",
       [(f'kube_daemonset_status_desired_number_scheduled{{{N}}}', "{{daemonset}} · 期望"),
        (f'kube_daemonset_status_number_ready{{{N}}}', "{{daemonset}} · 就绪")])
+panel("API 抓取状态 · Pod", "每个 API Pod 对应一个目标；1 为 UP，0 为抓取失败，消失的旧 Pod 不再显示。",
+      [(f'up{{{N},service="api",endpoint="http"}}', "{{pod}}")])
 
 
 dashboard = {
