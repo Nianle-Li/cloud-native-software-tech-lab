@@ -1,0 +1,837 @@
+{
+  "captured_at": "2026-12-14T17:00:27+08:00",
+  "prometheus": "http://127.0.0.1:19090",
+  "namespace": "venue-booking",
+  "dashboard_uid": "venue-booking-lab3",
+  "results": [
+    {
+      "panel_id": 1,
+      "panel": "API 请求速率 · 路由/状态",
+      "ref_id": "A",
+      "promql": "sum by (uri, method, status) (rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m]))",
+      "series": [
+        {
+          "metric": {
+            "method": "GET",
+            "status": "200",
+            "uri": "/api/venues"
+          },
+          "value": [
+            1797238827.76,
+            "0.4832766558128502"
+          ]
+        },
+        {
+          "metric": {
+            "method": "GET",
+            "status": "200",
+            "uri": "/api/reservations"
+          },
+          "value": [
+            1797238827.76,
+            "0.488054289071573"
+          ]
+        },
+        {
+          "metric": {
+            "method": "GET",
+            "status": "200",
+            "uri": "/api/venues/{id}"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "method": "POST",
+            "status": "409",
+            "uri": "/api/reservations"
+          },
+          "value": [
+            1797238827.76,
+            "0.0961119451958703"
+          ]
+        },
+        {
+          "metric": {
+            "method": "POST",
+            "status": "200",
+            "uri": "/api/reservations/{id}/cancel"
+          },
+          "value": [
+            1797238827.76,
+            "0.09482461347156484"
+          ]
+        },
+        {
+          "metric": {
+            "method": "POST",
+            "status": "201",
+            "uri": "/api/reservations"
+          },
+          "value": [
+            1797238827.76,
+            "0.09558624060999592"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 2,
+      "panel": "API 请求速率 · Pod",
+      "ref_id": "A",
+      "promql": "sum by (pod) (rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m]))",
+      "series": [
+        {
+          "metric": {
+            "pod": "api-7858676868-cft2r"
+          },
+          "value": [
+            1797238827.76,
+            "0.5872373477601712"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "api-7858676868-zhhrv"
+          },
+          "value": [
+            1797238827.76,
+            "0.670616396401683"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 3,
+      "panel": "HTTP 409 与 5xx",
+      "ref_id": "A",
+      "promql": "sum by (status) (rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\",status=~\"409|5..\"}[5m]))",
+      "series": [
+        {
+          "metric": {
+            "status": "409"
+          },
+          "value": [
+            1797238827.76,
+            "0.0961119451958703"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 4,
+      "panel": "预约时段冲突",
+      "ref_id": "A",
+      "promql": "sum(rate(venue_reservation_conflicts_total{namespace=\"venue-booking\",service=\"api\",reason=\"time_conflict\"}[5m]))",
+      "series": [
+        {
+          "metric": {},
+          "value": [
+            1797238827.76,
+            "0.0985421472867399"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 5,
+      "panel": "5xx 比例",
+      "ref_id": "A",
+      "promql": "(sum(rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\",status=~\"5..\"}[5m])) or 0 * sum(rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m]))) / (sum(rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])) > 0)",
+      "series": [
+        {
+          "metric": {},
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 6,
+      "panel": "API 响应时间 · 平均/P95",
+      "ref_id": "A",
+      "promql": "sum(rate(http_server_requests_seconds_sum{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])) / (sum(rate(http_server_requests_seconds_count{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])) > 0)",
+      "series": [
+        {
+          "metric": {},
+          "value": [
+            1797238827.76,
+            "0.018385900871287393"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 6,
+      "panel": "API 响应时间 · 平均/P95",
+      "ref_id": "B",
+      "promql": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace=\"venue-booking\",service=\"api\",uri=~\"/api/.*\"}[5m])))",
+      "series": [
+        {
+          "metric": {},
+          "value": [
+            1797238827.76,
+            "0.0691194374451706"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 7,
+      "panel": "Pod CPU 使用",
+      "ref_id": "A",
+      "promql": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"venue-booking\",container!=\"\",container!=\"POD\"}[5m]))",
+      "series": [
+        {
+          "metric": {
+            "pod": "frontend-5d84b8d95b-vdgr5"
+          },
+          "value": [
+            1797238827.76,
+            "0.00016878479725001454"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "node-check-ckvjm"
+          },
+          "value": [
+            1797238827.76,
+            "0.0026578395993732172"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "database-0"
+          },
+          "value": [
+            1797238827.76,
+            "0.022765987035367113"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "node-check-l798j"
+          },
+          "value": [
+            1797238827.76,
+            "0.002828982460289824"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "api-7858676868-zhhrv"
+          },
+          "value": [
+            1797238827.76,
+            "0.02670010708755943"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "api-7858676868-cft2r"
+          },
+          "value": [
+            1797238827.76,
+            "0.02383345165148298"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "lab3-a-load-client"
+          },
+          "value": [
+            1797238827.76,
+            "0.0030061571419203"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 8,
+      "panel": "Pod 内存使用",
+      "ref_id": "A",
+      "promql": "sum by (pod) (container_memory_working_set_bytes{namespace=\"venue-booking\",container!=\"\",container!=\"POD\"})",
+      "series": [
+        {
+          "metric": {
+            "pod": "frontend-5d84b8d95b-vdgr5"
+          },
+          "value": [
+            1797238827.76,
+            "18374656"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "node-check-ckvjm"
+          },
+          "value": [
+            1797238827.76,
+            "684032"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "database-0"
+          },
+          "value": [
+            1797238827.76,
+            "100519936"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "node-check-l798j"
+          },
+          "value": [
+            1797238827.76,
+            "626688"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "api-7858676868-zhhrv"
+          },
+          "value": [
+            1797238827.76,
+            "281812992"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "api-7858676868-cft2r"
+          },
+          "value": [
+            1797238827.76,
+            "276119552"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "lab3-a-load-client"
+          },
+          "value": [
+            1797238827.76,
+            "14942208"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 9,
+      "panel": "Deployment 副本",
+      "ref_id": "A",
+      "promql": "kube_deployment_spec_replicas{namespace=\"venue-booking\"}",
+      "series": [
+        {
+          "metric": {
+            "__name__": "kube_deployment_spec_replicas",
+            "container": "kube-state-metrics",
+            "deployment": "api",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "2"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_deployment_spec_replicas",
+            "container": "kube-state-metrics",
+            "deployment": "frontend",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 9,
+      "panel": "Deployment 副本",
+      "ref_id": "B",
+      "promql": "kube_deployment_status_replicas_available{namespace=\"venue-booking\"}",
+      "series": [
+        {
+          "metric": {
+            "__name__": "kube_deployment_status_replicas_available",
+            "container": "kube-state-metrics",
+            "deployment": "api",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "2"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_deployment_status_replicas_available",
+            "container": "kube-state-metrics",
+            "deployment": "frontend",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 10,
+      "panel": "StatefulSet 副本",
+      "ref_id": "A",
+      "promql": "kube_statefulset_replicas{namespace=\"venue-booking\"}",
+      "series": [
+        {
+          "metric": {
+            "__name__": "kube_statefulset_replicas",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics",
+            "statefulset": "database"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 10,
+      "panel": "StatefulSet 副本",
+      "ref_id": "B",
+      "promql": "kube_statefulset_status_replicas_ready{namespace=\"venue-booking\"}",
+      "series": [
+        {
+          "metric": {
+            "__name__": "kube_statefulset_status_replicas_ready",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics",
+            "statefulset": "database"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 11,
+      "panel": "Pod 容器重启",
+      "ref_id": "A",
+      "promql": "sum by (pod) (kube_pod_container_status_restarts_total{namespace=\"venue-booking\"})",
+      "series": [
+        {
+          "metric": {
+            "pod": "venue-report-daily-29917822-hr9c9"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "database-0"
+          },
+          "value": [
+            1797238827.76,
+            "7"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "venue-report-daily-29917824-lv4nw"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "node-check-l798j"
+          },
+          "value": [
+            1797238827.76,
+            "7"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "node-check-ckvjm"
+          },
+          "value": [
+            1797238827.76,
+            "7"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "frontend-5d84b8d95b-vdgr5"
+          },
+          "value": [
+            1797238827.76,
+            "16"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "venue-report-daily-29917826-9fbp8"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "venue-report-manual-20261116040000-84ea55-jx2mh"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "venue-report-manual-audit-20261116-01-b462r"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "api-7858676868-zhhrv"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "api-7858676868-cft2r"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "pod": "lab3-a-load-client"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 12,
+      "panel": "报告 Job 执行",
+      "ref_id": "A",
+      "promql": "kube_job_status_succeeded{namespace=\"venue-booking\",job_name=~\"venue-report.*\"}",
+      "series": [
+        {
+          "metric": {
+            "__name__": "kube_job_status_succeeded",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "job_name": "venue-report-manual-20261116040000-84ea55",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_job_status_succeeded",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "job_name": "venue-report-manual-audit-20261116-01",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_job_status_succeeded",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "job_name": "venue-report-daily-29917824",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_job_status_succeeded",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "job_name": "venue-report-daily-29917826",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "kube_job_status_succeeded",
+            "container": "kube-state-metrics",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "job_name": "venue-report-daily-29917822",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 12,
+      "panel": "报告 Job 执行",
+      "ref_id": "B",
+      "promql": "sum by (job_name) (kube_job_status_failed{namespace=\"venue-booking\",job_name=~\"venue-report.*\"})",
+      "series": [
+        {
+          "metric": {
+            "job_name": "venue-report-manual-20261116040000-84ea55"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "job_name": "venue-report-manual-audit-20261116-01"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "job_name": "venue-report-daily-29917824"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "job_name": "venue-report-daily-29917826"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        },
+        {
+          "metric": {
+            "job_name": "venue-report-daily-29917822"
+          },
+          "value": [
+            1797238827.76,
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 13,
+      "panel": "CronJob 最近调度距今",
+      "ref_id": "A",
+      "promql": "time() - kube_cronjob_status_last_schedule_time{namespace=\"venue-booking\"}",
+      "series": [
+        {
+          "metric": {
+            "container": "kube-state-metrics",
+            "cronjob": "venue-report-daily",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "2169267.7599999905"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 14,
+      "panel": "DaemonSet 调度/就绪",
+      "ref_id": "A",
+      "promql": "kube_daemonset_status_desired_number_scheduled{namespace=\"venue-booking\"}",
+      "series": [
+        {
+          "metric": {
+            "__name__": "kube_daemonset_status_desired_number_scheduled",
+            "container": "kube-state-metrics",
+            "daemonset": "node-check",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 14,
+      "panel": "DaemonSet 调度/就绪",
+      "ref_id": "B",
+      "promql": "kube_daemonset_status_number_ready{namespace=\"venue-booking\"}",
+      "series": [
+        {
+          "metric": {
+            "__name__": "kube_daemonset_status_number_ready",
+            "container": "kube-state-metrics",
+            "daemonset": "node-check",
+            "endpoint": "http",
+            "instance": "10.244.1.10:8080",
+            "job": "kube-state-metrics",
+            "namespace": "venue-booking",
+            "pod": "kps-kube-state-metrics-6775bfc56f-wb8td",
+            "service": "kps-kube-state-metrics"
+          },
+          "value": [
+            1797238827.76,
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "panel_id": 15,
+      "panel": "API 抓取状态 · Pod",
+      "ref_id": "A",
+      "promql": "up{namespace=\"venue-booking\",service=\"api\",endpoint=\"http\"}",
+      "series": [
+        {
+          "metric": {
+            "__name__": "up",
+            "container": "api",
+            "endpoint": "http",
+            "instance": "10.244.2.13:8080",
+            "job": "api",
+            "namespace": "venue-booking",
+            "pod": "api-7858676868-zhhrv",
+            "service": "api"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "up",
+            "container": "api",
+            "endpoint": "http",
+            "instance": "10.244.1.13:8080",
+            "job": "api",
+            "namespace": "venue-booking",
+            "pod": "api-7858676868-cft2r",
+            "service": "api"
+          },
+          "value": [
+            1797238827.76,
+            "1"
+          ]
+        }
+      ]
+    }
+  ]
+}

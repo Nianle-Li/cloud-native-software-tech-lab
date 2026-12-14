@@ -1,0 +1,41 @@
+﻿captured_at=2026-12-14T17:16:54.8251416+08:00 context=kind-venue-lab2-a === kubectl version ===
+Client Version: v1.34.1
+Kustomize Version: v5.7.1
+Server Version: v1.34.11
+=== nodes ===
+NAME                         STATUS   ROLES           AGE   VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                     CONTAINER-RUNTIME
+venue-lab2-a-control-plane   Ready    control-plane   28d   v1.34.11   172.22.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2   containerd://2.3.4
+venue-lab2-a-worker          Ready    <none>          28d   v1.34.11   172.22.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2   containerd://2.3.4
+venue-lab2-a-worker2         Ready    <none>          28d   v1.34.11   172.22.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.6.87.2-microsoft-standard-WSL2   containerd://2.3.4
+=== storage classes ===
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  28d
+=== docker resources ===
+Architecture=x86_64 CPUs=22 MemoryBytes=16561905664
+=== helm version ===
+v4.3.3+gcd79a89
+=== helm release ===
+NAME	NAMESPACE 	REVISION	UPDATED                              	STATUS  	CHART                       	APP VERSION
+kps 	monitoring	7       	2026-12-14 17:02:37.5754598 +0800 CST	deployed	kube-prometheus-stack-96.2.1	v0.95.2    
+=== monitoring pods ===
+NAME                                                  READY   STATUS    RESTARTS   AGE   IP            NODE                         NOMINATED NODE   READINESS GATES
+kps-grafana-56fffbcb86-h2dvh                          3/3     Running   0          14m   10.244.2.18   venue-lab2-a-worker          <none>           <none>
+kps-kube-prometheus-stack-operator-66b6c59ffd-rzkvv   1/1     Running   0          52m   10.244.2.10   venue-lab2-a-worker          <none>           <none>
+kps-kube-state-metrics-6775bfc56f-wb8td               1/1     Running   0          52m   10.244.1.10   venue-lab2-a-worker2         <none>           <none>
+kps-prometheus-node-exporter-dgnfm                    1/1     Running   0          52m   172.22.0.2    venue-lab2-a-worker2         <none>           <none>
+kps-prometheus-node-exporter-gvspp                    1/1     Running   0          52m   172.22.0.3    venue-lab2-a-worker          <none>           <none>
+kps-prometheus-node-exporter-nh6bh                    1/1     Running   0          52m   172.22.0.4    venue-lab2-a-control-plane   <none>           <none>
+prometheus-kps-kube-prometheus-stack-prometheus-0     2/2     Running   0          50m   10.244.1.12   venue-lab2-a-worker2         <none>           <none>
+=== monitoring pvc ===
+NAME                                                                                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+kps-grafana                                                                                            Bound    pvc-acedf94a-d951-4077-b083-a4443457bd01   1Gi        RWO            standard       <unset>                 52m
+prometheus-kps-kube-prometheus-stack-prometheus-db-prometheus-kps-kube-prometheus-stack-prometheus-0   Bound    pvc-5e6ed097-8a46-47ff-a810-e3cda5f81c52   5Gi        RWO            standard       <unset>                 50m
+=== API and ServiceMonitor ===
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                            SELECTOR
+api    2/2     2            2           28d   api          venue-booking-api:lab3-a-c9c329f-20261214-amd64   app.kubernetes.io/component=api,app.kubernetes.io/name=venue-booking
+NAME                   READY   STATUS    RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+api-7858676868-zhhrv   1/1     Running   0          36m     10.244.2.13   venue-lab2-a-worker    <none>           <none>
+api-7858676868-zrtts   1/1     Running   0          2m19s   10.244.1.15   venue-lab2-a-worker2   <none>           <none>
+=== ServiceMonitor (monitoring namespace) ===
+NAME                AGE
+venue-booking-api   36m
