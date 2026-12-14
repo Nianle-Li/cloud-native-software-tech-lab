@@ -1,0 +1,7 @@
+# Local Windows kind uses an explicit image cache because Docker Hub's
+# configured first mirror was unavailable during this run.
+grafana:
+  image:
+    registry: mirror.gcr.io
+    repository: grafana/grafana
+    tag: 13.4.0-distroless

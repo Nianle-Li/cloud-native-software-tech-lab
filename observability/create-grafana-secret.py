@@ -2,10 +2,11 @@
 """Create a random local Grafana credential only if the Secret does not exist."""
 import base64
 import json
+import os
 import secrets
 import subprocess
 
-cmd = ['kubectl', '--context', 'kind-venue-lab2', '-n', 'monitoring']
+cmd = ['kubectl', '--context', os.environ.get('LAB3_KUBE_CONTEXT', 'kind-venue-lab2'), '-n', 'monitoring']
 found = subprocess.run(cmd + ['get', 'secret', 'lab3-grafana-admin', '--ignore-not-found', '-o', 'name'], check=True, capture_output=True, text=True)
 if found.stdout.strip():
     print('Existing Grafana credential retained')

@@ -6,9 +6,9 @@ A、B、C 在这里登记成果链接和联调结果，每项信息记录一次�
 
 | 成员 | 负责内容 | 仓库入口与当前状态 |
 | --- | --- | --- |
-| A | Grafana Dashboard、负载脚本、实验 A/C | [Dashboard JSON](../../observability/dashboards/venue-booking-lab3.json) · [负载脚本](../../scripts/load-test.py) · [设计、PromQL 与验证记录](report-a.md)。团队 Grafana 导入及实验 A/C 集群结果待后续登记。 |
+| A | Grafana Dashboard、负载脚本、实验 A/C | [Dashboard JSON](../../observability/dashboards/venue-booking-lab3.json) · [负载脚本](../../scripts/load-test.py) · [PromQL、实验结果与分析](report-a.md) · [本机截图与原始证据](evidence/a-local/)。A 本机集群的实验 A/C 已实测；C 主机为独立集群。 |
 | B | API 指标、抓取清单、指标验证与报告第 3 章 | [报告与 PromQL](report-b.md) · [ServiceMonitor](../../k8s/monitoring/api-servicemonitor.yaml) · [隔离集群验证记录](evidence/E-03-b-prometheus.json) |
-| C | 团队监控环境、实验 B、报告整合 | [安装与访问](../../observability/README.md) · [Helm values](../../observability/values.yaml) · [实验 B 与环境实测](report-c.md) · [证据](evidence/c-team/experiment-b-final.json)。报告整合等待 A 的完整实验 A/C。 |
+| C | 团队监控环境、实验 B、报告整合 | [安装与访问](../../observability/README.md) · [Helm values](../../observability/values.yaml) · [实验 B 与环境实测](report-c.md) · [证据](evidence/c-team/experiment-b-final.json)。最终团队报告可引用 A 本机已提交的实验 A/C 证据，并明确两个实验集群的边界。 |
 
 ## 团队环境与联调记录
 
@@ -21,11 +21,11 @@ A、B、C 在这里登记成果链接和联调结果，每项信息记录一次�
 | API 实际镜像、就绪副本、Prometheus API Targets | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | `venue-booking-api:lab3-c-2707100-20261214`；API 2/2；两个不同 Pod `up=1`、lastError 为空。[就绪快照](evidence/c-team/team-ready.json) · [Targets 截图](evidence/c-team/prometheus-targets.png)。 |
 | Dashboard 数据源、API 查询和实验时间范围 | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | 数据源 UID `prometheus`；健康查询通过；A Dashboard 已导入，20 条 PromQL 有数据。[查询核查](evidence/c-team/dashboard-queries.json)。C 冒烟不替代 A/C，正式实验时间与结论仍待 A。 |
 
-B 已在隔离 kind 集群验证两个 API Pod 分别为 UP。团队环境的结果填在上表。C 部署时可按 [报告第 3.4 节](report-b.md#34-servicemonitor-和部署) 的说明核对 namespace 和 release。A 可先用已验证的 PromQL 做面板，团队环境就绪后在同一 context 下采集实验数据。出现指标名称、标签或计算口径问题时，B 在对应 PR 协助核对。
+B 已在隔离 kind 集群验证两个 API Pod 分别为 UP。C 主机的结果填在上表；A 本机复现与实验见下节。C 部署时可按 [报告第 3.4 节](report-b.md#34-servicemonitor-和部署) 的说明核对 namespace 和 release。出现指标名称、标签或计算口径问题时，B 在对应 PR 协助核对。
 
-A 的 [实验 A 执行步骤](report-a.md#5-实验-a团队集群执行步骤待实测)已列出集群内发压、四阶段观察和截图要求。该准备记录编写时团队 context、Grafana 数据源尚未登记；C 的本轮环境登记见上表，A 正式实验时间仍待实测后补入，不以准备步骤代替实验结果。
+A 的[实验 A 记录](report-a.md#3-实验-a正常业务负载)包含集群内发压、四阶段时间与结果。此前准备阶段的“待实测”状态已由本机实测记录取代。
 
-A 已补充[实验 C 的 API Pod 删除、恢复和时间线方案](report-a.md#6-实验-capi-pod-删除与恢复执行方案待实测)。Dashboard 增加按 Pod 的抓取状态面板，故障阶段负载使用只读请求并记录失败数。故障操作须待团队 Lab3 环境与实验 A 正常负载验证后进行；此处尚无故障实测结果。
+A 的[实验 C 记录](report-a.md#4-实验-c单个-api-pod-删除与恢复)包含 API Pod 删除、抓取异常、替代 Pod 恢复时间线。故障阶段使用持续只读请求并记录失败数，操作仅针对 A 本机实验集群。
 
 2026-12-14 08:33:45 +08:00，A 在本机仅找到 `kind-venue-lab2-a`：三个节点 Ready，API 为旧 Lab2 镜像、2/2 就绪，但没有 `monitoring` namespace。[准备检查记录](evidence/E-01-a-local-readiness.txt)仅证明本机可连接 Lab2 集群；该记录早于 C 本轮部署；最新团队环境见上表及下方交接说明。
 
@@ -33,8 +33,22 @@ A 已补充[实验 C 的 API Pod 删除、恢复和时间线方案](report-a.md#
 
 环境已经满足 A 开展实测的前提。Grafana Dashboard UID `venue-booking-lab3`，namespace `venue-booking`，本机入口 `http://127.0.0.1:3000/d/venue-booking-lab3`，Prometheus `http://127.0.0.1:9090`。密码由本机 Secret 读取，不在文档中传递。组件版本、安装及访问命令见监控 README。
 
-A 的 `kind-venue-lab2-a` 与 C 的 `kind-venue-lab2` 是不同机器上的集群；上述 localhost 入口只适用于 C 主机。默认在 C 主机运行已合入的 A 脚本、共同核对结果，未配置或验证远程连接。下一步先运行正式实验 A、确认正常负载后再做实验 C；取得真实截图和时间线后由 A 更新其报告章节。C 未代填 A 的实验结论。
+A 的 `kind-venue-lab2-a` 与 C 的 `kind-venue-lab2` 是不同机器上的集群；上述 localhost 入口只适用于 C 主机。未配置或验证远程连接。A 的集群已列入[本组 Lab 2 验收记录](../lab2/acceptance.md)，属于本组实际使用的实验集群；C 的交接反馈允许 A 在本机部署监控和 B 的指标镜像后完成实验 A/C。A 据此在本机部署同版 Chart、指标镜像与 Dashboard，故障注入只作用于 `kind-venue-lab2-a / venue-booking` 的一个 API Pod。A 的镜像标签、截图和时间线均对应本机集群，不能混用 C 的截图或时间。
 
 C 已完成实验 B：手动报告 Job 完成；10:39 自动 CronJob 子任务完成；10:39:26 已恢复正式调度 `10 0 * * *`，保留 `Asia/Shanghai`、`PREVIOUS_DAY`、`Forbid`。本轮联调记录回答人是 C，不代表 A/B 已共同签署验收。
 
-联调中发现的展示改进项（交给 A）：当前 JSON 的 HTTP 错误速率与 5xx 比例面板共用默认纵轴上限 100；5xx 使用 0–1 百分比单位时界面可显示到 10000%，低速错误曲线也会被压平。PromQL 返回正常，正式实验截图前建议 A 为比例面板设 0–1、错误速率使用合理自动范围；当前 C 截图保留原交付的实际效果，不据此更改 A 的查询口径。
+联调中发现的展示改进项已修正：HTTP 错误速率使用从 0 起的自适应纵轴和 `0.01 req/s` 软上限；5xx 比例查询仍返回 0–1，面板纵轴上限改为 `1`，即显示 0–100%。[修正后实验 A 截图](evidence/a-local/dashboard-experiment-a.png)显示 409 曲线和 0–100% 的 5xx 纵轴；C 原截图仍保留原交付效果，不替换为 A 本机截图。
+
+## A 本机部署与实验 A/C 结果（2026-12-14）
+
+本节由 A 在自己的 Windows amd64 主机实测；它不是对 C 主机的远程操作或三人共同签署的验收。复现步骤与本机镜像代理差异见[监控说明](../../observability/README.md#windows-amd64-本机复现2026-12-14)。
+
+| 核对项 | 北京时间 `+08:00` | 本机配置或结果 | 证据 |
+| --- | --- | --- | --- |
+| 集群与监控 | 17:16:54 | context `kind-venue-lab2-a`；Kubernetes `v1.34.11`、三个 Ready 节点、`standard` StorageClass；Helm `v4.3.3`，release `kps` revision 7 / Chart `96.2.1` deployed；Prometheus 5Gi、Grafana 1Gi PVC Bound。 | [环境快照](evidence/a-local/E-02-a-environment.txt) |
+| API 与抓取 | 17:18:07 原始查询；实验后复核截图 | `venue-booking-api:lab3-a-c9c329f-20261214-amd64`；API 2/2；`monitoring/venue-booking-api` ServiceMonitor 的 `release=kps`；两个不同 API Pod 的 `/actuator/prometheus` Targets 均 UP，`lastError` 为空。报告选图是实验后对同两个 Pod 的再次核查。 | [Targets 原始响应](evidence/a-local/E-03-a-targets.json) · [报告选图](evidence/a-local/prometheus-api-targets-report.png) · [完整页面](evidence/a-local/prometheus-targets.png) |
+| Grafana 与 Dashboard | 17:10–17:24 | 本机 `127.0.0.1:13000`、数据源 UID `prometheus` 健康查询成功、Dashboard UID `venue-booking-lab3`；正常负载末 20 条 PromQL 均有序列，错误速率与 5xx 纵轴已修正。 | [数据源健康与面板配置](evidence/a-local/E-03-a-grafana.json) · [Dashboard 全景](evidence/a-local/dashboard-experiment-a-full.png) · [20 条原始查询](evidence/a-local/E-05-a-normal-end.json) |
+| 实验 A 正常/较高负载与恢复 | 16:55:07–17:11:00 | 集群内客户端经 `http://api:8080` 发压；正常 150 轮、较高 600 轮，创建/预期冲突/取消分别为 30/30/30 和 120/120/120；两个 API Pod 均有正请求速率，无读取失败、无 5xx。停止超过 5 分钟后，两 Pod 业务速率均为 0。 | [正常负载计数](evidence/a-local/E-05-a-normal.json) · [较高负载计数](evidence/a-local/E-06-a-high.json) · [恢复期查询](evidence/a-local/E-07-a-recovery-after-5m.json) · [报告选图](附件/图2-正常负载与恢复.png) · [报告分析](report-a.md#3-实验-a正常业务负载) |
+| 实验 C Pod 删除与恢复 | 17:12:35–17:22:52 | 17:14:38 删除 `api-7858676868-cft2r`；17:14:45 新 Pod 抓取 `up=0`；17:15:00 API 可用副本 1/2；17:16:00 新 Pod `up=1`；17:16:15 可用副本 2/2。1200 轮持续读请求全部成功，`read_failures=0`；最终两个当前 Targets UP。 | [事件与最终状态](evidence/a-local/E-08-a-fault-events.txt) · [15 秒时序](evidence/a-local/E-08-a-fault-timeline-full.json) · [客户端计数](evidence/a-local/E-08-a-fault-load.json) · [故障截图](附件/图3-单Pod故障与恢复.png) · [报告分析](report-a.md#4-实验-c单个-api-pod-删除与恢复) |
+
+任务书禁止在非本组实验集群进行故障实验；本次 A 集群是本组 Lab 2 已验收的集群，因此未触及该禁止边界。分工计划提出“统一集群”指标联调与最终共同复现，当前 A 的实测结果尚未在 C 主机同场复测。最终团队报告须明确这是两个本组实验集群上的独立批次，分别标注 context、镜像和时间范围；如要宣称单一统一集群完成三组实验，应先在同一集群重新取证。

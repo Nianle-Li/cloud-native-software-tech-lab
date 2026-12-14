@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-12-14T16:55:07+08:00",
+  "finished_at": "2026-12-14T17:00:15+08:00",
+  "elapsed_seconds": 300.0,
+  "target": "http://api:8080",
+  "venue_id": 18,
+  "reservation_date": "2026-12-16",
+  "window": [
+    "10:00",
+    "10:30"
+  ],
+  "phase": "normal",
+  "interval_seconds": 2.0,
+  "write_every": 5,
+  "cycles": 150,
+  "counts": {
+    "venues_200": 150,
+    "reservations_200": 150,
+    "created_201": 30,
+    "conflict_409": 30,
+    "cancelled_200": 30,
+    "read_failures": 0
+  }
+}
