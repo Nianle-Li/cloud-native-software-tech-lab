@@ -6,8 +6,8 @@ A、B、C 在这里登记成果链接和联调结果，每项信息记录一次�
 
 | 成员 | 负责内容 | 仓库入口与当前状态 |
 | --- | --- | --- |
-| A | Grafana Dashboard、负载脚本、实验 A/C | [Dashboard JSON](../../observability/dashboards/venue-booking-lab3.json) · [负载脚本](../../scripts/load-test.py) · [设计、PromQL 与验证记录](report-a.md)。团队 Grafana 导入及实验 A/C 集群结果待后续登记。 |
-| B | API 指标、抓取清单、指标验证与报告第 3 章 | [报告与 PromQL](report-b.md) · [ServiceMonitor](../../k8s/monitoring/api-servicemonitor.yaml) · [隔离集群验证记录](evidence/E-03-b-prometheus.json) |
+| A | Grafana Dashboard、负载脚本、实验 A/C | C 已在团队 Grafana 导入 Dashboard 并完成冒烟，正式实验 A/C 结果待 A 登记。[Dashboard JSON](../../observability/dashboards/venue-booking-lab3.json) · [负载脚本](../../scripts/load-test.py) · [设计、PromQL 与验证记录](report-a.md) |
+| B | API 指标、抓取清单、指标验证与报告第 3 章 | [报告与 PromQL](report-b.md) · [ServiceMonitor](../../k8s/monitoring/api-servicemonitor.yaml) · [隔离集群验证记录](evidence/E-03-b-prometheus.json) · [团队证据复核](report-b.md#团队集群交叉复核) |
 | C | 团队监控环境、实验 B、报告整合 | [安装与访问](../../observability/README.md) · [Helm values](../../observability/values.yaml) · [实验 B 与环境实测](report-c.md) · [证据](evidence/c-team/experiment-b-final.json)。报告整合等待 A 的完整实验 A/C。 |
 
 ## 团队环境与联调记录
@@ -20,8 +20,9 @@ A、B、C 在这里登记成果链接和联调结果，每项信息记录一次�
 | Helm release、Chart 版本、Prometheus/Grafana 访问命令 | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | `kps` / Chart `96.2.1`；本机 9090/3000；完整 port-forward 命令见[监控说明](../../observability/README.md#访问和联调)。 |
 | API 实际镜像、就绪副本、Prometheus API Targets | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | `venue-booking-api:lab3-c-2707100-20261214`；API 2/2；两个不同 Pod `up=1`、lastError 为空。[就绪快照](evidence/c-team/team-ready.json) · [Targets 截图](evidence/c-team/prometheus-targets.png)。 |
 | Dashboard 数据源、API 查询和实验时间范围 | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | 数据源 UID `prometheus`；健康查询通过；A Dashboard 已导入，20 条 PromQL 有数据。[查询核查](evidence/c-team/dashboard-queries.json)。C 冒烟不替代 A/C，正式实验时间与结论仍待 A。 |
+| B 复核团队 Targets 与 API 面板口径 | 2026-12-14 11:56:51 +08:00 | C（kodia） | B | 对照 C 在 `kind-venue-lab2` 的实际快照与已合入的 Dashboard JSON，确认两个 UP 目标、7 个 API 面板的 8 条 PromQL、201/409/取消 200 累计值及平均/P95 查询。隔离集群另有重复取消证据。A 可按报告的采样说明核对正式实验数据。[复核结果](report-b.md#团队集群交叉复核) |
 
-B 已在隔离 kind 集群验证两个 API Pod 分别为 UP。团队环境的结果填在上表。C 部署时可按 [报告第 3.4 节](report-b.md#34-servicemonitor-和部署) 的说明核对 namespace 和 release。A 可先用已验证的 PromQL 做面板，团队环境就绪后在同一 context 下采集实验数据。出现指标名称、标签或计算口径问题时，B 在对应 PR 协助核对。
+B 已在隔离 kind 集群验证两个 API Pod 分别为 UP。团队集群的实测由 C 采集，B 已复核归档中的 Targets 和 Dashboard 查询。A 开展正式实验时可用原始计数与客户端输出核对业务事件，并用固定 5 分钟窗口比较各阶段趋势。Grafana 错误速率和 5xx 比例的纵轴调整见下方 C 的交接事项。[指标解释与查询](report-b.md#35-指标正确性验证)
 
 A 的 [实验 A 执行步骤](report-a.md#5-实验-a团队集群执行步骤待实测)已列出集群内发压、四阶段观察和截图要求。该准备记录编写时团队 context、Grafana 数据源尚未登记；C 的本轮环境登记见上表，A 正式实验时间仍待实测后补入，不以准备步骤代替实验结果。
 
