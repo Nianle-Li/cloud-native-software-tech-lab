@@ -6,7 +6,7 @@ A、B、C 在这里登记成果链接和联调结果，每项信息记录一次�
 
 | 成员 | 负责内容 | 仓库入口与当前状态 |
 | --- | --- | --- |
-| A | Grafana Dashboard、负载脚本、实验 A/C | 第一阶段：[负载脚本](../../scripts/load-test.py) · [A 的设计与验证记录](report-a.md)。Dashboard JSON 和实验 A/C 集群结果待后续步骤登记。API 查询可从 [B 的 PromQL](report-b.md#给-dashboard-的-promql) 直接取用。 |
+| A | Grafana Dashboard、负载脚本、实验 A/C | [Dashboard JSON](../../observability/dashboards/venue-booking-lab3.json) · [负载脚本](../../scripts/load-test.py) · [设计、PromQL 与验证记录](report-a.md)。团队 Grafana 导入及实验 A/C 集群结果待后续登记。 |
 | B | API 指标、抓取清单、指标验证与报告第 3 章 | [报告与 PromQL](report-b.md) · [ServiceMonitor](../../k8s/monitoring/api-servicemonitor.yaml) · [隔离集群验证记录](evidence/E-03-b-prometheus.json) |
 | C | 团队监控环境、实验 B、报告整合 | 部署后填写下表，并在此链接 Helm 配置和实验 B 的结果。总报告引用各成员的实测证据。 |
 
