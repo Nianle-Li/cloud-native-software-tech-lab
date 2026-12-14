@@ -22,7 +22,7 @@ python scripts/load-test.py --base-url http://api:8080 --venue-id 4 \
 
 命令中的场地、日期和时间只是参数示例，运行前必须根据团队集群实际数据替换。脚本会在数据库保留已取消的预约记录，实验时应使用专门测试场地和时段，避免与真实预约竞争。若客户端采用 `kubectl port-forward svc/api`，不能据此推断多个副本的分流；应使用集群内客户端或其他实际经过 Service 的链路。
 
-实验计划按空闲、正常负载、较高负载、恢复四个阶段记录北京时间起止、相同的 PromQL 查询窗口、负载参数、请求计数及对应截图。较高负载阶段缩短 `--interval`，恢复阶段停止脚本并继续观测。集群实测及阶段参数确认后补充结果，不预填数值。
+实验按空闲、正常负载、较高负载、恢复四个阶段记录北京时间起止、相同的 PromQL 查询窗口、负载参数、请求计数及对应截图。较高负载阶段缩短 `--interval`，恢复阶段停止脚本并继续观测；实际参数和结果见第 5 节。
 
 ## 3. 本步验证
 
@@ -93,14 +93,14 @@ if ($LASTEXITCODE -ne 0) { throw '较高负载阶段失败，停止实验并检�
 
 Grafana 中将时间范围设为覆盖四阶段的**绝对北京时间范围**。保存一张完整 Dashboard 截图，以及请求速率（路由/Pod）、409 与时段冲突、平均/P95、CPU/内存面板的清晰截图；截图需显示查询条件、时间轴和图例。另保存 `kubectl get deployment api`、API Pod 列表和两个 `up=1` 的查询输出。按阶段记录开始/结束时间、脚本参数与 JSON 计数、各面板观察值和原因，重点核对两个 Pod 的请求速率均出现正值。若某面板无数据，先核对实际指标名、标签、namespace 和抓取窗口，再记录原因。
 
-[实验 A Dashboard 全景](evidence/a-local/dashboard-experiment-a-full.png)使用固定范围 `2026-12-14 16:42:00–17:10:00 +08:00`；页面上部的[清晰截图](evidence/a-local/dashboard-experiment-a.png)便于核对请求速率、409/冲突、5xx 和耗时，完整截图包含 CPU、内存和 Pod 分流。
+[实验 A Dashboard 全景](evidence/a-local/dashboard-experiment-a-recovery.png)使用固定范围 `2026-12-14 16:42:00–17:11:30 +08:00`，完整覆盖超过 5 分钟的恢复期；页面上部的[清晰截图](evidence/a-local/dashboard-experiment-a.png)便于核对请求速率、409/冲突、5xx 和耗时，完整截图包含 CPU、内存和 Pod 分流。
 
 | 阶段 | 北京时间起止 | 脚本参数与请求计数 | Dashboard/PromQL 证据 | 结果解释 |
 | --- | --- | --- | --- | --- |
 | 空闲基线 | 16:44:52 取证；正常负载前超过 10 分钟 | 未运行负载脚本 | [原始查询](evidence/a-local/E-04-a-baseline.json) | 业务 `rate` 尚无足够请求样本，两个 API 抓取目标均为 1；空结果不记作 0 req/s。 |
 | 正常负载 | 16:55:07–17:00:15 | 2 秒/轮、150 轮；读 300、创建 30、预期冲突 30、取消 30；[客户端计数](evidence/a-local/E-05-a-normal.json) | [17:00:27 查询](evidence/a-local/E-05-a-normal-end.json) | API 两 Pod 分别为 0.587、0.671 req/s；409 为 0.096 req/s，业务冲突为 0.099 次/s；5xx 比例为 0。 |
 | 较高负载 | 17:00:29–17:05:37 | 0.5 秒/轮、600 轮；读 1200、创建 120、预期冲突 120、取消 120；[客户端计数](evidence/a-local/E-06-a-high.json) | [17:03:00 历史查询](evidence/a-local/E-06-a-high-1703.json) | API 两 Pod 分别为 1.531、1.586 req/s；合计 3.118 req/s，约为正常阶段末 1.258 req/s 的 2.48 倍。 |
-| 停止与恢复 | 17:05:37 停止；17:10:16 取证 | 停止发压、继续观察超过 4 分 30 秒 | [恢复期查询](evidence/a-local/E-07-a-recovery.json) | 合计 0.193 req/s；5 分钟 `rate` 窗口仍有尾部请求，不能把此值解释为仍在运行负载脚本。 |
+| 停止与恢复 | 17:05:37 停止；17:10:16、17:11:00 取证 | 停止发压、继续观察超过 5 分钟 | [过渡快照](evidence/a-local/E-07-a-recovery.json) · [5 分钟后查询](evidence/a-local/E-07-a-recovery-after-5m.json) | 17:10:16 合计仍为 0.193 req/s，是 5 分钟 `rate` 窗口中的尾部请求；17:11:00 两 Pod 的业务速率均为 0。 |
 
 最后清理临时客户端：
 
@@ -164,3 +164,11 @@ Grafana 至少保存以下**同一绝对时间范围**的截图：① Deployment
 | 完整负载结束并复核 | 17:22:52；17:23 后复核 | [客户端计数](evidence/a-local/E-08-a-fault-load.json) · [最终查询](evidence/a-local/E-08-a-fault-final.json) · [Targets 截图](evidence/a-local/prometheus-targets.png) | 10 分钟持续读请求共 2400 次 HTTP 200、`read_failures=0`；最终 API 2/2，当前两 Pod `up=1`。 |
 
 本次删除的直接影响是 API 可用副本短暂降为 1，并触发替代 Pod 启动；Service 将持续读请求交给存活副本，客户端未观察到失败或 5xx。新 Pod 启动约需 82 秒，期间启动探针报告连接拒绝，随后恢复就绪与抓取。旧 Pod 的请求速率因 `rate(...[5m])` 窗口仍保留一段时间，不能据此认定它还在处理新请求。`up=0` 记录的是新 Pod 尚未准备好的抓取失败，并非旧 Pod 必然先变为 DOWN。该结果只证明本次单 Pod 删除场景下服务连续可用，不能外推为任意故障下都无中断。最终状态由[当前 Targets](evidence/a-local/E-03-a-targets.json)、Deployment 与客户端计数共同核对，并已在[联调文档](integration.md)登记。
+
+## 7. 结论、局限与交接
+
+实验 A 的预期是提高请求频率后，API 请求速率、预期 409 和业务冲突指标同步上升，两个副本都实际处理请求；实测与此一致。响应时间没有随负载单调上升，故不能仅凭两段短时实验判断系统容量上限。实验 C 的预期是单 Pod 删除会造成短暂的副本与抓取目标变化，并由 Deployment 自动补齐；实测中 Prometheus 记录了 1/2、随后 2/2，以及新 Pod `up=0`、随后 `up=1`，客户端在本次故障中没有失败。
+
+最有助于解释本次行为的是“API 请求速率 · Pod”面板：它证明 Service 流量确实分配到两个副本，并显示故障后存活副本承接流量、新副本开始处理请求。判断故障和恢复仍须结合 Deployment 可用副本与 API 抓取状态。Dashboard 可回答速率、错误、延迟及副本是否变化；它不能指出某一具体请求为何慢、某次 409 的完整业务上下文，也不能独自解释启动探针连接拒绝的代码路径。这些问题需要带请求标识的应用日志和跨服务调用追踪。Prometheus 15 秒抓取与 5 分钟 `rate` 窗口使短暂变化存在采样与平滑延迟；本实验也未进行并发容量上限测试。
+
+本机复现遇到 Maven 依赖下载缓慢、Grafana 镜像代理不可用和 Helm 4 升级字段冲突；处理过程及可复现配置见[监控说明](../../observability/README.md#windows-amd64-本机复现2026-12-14)。C 主机的实验 B 与本机实验 A/C 属于不同集群，最终小组报告由 C 整合时应分别标注 context、镜像与时间，并在[联调文档](integration.md)确认共同复核结果；本章不代称跨主机联合验收已经完成。
