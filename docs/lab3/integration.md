@@ -33,7 +33,7 @@ A 的[实验 C 记录](report-a.md#4-实验-c单个-api-pod-删除与恢复)包�
 
 环境已经满足 A 开展实测的前提。Grafana Dashboard UID `venue-booking-lab3`，namespace `venue-booking`，本机入口 `http://127.0.0.1:3000/d/venue-booking-lab3`，Prometheus `http://127.0.0.1:9090`。密码由本机 Secret 读取，不在文档中传递。组件版本、安装及访问命令见监控 README。
 
-A 的 `kind-venue-lab2-a` 与 C 的 `kind-venue-lab2` 是不同机器上的集群；上述 localhost 入口只适用于 C 主机。未配置或验证远程连接。A 根据 C 已合入的配置，在本机独立部署同版 Chart、B 指标镜像与 Dashboard，随后完成实验 A/C；A 的镜像标签、截图和时间线均对应本机集群，不能混用 C 的截图或时间。
+A 的 `kind-venue-lab2-a` 与 C 的 `kind-venue-lab2` 是不同机器上的集群；上述 localhost 入口只适用于 C 主机。未配置或验证远程连接。A 的集群已列入[本组 Lab 2 验收记录](../lab2/acceptance.md)，属于本组实际使用的实验集群；C 的交接反馈允许 A 在本机部署监控和 B 的指标镜像后完成实验 A/C。A 据此在本机部署同版 Chart、指标镜像与 Dashboard，故障注入只作用于 `kind-venue-lab2-a / venue-booking` 的一个 API Pod。A 的镜像标签、截图和时间线均对应本机集群，不能混用 C 的截图或时间。
 
 C 已完成实验 B：手动报告 Job 完成；10:39 自动 CronJob 子任务完成；10:39:26 已恢复正式调度 `10 0 * * *`，保留 `Asia/Shanghai`、`PREVIOUS_DAY`、`Forbid`。本轮联调记录回答人是 C，不代表 A/B 已共同签署验收。
 
@@ -51,4 +51,4 @@ C 已完成实验 B：手动报告 Job 完成；10:39 自动 CronJob 子任务�
 | 实验 A 正常/较高负载与恢复 | 16:55:07–17:11:00 | 集群内客户端经 `http://api:8080` 发压；正常 150 轮、较高 600 轮，创建/预期冲突/取消分别为 30/30/30 和 120/120/120；两个 API Pod 均有正请求速率，无读取失败、无 5xx。停止超过 5 分钟后，两 Pod 业务速率均为 0。 | [正常负载计数](evidence/a-local/E-05-a-normal.json) · [较高负载计数](evidence/a-local/E-06-a-high.json) · [恢复期查询](evidence/a-local/E-07-a-recovery-after-5m.json) · [报告选图](附件/图2-正常负载与恢复.png) · [报告分析](report-a.md#3-实验-a正常业务负载) |
 | 实验 C Pod 删除与恢复 | 17:12:35–17:22:52 | 17:14:38 删除 `api-7858676868-cft2r`；17:14:45 新 Pod 抓取 `up=0`；17:15:00 API 可用副本 1/2；17:16:00 新 Pod `up=1`；17:16:15 可用副本 2/2。1200 轮持续读请求全部成功，`read_failures=0`；最终两个当前 Targets UP。 | [事件与最终状态](evidence/a-local/E-08-a-fault-events.txt) · [15 秒时序](evidence/a-local/E-08-a-fault-timeline-full.json) · [客户端计数](evidence/a-local/E-08-a-fault-load.json) · [故障截图](附件/图3-单Pod故障与恢复.png) · [报告分析](report-a.md#4-实验-c单个-api-pod-删除与恢复) |
 
-最终团队报告整合时，应分别标注 A 本机实验 A/C 与 C 主机实验 B 的 context、镜像和时间范围；当前 A 的实测结果尚未经过 C 主机上的同场复测。
+任务书禁止在非本组实验集群进行故障实验；本次 A 集群是本组 Lab 2 已验收的集群，因此未触及该禁止边界。分工计划提出“统一集群”指标联调与最终共同复现，当前 A 的实测结果尚未在 C 主机同场复测。最终团队报告须明确这是两个本组实验集群上的独立批次，分别标注 context、镜像和时间范围；如要宣称单一统一集群完成三组实验，应先在同一集群重新取证。
