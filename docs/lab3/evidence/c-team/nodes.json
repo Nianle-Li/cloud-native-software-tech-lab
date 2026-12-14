@@ -1,0 +1,1011 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "node.alpha.kubernetes.io/ttl": "0",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-11-15T08:52:34Z",
+                "labels": {
+                    "beta.kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "kubernetes.io/hostname": "venue-lab2-control-plane",
+                    "kubernetes.io/os": "linux",
+                    "node-role.kubernetes.io/control-plane": "",
+                    "node.kubernetes.io/exclude-from-external-load-balancers": ""
+                },
+                "name": "venue-lab2-control-plane",
+                "resourceVersion": "1071698",
+                "uid": "ea802a3a-c04e-4554-a008-6c48d78a878f"
+            },
+            "spec": {
+                "podCIDR": "10.244.0.0/24",
+                "podCIDRs": [
+                    "10.244.0.0/24"
+                ],
+                "providerID": "kind://docker/venue-lab2/venue-lab2-control-plane",
+                "taints": [
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node-role.kubernetes.io/control-plane"
+                    }
+                ]
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "172.20.0.4",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "venue-lab2-control-plane",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "11",
+                    "ephemeral-storage": "474095688Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "hugepages-32Mi": "0",
+                    "hugepages-64Ki": "0",
+                    "memory": "8024332Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "11",
+                    "ephemeral-storage": "474095688Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "hugepages-32Mi": "0",
+                    "hugepages-64Ki": "0",
+                    "memory": "8024332Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:28:29Z",
+                        "lastTransitionTime": "2026-11-15T08:52:33Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:28:29Z",
+                        "lastTransitionTime": "2026-11-15T08:52:33Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:28:29Z",
+                        "lastTransitionTime": "2026-11-15T08:52:33Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:28:29Z",
+                        "lastTransitionTime": "2026-11-15T08:52:54Z",
+                        "message": "kubelet is posting ready status",
+                        "reason": "KubeletReady",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "features": {
+                    "supplementalGroupsPolicy": true
+                },
+                "images": [
+                    {
+                        "names": [
+                            "docker.io/library/venue-booking-api:member5-v1"
+                        ],
+                        "sizeBytes": 196028214
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:49f3eabfc4eb9d320e3d22ba3b5044def48ac4858eef87c3727d09bdf1ae1a0e",
+                            "docker.io/library/venue-booking-api:lab2-20261113"
+                        ],
+                        "sizeBytes": 191686552
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:f70848e0ee9dd0e8200b939dab078b084bde1b5ac5859d01bbd7cf8bef890133",
+                            "docker.io/library/postgres:16.15-bookworm"
+                        ],
+                        "sizeBytes": 153156739
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:fa3c29f5e14d5a44df02bfd46fc881294c058d16198c238b574f4960aabae01c"
+                        ],
+                        "sizeBytes": 153146740
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:b70b1b27465d9d88f53c37d16dd4360495b531204f435580f43d3b77e0d94fd2",
+                            "registry.k8s.io/kube-apiserver-arm64:v1.34.11",
+                            "registry.k8s.io/kube-apiserver:v1.34.11"
+                        ],
+                        "sizeBytes": 84226419
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:f9095d949175252cb1714ced7f5347294ec0db306a8927c465efbf963ce32b89",
+                            "registry.k8s.io/kube-proxy-arm64:v1.34.11",
+                            "registry.k8s.io/kube-proxy:v1.34.11"
+                        ],
+                        "sizeBytes": 78172361
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:5640653153af638d4802368514ba06d40ec0f512d1767efa013222bc727bee92",
+                            "registry.k8s.io/kube-controller-manager-arm64:v1.34.11",
+                            "registry.k8s.io/kube-controller-manager:v1.34.11"
+                        ],
+                        "sizeBytes": 72233180
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:c31e639de86284e39caaea5b835d10412525283296ea45d96f8f636aa0c0cfc4",
+                            "registry.k8s.io/kube-scheduler-arm64:v1.34.11",
+                            "registry.k8s.io/kube-scheduler:v1.34.11"
+                        ],
+                        "sizeBytes": 51720412
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/venue-booking-notification:member5-v1"
+                        ],
+                        "sizeBytes": 50506132
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/python:3.12-slim-bookworm"
+                        ],
+                        "sizeBytes": 44936622
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/kindnetd:v20260820-69b56db7"
+                        ],
+                        "sizeBytes": 35652389
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-19@sha256:592ca490ba32f30cf81f1c56fe610162ae66789f8f2dda3cb01a541ccb6dfcc9",
+                            "docker.io/library/venue-booking-frontend:lab2-report-query-02"
+                        ],
+                        "sizeBytes": 27829450
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:0521d2c9b62c42e81942e9012d13f25cb6f79a35b8391b7eb28a29cfaa063fe8",
+                            "docker.io/library/venue-booking-frontend:lab2-eda8edd"
+                        ],
+                        "sizeBytes": 27829102
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:010230232b8a98689d32a0210bc27e2340642039d9eb65b8fd7f779a83ffcfbe",
+                            "docker.io/library/lab2-env-check:22e0c990"
+                        ],
+                        "sizeBytes": 25780154
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/etcd:3.6.5-0"
+                        ],
+                        "sizeBytes": 21136588
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/coredns/coredns:v1.12.1"
+                        ],
+                        "sizeBytes": 20392204
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/local-path-provisioner:v20260820-69b56db7"
+                        ],
+                        "sizeBytes": 14217939
+                    },
+                    {
+                        "names": [
+                            "quay.io/prometheus/node-exporter@sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3",
+                            "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+                        ],
+                        "sizeBytes": 13168944
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:b6de3acbad0d199bba5f811686472e4660f1b85a44ab0ab8b8004c19d805d6d9"
+                        ],
+                        "sizeBytes": 5970656
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:2dac93009bda24147bf4c99455a92b3d0ffd13c00dc39b049ab9dfa3d4dad750"
+                        ],
+                        "sizeBytes": 5970602
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/local-path-helper:v20260131-7181c60a"
+                        ],
+                        "sizeBytes": 2740462
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:07a4ac054e7389a3422dfa867b6f14cbca426b0f0aa8a772f3c75fd3898e30b5"
+                        ],
+                        "sizeBytes": 2599734
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:3da7d99a2383470f26d0ed587f43dbc59c25d2c8e3edba082dac1b7eea59662a",
+                            "docker.io/library/venue-booking-node-check:lab2-20261116-01"
+                        ],
+                        "sizeBytes": 1902960
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:f21260b56c8a4c6467e204d07bfb07a9013c0d95e1efdd57ccdf08935f450387",
+                            "docker.io/library/venue-booking-node-check:lab2-20261115-01"
+                        ],
+                        "sizeBytes": 1902943
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/pause:3.10"
+                        ],
+                        "sizeBytes": 267933
+                    }
+                ],
+                "nodeInfo": {
+                    "architecture": "arm64",
+                    "bootID": "1533b77f-553a-4a12-b836-64b24b4de9de",
+                    "containerRuntimeVersion": "containerd://2.3.4",
+                    "kernelVersion": "6.12.72-linuxkit",
+                    "kubeProxyVersion": "",
+                    "kubeletVersion": "v1.34.11",
+                    "machineID": "522e055bc6614a1795e8b9d0732279d5",
+                    "operatingSystem": "linux",
+                    "osImage": "Debian GNU/Linux 13 (trixie)",
+                    "swap": {
+                        "capacity": 1073737728
+                    },
+                    "systemUUID": "522e055bc6614a1795e8b9d0732279d5"
+                },
+                "runtimeHandlers": [
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": ""
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "runc"
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "test-handler"
+                    }
+                ]
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "node.alpha.kubernetes.io/ttl": "0",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-11-15T08:52:44Z",
+                "labels": {
+                    "beta.kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "kubernetes.io/hostname": "venue-lab2-worker",
+                    "kubernetes.io/os": "linux"
+                },
+                "name": "venue-lab2-worker",
+                "resourceVersion": "1072028",
+                "uid": "9e829dfd-cba5-470e-8666-bbc6a5655c76"
+            },
+            "spec": {
+                "podCIDR": "10.244.2.0/24",
+                "podCIDRs": [
+                    "10.244.2.0/24"
+                ],
+                "providerID": "kind://docker/venue-lab2/venue-lab2-worker"
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "172.20.0.3",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "venue-lab2-worker",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "11",
+                    "ephemeral-storage": "474095688Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "hugepages-32Mi": "0",
+                    "hugepages-64Ki": "0",
+                    "memory": "8024332Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "11",
+                    "ephemeral-storage": "474095688Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "hugepages-32Mi": "0",
+                    "hugepages-64Ki": "0",
+                    "memory": "8024332Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:31:05Z",
+                        "lastTransitionTime": "2026-11-15T08:52:44Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:31:05Z",
+                        "lastTransitionTime": "2026-11-15T08:52:44Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:31:05Z",
+                        "lastTransitionTime": "2026-11-15T08:52:44Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:31:05Z",
+                        "lastTransitionTime": "2026-11-15T08:52:56Z",
+                        "message": "kubelet is posting ready status",
+                        "reason": "KubeletReady",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "features": {
+                    "supplementalGroupsPolicy": true
+                },
+                "images": [
+                    {
+                        "names": [
+                            "docker.io/library/venue-booking-api:member5-v1"
+                        ],
+                        "sizeBytes": 196028214
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:49f3eabfc4eb9d320e3d22ba3b5044def48ac4858eef87c3727d09bdf1ae1a0e",
+                            "docker.io/library/venue-booking-api:lab2-20261113"
+                        ],
+                        "sizeBytes": 191686552
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:f70848e0ee9dd0e8200b939dab078b084bde1b5ac5859d01bbd7cf8bef890133",
+                            "docker.io/library/postgres:16.15-bookworm"
+                        ],
+                        "sizeBytes": 153156739
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:fa3c29f5e14d5a44df02bfd46fc881294c058d16198c238b574f4960aabae01c"
+                        ],
+                        "sizeBytes": 153146740
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:b70b1b27465d9d88f53c37d16dd4360495b531204f435580f43d3b77e0d94fd2",
+                            "registry.k8s.io/kube-apiserver-arm64:v1.34.11",
+                            "registry.k8s.io/kube-apiserver:v1.34.11"
+                        ],
+                        "sizeBytes": 84226419
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:f9095d949175252cb1714ced7f5347294ec0db306a8927c465efbf963ce32b89",
+                            "registry.k8s.io/kube-proxy-arm64:v1.34.11",
+                            "registry.k8s.io/kube-proxy:v1.34.11"
+                        ],
+                        "sizeBytes": 78172361
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:5640653153af638d4802368514ba06d40ec0f512d1767efa013222bc727bee92",
+                            "registry.k8s.io/kube-controller-manager-arm64:v1.34.11",
+                            "registry.k8s.io/kube-controller-manager:v1.34.11"
+                        ],
+                        "sizeBytes": 72233180
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:c31e639de86284e39caaea5b835d10412525283296ea45d96f8f636aa0c0cfc4",
+                            "registry.k8s.io/kube-scheduler-arm64:v1.34.11",
+                            "registry.k8s.io/kube-scheduler:v1.34.11"
+                        ],
+                        "sizeBytes": 51720412
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/venue-booking-notification:member5-v1"
+                        ],
+                        "sizeBytes": 50506132
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/python:3.12-slim-bookworm"
+                        ],
+                        "sizeBytes": 44936622
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/kindnetd:v20260820-69b56db7"
+                        ],
+                        "sizeBytes": 35652389
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-19@sha256:592ca490ba32f30cf81f1c56fe610162ae66789f8f2dda3cb01a541ccb6dfcc9",
+                            "docker.io/library/venue-booking-frontend:lab2-report-query-02"
+                        ],
+                        "sizeBytes": 27829450
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:0521d2c9b62c42e81942e9012d13f25cb6f79a35b8391b7eb28a29cfaa063fe8",
+                            "docker.io/library/venue-booking-frontend:lab2-eda8edd"
+                        ],
+                        "sizeBytes": 27829102
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:010230232b8a98689d32a0210bc27e2340642039d9eb65b8fd7f779a83ffcfbe",
+                            "docker.io/library/lab2-env-check:22e0c990"
+                        ],
+                        "sizeBytes": 25780629
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/etcd:3.6.5-0"
+                        ],
+                        "sizeBytes": 21136588
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/metrics-server/metrics-server@sha256:b2d2efaf5ac3b366ed0f839d2412a2c4279d4fc2a2a733f12c52133faed36c41",
+                            "registry.k8s.io/metrics-server/metrics-server:v0.8.1"
+                        ],
+                        "sizeBytes": 20624204
+                    },
+                    {
+                        "names": [
+                            "quay.io/prometheus-operator/prometheus-operator@sha256:7986c2afa118c9dea07d01c5e1a29555824582e92f6ee8607591d1a7178acf29",
+                            "quay.io/prometheus-operator/prometheus-operator:v0.95.2"
+                        ],
+                        "sizeBytes": 20491005
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/coredns/coredns:v1.12.1"
+                        ],
+                        "sizeBytes": 20392204
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/local-path-provisioner:v20260820-69b56db7"
+                        ],
+                        "sizeBytes": 14217939
+                    },
+                    {
+                        "names": [
+                            "quay.io/prometheus/node-exporter@sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3",
+                            "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+                        ],
+                        "sizeBytes": 13168944
+                    },
+                    {
+                        "names": [
+                            "ghcr.io/jkroepke/kube-webhook-certgen@sha256:37829ee2ea964422ab07eaac6b33d81245918173e69f0db9396724f48895672d",
+                            "ghcr.io/jkroepke/kube-webhook-certgen:1.11.2"
+                        ],
+                        "sizeBytes": 8329959
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:b6de3acbad0d199bba5f811686472e4660f1b85a44ab0ab8b8004c19d805d6d9"
+                        ],
+                        "sizeBytes": 5970656
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:2dac93009bda24147bf4c99455a92b3d0ffd13c00dc39b049ab9dfa3d4dad750"
+                        ],
+                        "sizeBytes": 5970602
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/local-path-helper:v20260131-7181c60a"
+                        ],
+                        "sizeBytes": 2740462
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:07a4ac054e7389a3422dfa867b6f14cbca426b0f0aa8a772f3c75fd3898e30b5"
+                        ],
+                        "sizeBytes": 2599734
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:3da7d99a2383470f26d0ed587f43dbc59c25d2c8e3edba082dac1b7eea59662a",
+                            "docker.io/library/venue-booking-node-check:lab2-20261116-01"
+                        ],
+                        "sizeBytes": 1902960
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:f21260b56c8a4c6467e204d07bfb07a9013c0d95e1efdd57ccdf08935f450387",
+                            "docker.io/library/venue-booking-node-check:lab2-20261115-01"
+                        ],
+                        "sizeBytes": 1902943
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/pause:3.10"
+                        ],
+                        "sizeBytes": 267933
+                    }
+                ],
+                "nodeInfo": {
+                    "architecture": "arm64",
+                    "bootID": "1533b77f-553a-4a12-b836-64b24b4de9de",
+                    "containerRuntimeVersion": "containerd://2.3.4",
+                    "kernelVersion": "6.12.72-linuxkit",
+                    "kubeProxyVersion": "",
+                    "kubeletVersion": "v1.34.11",
+                    "machineID": "783c20cf3810405ca3aea376e02d19ea",
+                    "operatingSystem": "linux",
+                    "osImage": "Debian GNU/Linux 13 (trixie)",
+                    "swap": {
+                        "capacity": 1073737728
+                    },
+                    "systemUUID": "783c20cf3810405ca3aea376e02d19ea"
+                },
+                "runtimeHandlers": [
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": ""
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "runc"
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "test-handler"
+                    }
+                ]
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Node",
+            "metadata": {
+                "annotations": {
+                    "node.alpha.kubernetes.io/ttl": "0",
+                    "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+                },
+                "creationTimestamp": "2026-11-15T08:52:43Z",
+                "labels": {
+                    "beta.kubernetes.io/arch": "arm64",
+                    "beta.kubernetes.io/os": "linux",
+                    "kubernetes.io/arch": "arm64",
+                    "kubernetes.io/hostname": "venue-lab2-worker2",
+                    "kubernetes.io/os": "linux"
+                },
+                "name": "venue-lab2-worker2",
+                "resourceVersion": "1072027",
+                "uid": "4baf29d6-c2f7-4d9a-8ac5-8bcf3124efa0"
+            },
+            "spec": {
+                "podCIDR": "10.244.1.0/24",
+                "podCIDRs": [
+                    "10.244.1.0/24"
+                ],
+                "providerID": "kind://docker/venue-lab2/venue-lab2-worker2"
+            },
+            "status": {
+                "addresses": [
+                    {
+                        "address": "172.20.0.2",
+                        "type": "InternalIP"
+                    },
+                    {
+                        "address": "venue-lab2-worker2",
+                        "type": "Hostname"
+                    }
+                ],
+                "allocatable": {
+                    "cpu": "11",
+                    "ephemeral-storage": "474095688Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "hugepages-32Mi": "0",
+                    "hugepages-64Ki": "0",
+                    "memory": "8024332Ki",
+                    "pods": "110"
+                },
+                "capacity": {
+                    "cpu": "11",
+                    "ephemeral-storage": "474095688Ki",
+                    "hugepages-1Gi": "0",
+                    "hugepages-2Mi": "0",
+                    "hugepages-32Mi": "0",
+                    "hugepages-64Ki": "0",
+                    "memory": "8024332Ki",
+                    "pods": "110"
+                },
+                "conditions": [
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:31:05Z",
+                        "lastTransitionTime": "2026-11-15T08:52:43Z",
+                        "message": "kubelet has sufficient memory available",
+                        "reason": "KubeletHasSufficientMemory",
+                        "status": "False",
+                        "type": "MemoryPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:31:05Z",
+                        "lastTransitionTime": "2026-11-15T08:52:43Z",
+                        "message": "kubelet has no disk pressure",
+                        "reason": "KubeletHasNoDiskPressure",
+                        "status": "False",
+                        "type": "DiskPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:31:05Z",
+                        "lastTransitionTime": "2026-11-15T08:52:43Z",
+                        "message": "kubelet has sufficient PID available",
+                        "reason": "KubeletHasSufficientPID",
+                        "status": "False",
+                        "type": "PIDPressure"
+                    },
+                    {
+                        "lastHeartbeatTime": "2026-12-14T02:31:05Z",
+                        "lastTransitionTime": "2026-11-15T08:52:56Z",
+                        "message": "kubelet is posting ready status",
+                        "reason": "KubeletReady",
+                        "status": "True",
+                        "type": "Ready"
+                    }
+                ],
+                "daemonEndpoints": {
+                    "kubeletEndpoint": {
+                        "Port": 10250
+                    }
+                },
+                "features": {
+                    "supplementalGroupsPolicy": true
+                },
+                "images": [
+                    {
+                        "names": [
+                            "docker.io/grafana/grafana@sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c",
+                            "docker.io/grafana/grafana:13.4.0-distroless"
+                        ],
+                        "sizeBytes": 465806869
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/venue-booking-api:member5-v1"
+                        ],
+                        "sizeBytes": 196028214
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:49f3eabfc4eb9d320e3d22ba3b5044def48ac4858eef87c3727d09bdf1ae1a0e",
+                            "docker.io/library/venue-booking-api:lab2-20261113"
+                        ],
+                        "sizeBytes": 191686552
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:f70848e0ee9dd0e8200b939dab078b084bde1b5ac5859d01bbd7cf8bef890133",
+                            "docker.io/library/postgres:16.15-bookworm"
+                        ],
+                        "sizeBytes": 153156739
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:fa3c29f5e14d5a44df02bfd46fc881294c058d16198c238b574f4960aabae01c"
+                        ],
+                        "sizeBytes": 153146740
+                    },
+                    {
+                        "names": [
+                            "quay.io/prometheus/prometheus@sha256:733d21052814f68f8d65a336342f7f6e946a9c0575cf5a61da8a5f81dec9dba7",
+                            "quay.io/prometheus/prometheus:v3.17.0-distroless"
+                        ],
+                        "sizeBytes": 109083271
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:b70b1b27465d9d88f53c37d16dd4360495b531204f435580f43d3b77e0d94fd2",
+                            "registry.k8s.io/kube-apiserver-arm64:v1.34.11",
+                            "registry.k8s.io/kube-apiserver:v1.34.11"
+                        ],
+                        "sizeBytes": 84226419
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:f9095d949175252cb1714ced7f5347294ec0db306a8927c465efbf963ce32b89",
+                            "registry.k8s.io/kube-proxy-arm64:v1.34.11",
+                            "registry.k8s.io/kube-proxy:v1.34.11"
+                        ],
+                        "sizeBytes": 78172740
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:5640653153af638d4802368514ba06d40ec0f512d1767efa013222bc727bee92",
+                            "registry.k8s.io/kube-controller-manager-arm64:v1.34.11",
+                            "registry.k8s.io/kube-controller-manager:v1.34.11"
+                        ],
+                        "sizeBytes": 72233180
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-08-26@sha256:c31e639de86284e39caaea5b835d10412525283296ea45d96f8f636aa0c0cfc4",
+                            "registry.k8s.io/kube-scheduler-arm64:v1.34.11",
+                            "registry.k8s.io/kube-scheduler:v1.34.11"
+                        ],
+                        "sizeBytes": 51720796
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/venue-booking-notification:member5-v1"
+                        ],
+                        "sizeBytes": 50506132
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/python:3.12-slim-bookworm"
+                        ],
+                        "sizeBytes": 44936622
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/kindnetd:v20260820-69b56db7"
+                        ],
+                        "sizeBytes": 35652389
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-19@sha256:592ca490ba32f30cf81f1c56fe610162ae66789f8f2dda3cb01a541ccb6dfcc9",
+                            "docker.io/library/venue-booking-frontend:lab2-report-query-02"
+                        ],
+                        "sizeBytes": 27829450
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:0521d2c9b62c42e81942e9012d13f25cb6f79a35b8391b7eb28a29cfaa063fe8",
+                            "docker.io/library/venue-booking-frontend:lab2-eda8edd"
+                        ],
+                        "sizeBytes": 27829102
+                    },
+                    {
+                        "names": [
+                            "quay.io/kiwigrid/k8s-sidecar@sha256:52d311dcedd587421a236c4d6c621f05614c40a51386e955e0699dca97ec0880",
+                            "quay.io/kiwigrid/k8s-sidecar:2.14.3"
+                        ],
+                        "sizeBytes": 27222917
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:010230232b8a98689d32a0210bc27e2340642039d9eb65b8fd7f779a83ffcfbe",
+                            "docker.io/library/lab2-env-check:22e0c990"
+                        ],
+                        "sizeBytes": 25780154
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/etcd:3.6.5-0"
+                        ],
+                        "sizeBytes": 21136588
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/coredns/coredns:v1.12.1"
+                        ],
+                        "sizeBytes": 20392204
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:f087de8d12aa88c73469aaec9e72371c299bab95ee662144ba7a31ce848b0b47",
+                            "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
+                        ],
+                        "sizeBytes": 17791789
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/local-path-provisioner:v20260820-69b56db7"
+                        ],
+                        "sizeBytes": 14217939
+                    },
+                    {
+                        "names": [
+                            "quay.io/prometheus-operator/prometheus-config-reloader@sha256:cc74ddedad4ab1c49446971f6d51302ad4303d8660a2018af925c7f62c114304",
+                            "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2"
+                        ],
+                        "sizeBytes": 13364839
+                    },
+                    {
+                        "names": [
+                            "quay.io/prometheus/node-exporter@sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3",
+                            "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+                        ],
+                        "sizeBytes": 13168944
+                    },
+                    {
+                        "names": [
+                            "ghcr.io/jkroepke/kube-webhook-certgen@sha256:37829ee2ea964422ab07eaac6b33d81245918173e69f0db9396724f48895672d",
+                            "ghcr.io/jkroepke/kube-webhook-certgen:1.11.2"
+                        ],
+                        "sizeBytes": 8329959
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:b6de3acbad0d199bba5f811686472e4660f1b85a44ab0ab8b8004c19d805d6d9"
+                        ],
+                        "sizeBytes": 5970656
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-15@sha256:2dac93009bda24147bf4c99455a92b3d0ffd13c00dc39b049ab9dfa3d4dad750"
+                        ],
+                        "sizeBytes": 5970602
+                    },
+                    {
+                        "names": [
+                            "docker.io/kindest/local-path-helper:v20260131-7181c60a"
+                        ],
+                        "sizeBytes": 2740462
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-12-07@sha256:07a4ac054e7389a3422dfa867b6f14cbca426b0f0aa8a772f3c75fd3898e30b5"
+                        ],
+                        "sizeBytes": 2599734
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4",
+                            "docker.io/library/busybox:1.38.0"
+                        ],
+                        "sizeBytes": 1926012
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:3da7d99a2383470f26d0ed587f43dbc59c25d2c8e3edba082dac1b7eea59662a",
+                            "docker.io/library/venue-booking-node-check:lab2-20261116-01"
+                        ],
+                        "sizeBytes": 1902960
+                    },
+                    {
+                        "names": [
+                            "docker.io/library/import-2026-11-16@sha256:f21260b56c8a4c6467e204d07bfb07a9013c0d95e1efdd57ccdf08935f450387",
+                            "docker.io/library/venue-booking-node-check:lab2-20261115-01"
+                        ],
+                        "sizeBytes": 1902943
+                    },
+                    {
+                        "names": [
+                            "registry.k8s.io/pause:3.10"
+                        ],
+                        "sizeBytes": 267933
+                    }
+                ],
+                "nodeInfo": {
+                    "architecture": "arm64",
+                    "bootID": "1533b77f-553a-4a12-b836-64b24b4de9de",
+                    "containerRuntimeVersion": "containerd://2.3.4",
+                    "kernelVersion": "6.12.72-linuxkit",
+                    "kubeProxyVersion": "",
+                    "kubeletVersion": "v1.34.11",
+                    "machineID": "4eef88f2142340a8bb34dc3a7c6f9bfd",
+                    "operatingSystem": "linux",
+                    "osImage": "Debian GNU/Linux 13 (trixie)",
+                    "swap": {
+                        "capacity": 1073737728
+                    },
+                    "systemUUID": "4eef88f2142340a8bb34dc3a7c6f9bfd"
+                },
+                "runtimeHandlers": [
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": ""
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "runc"
+                    },
+                    {
+                        "features": {
+                            "recursiveReadOnlyMounts": true,
+                            "userNamespaces": true
+                        },
+                        "name": "test-handler"
+                    }
+                ]
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

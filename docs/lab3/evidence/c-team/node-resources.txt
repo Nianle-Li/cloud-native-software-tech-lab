@@ -1,0 +1,4 @@
+NAME                       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+venue-lab2-control-plane   158m         1%       1287Mi          16%
+venue-lab2-worker          372m         3%       1569Mi          20%
+venue-lab2-worker2         177m         1%       2244Mi          28%

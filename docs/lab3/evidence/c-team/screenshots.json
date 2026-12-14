@@ -1,0 +1,48 @@
+{
+  "timezone": "Asia/Shanghai",
+  "from": 1797215221273,
+  "to": 1797216121273,
+  "captures": [
+    {
+      "file": "panel-9.png",
+      "url": "http://127.0.0.1:3000/d-solo/venue-booking-lab3/babf588?orgId=1&from=2026-12-14T02:27:01.273Z&to=2026-12-14T02:42:01.273Z&timezone=Asia%2FShanghai&var-namespace=venue-booking&panelId=9&refresh=15s",
+      "capturedAt": "2026-12-14T02:42:06.570Z"
+    },
+    {
+      "file": "panel-10.png",
+      "url": "http://127.0.0.1:3000/d-solo/venue-booking-lab3/babf588?orgId=1&from=2026-12-14T02:27:01.273Z&to=2026-12-14T02:42:01.273Z&timezone=Asia%2FShanghai&var-namespace=venue-booking&panelId=10&refresh=15s",
+      "capturedAt": "2026-12-14T02:42:10.171Z"
+    },
+    {
+      "file": "panel-12.png",
+      "url": "http://127.0.0.1:3000/d-solo/venue-booking-lab3/babf588?orgId=1&from=2026-12-14T02:27:01.273Z&to=2026-12-14T02:42:01.273Z&timezone=Asia%2FShanghai&var-namespace=venue-booking&panelId=12&refresh=15s",
+      "capturedAt": "2026-12-14T02:42:13.789Z"
+    },
+    {
+      "file": "panel-13.png",
+      "url": "http://127.0.0.1:3000/d-solo/venue-booking-lab3/babf588?orgId=1&from=2026-12-14T02:27:01.273Z&to=2026-12-14T02:42:01.273Z&timezone=Asia%2FShanghai&var-namespace=venue-booking&panelId=13&refresh=15s",
+      "capturedAt": "2026-12-14T02:42:17.393Z"
+    },
+    {
+      "file": "panel-14.png",
+      "url": "http://127.0.0.1:3000/d-solo/venue-booking-lab3/babf588?orgId=1&from=2026-12-14T02:27:01.273Z&to=2026-12-14T02:42:01.273Z&timezone=Asia%2FShanghai&var-namespace=venue-booking&panelId=14&refresh=15s",
+      "capturedAt": "2026-12-14T02:42:21.013Z"
+    },
+    {
+      "file": "panel-15.png",
+      "url": "http://127.0.0.1:3000/d-solo/venue-booking-lab3/babf588?orgId=1&from=2026-12-14T02:27:01.273Z&to=2026-12-14T02:42:01.273Z&timezone=Asia%2FShanghai&var-namespace=venue-booking&panelId=15&refresh=15s",
+      "capturedAt": "2026-12-14T02:42:24.792Z"
+    },
+    {
+      "file": "dashboard-smoke.png",
+      "url": "http://127.0.0.1:3000/d/venue-booking-lab3/babf588?orgId=1&from=2026-12-14T02:27:01.273Z&to=2026-12-14T02:42:01.273Z&timezone=Asia%2FShanghai&var-namespace=venue-booking&refresh=15s",
+      "capturedAt": "2026-12-14T02:42:30.054Z"
+    },
+    {
+      "file": "prometheus-targets.png",
+      "url": "http://127.0.0.1:9090/targets?search=venue-booking",
+      "filter": "venue-booking",
+      "capturedAt": "2026-12-14T02:42:34.345Z"
+    }
+  ]
+}

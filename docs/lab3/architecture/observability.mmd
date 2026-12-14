@@ -1,0 +1,17 @@
+flowchart LR
+  Client[浏览器 / 集群内负载客户端] --> Frontend[Frontend Nginx]
+  Frontend --> Service[API Service]
+  Client --> Service
+  Service --> API[API Pods × 2]
+  API --> DB[PostgreSQL StatefulSet / PVC]
+  Job[手动 Job / CronJob 子任务] --> DB
+  SM[ServiceMonitor: monitoring/venue-booking-api] -.配置服务发现.-> P[Prometheus / 7 天 PVC]
+  P -->|逐 Pod 抓取 /actuator/prometheus| API
+  P -->|抓取对象状态| KSM[kube-state-metrics]
+  KSM -->|读取 Kubernetes API| K8S[Kubernetes API]
+  P -->|抓取 CPU / 内存| Kubelet[kubelet / cAdvisor]
+  P -->|抓取节点资源| NE[node-exporter DaemonSet]
+  G[Grafana / Dashboard / PVC] -->|PromQL 查询| P
+  K8S -.管理对象.-> API
+  K8S -.管理对象.-> Job
+  K8S -.管理对象.-> DS[node-check DaemonSet]
