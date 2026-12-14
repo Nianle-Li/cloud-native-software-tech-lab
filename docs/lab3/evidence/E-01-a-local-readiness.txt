@@ -1,0 +1,22 @@
+2026-12-14 08:33:45 +08:00 本机只读准备检查
+context: kind-venue-lab2-a
+Kubernetes: v1.34.11，3 个 Ready 节点（1 control-plane、2 worker）
+namespace: venue-booking
+API Deployment: available/desired=2/2
+API image: venue-booking-api:lab2-20261113
+API Pods: api-d866875dd-5lz55 on venue-lab2-a-worker;
+          api-d866875dd-xvs57 on venue-lab2-a-worker2
+monitoring namespace: 不存在
+Helm CLI: 本机未找到
+Docker kind containers: control-plane、worker、worker2 均运行
+
+检查命令：
+  kubectl config get-contexts
+  kubectl --context kind-venue-lab2-a get nodes -o wide
+  kubectl --context kind-venue-lab2-a -n venue-booking get deploy api -o wide
+  kubectl --context kind-venue-lab2-a -n venue-booking get pods -l app.kubernetes.io/component=api -o wide
+  kubectl --context kind-venue-lab2-a get ns monitoring --ignore-not-found -o name
+  docker ps --format '{{.Names}} {{.Status}}'
+  where.exe helm
+
+这是 Lab2 集群可连接性检查，不是 Lab3 团队环境或观测实验的验收证据。
