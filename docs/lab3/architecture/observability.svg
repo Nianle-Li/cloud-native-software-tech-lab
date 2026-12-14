@@ -47,7 +47,7 @@
 <text x="1260" y="310" font-size="16" fill="#475569">SQL</text>
 <polyline points="275,530 380,530" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="285" y="515" font-size="16" fill="#475569">PromQL</text>
-<polyline points="680,510 843,510 843,265" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="680,510 1020,510 1020,245 970,245" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="850" y="472" font-size="16" fill="#475569">逐 Pod 抓取</text>
 <polyline points="715,385 530,385 530,480" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
 <text x="550" y="370" font-size="16" fill="#475569">服务发现配置</text>
