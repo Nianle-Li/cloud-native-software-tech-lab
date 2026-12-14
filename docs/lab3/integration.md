@@ -23,9 +23,9 @@ A、B、C 在这里登记成果链接和联调结果，每项信息记录一次�
 
 B 已在隔离 kind 集群验证两个 API Pod 分别为 UP。C 主机的结果填在上表；A 本机复现与实验见下节。C 部署时可按 [报告第 3.4 节](report-b.md#34-servicemonitor-和部署) 的说明核对 namespace 和 release。出现指标名称、标签或计算口径问题时，B 在对应 PR 协助核对。
 
-A 的 [实验 A 记录](report-a.md#5-实验-a业务负载观察)包含集群内发压、四阶段时间与结果。此前准备阶段的“待实测”状态已由本机实测记录取代。
+A 的[实验 A 记录](report-a.md#3-实验-a正常业务负载)包含集群内发压、四阶段时间与结果。此前准备阶段的“待实测”状态已由本机实测记录取代。
 
-A 的[实验 C 记录](report-a.md#6-实验-capi-pod-删除与恢复)包含 API Pod 删除、抓取异常、替代 Pod 恢复时间线。故障阶段使用持续只读请求并记录失败数，操作仅针对 A 本机实验集群。
+A 的[实验 C 记录](report-a.md#4-实验-c单个-api-pod-删除与恢复)包含 API Pod 删除、抓取异常、替代 Pod 恢复时间线。故障阶段使用持续只读请求并记录失败数，操作仅针对 A 本机实验集群。
 
 2026-12-14 08:33:45 +08:00，A 在本机仅找到 `kind-venue-lab2-a`：三个节点 Ready，API 为旧 Lab2 镜像、2/2 就绪，但没有 `monitoring` namespace。[准备检查记录](evidence/E-01-a-local-readiness.txt)仅证明本机可连接 Lab2 集群；该记录早于 C 本轮部署；最新团队环境见上表及下方交接说明。
 
@@ -48,7 +48,7 @@ C 已完成实验 B：手动报告 Job 完成；10:39 自动 CronJob 子任务�
 | 集群与监控 | 17:16:54 | context `kind-venue-lab2-a`；Kubernetes `v1.34.11`、三个 Ready 节点、`standard` StorageClass；Helm `v4.3.3`，release `kps` revision 7 / Chart `96.2.1` deployed；Prometheus 5Gi、Grafana 1Gi PVC Bound。 | [环境快照](evidence/a-local/E-02-a-environment.txt) |
 | API 与抓取 | 17:18:07 原始查询；实验后复核截图 | `venue-booking-api:lab3-a-c9c329f-20261214-amd64`；API 2/2；`monitoring/venue-booking-api` ServiceMonitor 的 `release=kps`；两个不同 API Pod 的 `/actuator/prometheus` Targets 均 UP，`lastError` 为空。报告选图是实验后对同两个 Pod 的再次核查。 | [Targets 原始响应](evidence/a-local/E-03-a-targets.json) · [报告选图](evidence/a-local/prometheus-api-targets-report.png) · [完整页面](evidence/a-local/prometheus-targets.png) |
 | Grafana 与 Dashboard | 17:10–17:24 | 本机 `127.0.0.1:13000`、数据源 UID `prometheus` 健康查询成功、Dashboard UID `venue-booking-lab3`；正常负载末 20 条 PromQL 均有序列，错误速率与 5xx 纵轴已修正。 | [数据源健康与面板配置](evidence/a-local/E-03-a-grafana.json) · [Dashboard 全景](evidence/a-local/dashboard-experiment-a-full.png) · [20 条原始查询](evidence/a-local/E-05-a-normal-end.json) |
-| 实验 A 正常/较高负载与恢复 | 16:55:07–17:11:00 | 集群内客户端经 `http://api:8080` 发压；正常 150 轮、较高 600 轮，创建/预期冲突/取消分别为 30/30/30 和 120/120/120；两个 API Pod 均有正请求速率，无读取失败、无 5xx。停止超过 5 分钟后，两 Pod 业务速率均为 0。 | [正常负载计数](evidence/a-local/E-05-a-normal.json) · [较高负载计数](evidence/a-local/E-06-a-high.json) · [恢复期查询](evidence/a-local/E-07-a-recovery-after-5m.json) · [报告选图](evidence/a-local/dashboard-experiment-a-report.png) · [报告分析](report-a.md#5-实验-a业务负载观察) |
-| 实验 C Pod 删除与恢复 | 17:12:35–17:22:52 | 17:14:38 删除 `api-7858676868-cft2r`；17:14:45 新 Pod 抓取 `up=0`；17:15:00 API 可用副本 1/2；17:16:00 新 Pod `up=1`；17:16:15 可用副本 2/2。1200 轮持续读请求全部成功，`read_failures=0`；最终两个当前 Targets UP。 | [事件与最终状态](evidence/a-local/E-08-a-fault-events.txt) · [15 秒时序](evidence/a-local/E-08-a-fault-timeline-full.json) · [客户端计数](evidence/a-local/E-08-a-fault-load.json) · [故障截图](evidence/a-local/dashboard-experiment-c-complete.png) · [报告分析](report-a.md#6-实验-capi-pod-删除与恢复) |
+| 实验 A 正常/较高负载与恢复 | 16:55:07–17:11:00 | 集群内客户端经 `http://api:8080` 发压；正常 150 轮、较高 600 轮，创建/预期冲突/取消分别为 30/30/30 和 120/120/120；两个 API Pod 均有正请求速率，无读取失败、无 5xx。停止超过 5 分钟后，两 Pod 业务速率均为 0。 | [正常负载计数](evidence/a-local/E-05-a-normal.json) · [较高负载计数](evidence/a-local/E-06-a-high.json) · [恢复期查询](evidence/a-local/E-07-a-recovery-after-5m.json) · [报告选图](附件/图2-正常负载与恢复.png) · [报告分析](report-a.md#3-实验-a正常业务负载) |
+| 实验 C Pod 删除与恢复 | 17:12:35–17:22:52 | 17:14:38 删除 `api-7858676868-cft2r`；17:14:45 新 Pod 抓取 `up=0`；17:15:00 API 可用副本 1/2；17:16:00 新 Pod `up=1`；17:16:15 可用副本 2/2。1200 轮持续读请求全部成功，`read_failures=0`；最终两个当前 Targets UP。 | [事件与最终状态](evidence/a-local/E-08-a-fault-events.txt) · [15 秒时序](evidence/a-local/E-08-a-fault-timeline-full.json) · [客户端计数](evidence/a-local/E-08-a-fault-load.json) · [故障截图](附件/图3-单Pod故障与恢复.png) · [报告分析](report-a.md#4-实验-c单个-api-pod-删除与恢复) |
 
 最终团队报告整合时，应分别标注 A 本机实验 A/C 与 C 主机实验 B 的 context、镜像和时间范围；当前 A 的实测结果尚未经过 C 主机上的同场复测。
