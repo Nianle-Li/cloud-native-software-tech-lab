@@ -63,7 +63,7 @@ container_memory_working_set_bytes{namespace="venue-booking",container!="",conta
 
 应有两个不同 Pod 的 `up=1`，并与 API 两个就绪副本对应。产生业务请求并等待多次抓取后再核对请求和耗时指标；稳定速率面板需等待至少 5 分钟。实验 B 的查询、证据和结果见 `docs/lab3/report-c.md`；A 的负载与故障步骤见 `docs/lab3/report-a.md`。
 
-A 在另一台电脑上的 `kind-venue-lab2-a` 与此集群不同。默认在 C 主机运行已合并的实验脚本并共享证据、核对结果；本地 context 名称及 localhost 转发不能提供跨机器访问。远程访问需另行明确并实测，本配置不向公网开放监控或 Kubernetes API。
+A 在另一台电脑上的 `kind-venue-lab2-a` 与此集群不同；A 已按下文步骤在本机独立复现，并完成实验 A/C。本地 context 名称及 localhost 转发不能提供跨机器访问，两个集群的时间线和截图不能混用。本配置不向公网开放监控或 Kubernetes API。
 
 ## 实验 B 取证
 
@@ -77,3 +77,37 @@ kubectl --context kind-venue-lab2 -n venue-booking get cronjob venue-report-dail
 ```
 
 确认 `schedule=10 0 * * *`、`timeZone=Asia/Shanghai`、`concurrencyPolicy=Forbid`、`REPORT_WINDOW_MODE=PREVIOUS_DAY` 及新 API 镜像。最终实验结论及截图索引见 C 报告；完整实验 A/C 由 A 补充，不能将短周期调度测试描述成正式跨日实测。
+
+## Windows amd64 本机复现（2026-12-14）
+
+另一台本机 kind 集群使用 context `kind-venue-lab2-a`、集群名 `venue-lab2-a`、应用命名空间 `venue-booking`、监控命名空间 `monitoring`、`standard` StorageClass 和 `linux/amd64` 镜像。与上文 C 主机的 context、架构、镜像标签及本地端口不同。先确认三个节点 Ready、原有数据库 Secret/PVC 正常，再执行以下命令；不要删除或重建原有数据库。
+
+```powershell
+$ctx = 'kind-venue-lab2-a'
+kubectl --context $ctx get nodes
+kubectl --context $ctx get storageclass
+$env:LAB3_KUBE_CONTEXT = $ctx
+kubectl --context $ctx create namespace monitoring --dry-run=client -o yaml | kubectl --context $ctx apply -f -
+python observability/create-grafana-secret.py
+helm upgrade --install kps oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack --version 96.2.1 --kube-context $ctx --namespace monitoring -f observability/values.yaml -f observability/values-a-local.yaml --wait --timeout 10m
+```
+
+本机使用 Helm 4.3.3。若通过 `winget install Helm.Helm` 安装后当前 PowerShell 仍找不到 `helm`，新开终端并运行 `helm version`，或使用 winget 安装目录中的 `helm.exe` 全路径。Docker Hub 配置的首选镜像代理曾无法提供 Grafana 镜像，因此 [本机 values 覆盖](values-a-local.yaml)将 Grafana 13.4.0-distroless 的仓库指向 `mirror.gcr.io`；其他组件继续使用团队共享 [values](values.yaml)。首次安装已创建 CRD 和 webhook 后，遇到 webhook Job 镜像拉取失败或 Helm 4 字段冲突时，曾通过 `helm upgrade ... --no-hooks --force-conflicts --wait` 完成**已存在 release** 的升级；此恢复命令不用于全新安装。最终 release `kps` revision 7 为 deployed，Prometheus 5Gi 与 Grafana 1Gi PVC 均 Bound。
+
+本机原始 `api/Dockerfile` 在 `dependency:go-offline` 阶段受 Maven 网络影响。可用本机 Maven 缓存先生成同一 API JAR，再用 [预构建镜像 Dockerfile](../api/Dockerfile.prebuilt)封装非 root Java 17 运行时；2026-12-14 的实测镜像标签为 `venue-booking-api:lab3-a-c9c329f-20261214-amd64`。`target/` 下的 JAR 是构建产物，不提交仓库。
+
+```powershell
+$repo = (Get-Location).Path
+docker run --rm -v "${repo}\api:/workspace" -v "$env:USERPROFILE\.m2:/root/.m2" -w /workspace maven:3.9.9-eclipse-temurin-17 mvn -B '-DskipTests' package
+docker build --platform linux/amd64 -f api/Dockerfile.prebuilt -t venue-booking-api:lab3-a-c9c329f-20261214-amd64 api
+kind load docker-image venue-booking-api:lab3-a-c9c329f-20261214-amd64 --name venue-lab2-a
+kubectl kustomize --load-restrictor LoadRestrictionsNone k8s/lab3-local-a > $env:TEMP\lab3-a-app.yaml
+kubectl --context $ctx apply --dry-run=server -f $env:TEMP\lab3-a-app.yaml
+kubectl --context $ctx apply -f $env:TEMP\lab3-a-app.yaml
+kubectl --context $ctx -n venue-booking rollout status deployment/api --timeout=300s
+kubectl --context $ctx apply -f k8s/monitoring/api-servicemonitor.yaml
+```
+
+在两个终端分别转发 `19090:9090`（Prometheus）和 `13000:80`（Grafana），避免与其他本地端口冲突。Grafana 数据源 UID 为 `prometheus`；导入 [Dashboard](dashboards/venue-booking-lab3.json)时选择该数据源，命名空间变量取 `venue-booking`。本机导入后 20 条 PromQL 在负载阶段均有序列，两个 API Targets 均 UP；[实验 A/C 结果与截图](../docs/lab3/report-a.md)和[联调记录](../docs/lab3/integration.md)使用这一集群。登录密码只从本机 `monitoring/lab3-grafana-admin` Secret 读取，不写入文档。
+
+若需重新采集同一绝对时间范围的 Prometheus 查询或 Grafana 截图，可使用 `python scripts/capture-lab3-a.py --at <含时区的 ISO 时间> --output <新文件>`、`python scripts/capture-lab3-range.py --start <时间> --end <时间> --output <新文件>` 和 `node scripts/capture-lab3-dashboard.cjs --from <时间> --to <时间> --output <新 PNG>`。截图脚本使用 `frontend/node_modules/playwright` 和本机 Secret，首次运行前须在 `frontend` 目录安装项目 npm 依赖；输出文件名必须未使用。所有截图与查询均应注明实际查询时间，历史查询的 `captured_at` 与 `evaluated_at` 分别表示采集和指标计算时间。

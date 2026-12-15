@@ -11,7 +11,8 @@ SOURCE = {"type": "prometheus", "uid": "${DS_PROMETHEUS}"}
 PANELS = []
 
 
-def panel(title, description, queries, unit="short", minimum=0, kind="timeseries"):
+def panel(title, description, queries, unit="short", minimum=0, kind="timeseries",
+          maximum=None, soft_maximum=None):
     number = len(PANELS)
     targets = [{"refId": chr(65 + i), "expr": expression, "legendFormat": legend,
                 "range": True, "editorMode": "code"}
@@ -23,6 +24,10 @@ def panel(title, description, queries, unit="short", minimum=0, kind="timeseries
               "options": {"legend": {"displayMode": "table", "placement": "bottom",
                                      "calcs": ["lastNotNull"]},
                           "tooltip": {"mode": "multi", "sort": "desc"}}}
+    if maximum is not None:
+        result["fieldConfig"]["defaults"]["max"] = maximum
+    if soft_maximum is not None:
+        result["fieldConfig"]["defaults"]["custom"] = {"axisSoftMax": soft_maximum}
     PANELS.append(result)
 
 
@@ -33,14 +38,14 @@ panel("API 请求速率 · Pod", "比较两个 API Pod 是否实际接收请求�
       [(f'sum by (pod) (rate(http_server_requests_seconds_count{{{API}}}[5m]))', "{{pod}}")], "reqps")
 panel("HTTP 409 与 5xx", "409 包含多种业务冲突，不能全部视为预约时段冲突；5xx 才表示服务端错误。",
       [(f'sum by (status) (rate(http_server_requests_seconds_count{{{API},status=~"409|5.."}}[5m]))',
-        "HTTP {{status}}")], "reqps")
+        "HTTP {{status}}")], "reqps", soft_maximum=0.01)
 panel("预约时段冲突", "业务 Counter 只记录 TIME_CONFLICT，进程重启后使用 rate 再跨 Pod 聚合。",
       [(f'sum(rate(venue_reservation_conflicts_total{{{N},service="api",reason="time_conflict"}}[5m]))',
         "TIME_CONFLICT")], "ops")
 panel("5xx 比例", "只有存在业务请求时才显示比例；没有 5xx 序列时显示 0。",
       [(f'(sum(rate(http_server_requests_seconds_count{{{API},status=~"5.."}}[5m])) '
         f'or 0 * sum(rate(http_server_requests_seconds_count{{{API}}}[5m]))) '
-        f'/ (sum(rate(http_server_requests_seconds_count{{{API}}}[5m])) > 0)', "5xx / API")], "percentunit")
+        f'/ (sum(rate(http_server_requests_seconds_count{{{API}}}[5m])) > 0)', "5xx / API")], "percentunit", maximum=1)
 panel("API 响应时间 · 平均/P95", "跨 Pod 累计桶求 P95；低流量时结合 QPS 判断估计稳定性。",
       [(f'sum(rate(http_server_requests_seconds_sum{{{API}}}[5m])) '
         f'/ (sum(rate(http_server_requests_seconds_count{{{API}}}[5m])) > 0)', "平均"),

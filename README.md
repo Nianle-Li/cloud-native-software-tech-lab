@@ -81,4 +81,4 @@ docker compose ps
 | `api/` | Spring Boot API、报告程序、迁移和测试 |
 | `docs/lab1-report.md`、`docs/lab1/` | Lab 1 归档报告及其材料 |
 
-团队监控栈安装、指标镜像部署、访问、Dashboard 导入与复现步骤见 [监控环境说明](observability/README.md)；C 的环境实测、工作负载实验 B、架构及证据见 [C 的报告章节](docs/lab3/report-c.md)。A 的完整实验 A/C 仍需在团队环境执行，不能将 C 的短时冒烟当作正式负载实验。
+监控栈安装、指标镜像部署、访问、Dashboard 导入与复现步骤见[监控环境说明](observability/README.md)。C 主机的环境实测、工作负载实验 B、架构及证据见[实验 B 报告章节](docs/lab3/report-c.md)；A 已在独立的本机 kind 集群完成[实验 A/C 与 Dashboard 验证](docs/lab3/report-a.md)。两个集群的 context、镜像和实验时间分别记录在[联调文档](docs/lab3/integration.md)，最终小组报告整合时应保留这些边界。

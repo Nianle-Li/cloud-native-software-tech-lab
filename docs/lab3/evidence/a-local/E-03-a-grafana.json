@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-12-14T17:30:48+08:00",
+  "context": "kind-venue-lab2-a",
+  "datasource": {
+    "uid": "prometheus",
+    "type": "prometheus",
+    "url": "http://kps-kube-prometheus-stack-prometheus.monitoring:9090/",
+    "health": {
+      "details": {
+        "application": "Prometheus",
+        "features": {
+          "rulerApiEnabled": false
+        }
+      },
+      "message": "Successfully queried the Prometheus API.",
+      "status": "OK"
+    }
+  },
+  "dashboard": {
+    "uid": "venue-booking-lab3",
+    "title": "场地预约系统 · Lab 3 可观测性",
+    "panel_count": 15,
+    "axis_panels": {
+      "3": {
+        "unit": "reqps",
+        "max": null,
+        "axisSoftMax": 0.01
+      },
+      "5": {
+        "unit": "percentunit",
+        "max": 1,
+        "axisSoftMax": null
+      }
+    }
+  }
+}
