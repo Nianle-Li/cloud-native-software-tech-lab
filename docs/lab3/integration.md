@@ -7,7 +7,7 @@ A、B、C 在这里登记成果链接和联调结果，每项信息记录一次�
 | 成员 | 负责内容 | 仓库入口与当前状态 |
 | --- | --- | --- |
 | A | Grafana Dashboard、负载脚本、实验 A/C | [Dashboard JSON](../../observability/dashboards/venue-booking-lab3.json) · [负载脚本](../../scripts/load-test.py) · [PromQL、实验结果与分析](report-a.md) · [本机截图与原始证据](evidence/a-local/)。A 本机集群的实验 A/C 已实测；C 主机为独立集群。 |
-| B | API 指标、抓取清单、指标验证与报告第 3 章 | [报告与 PromQL](report-b.md) · [ServiceMonitor](../../k8s/monitoring/api-servicemonitor.yaml) · [隔离集群验证记录](evidence/E-03-b-prometheus.json) |
+| B | API 指标、抓取清单、指标验证与报告第 3 章 | [报告与 PromQL](report-b.md) · [ServiceMonitor](../../k8s/monitoring/api-servicemonitor.yaml) · [隔离集群验证记录](evidence/E-03-b-prometheus.json) · [团队证据复核](report-b.md#团队集群交叉复核) |
 | C | 团队监控环境、实验 B、报告整合 | [安装与访问](../../observability/README.md) · [Helm values](../../observability/values.yaml) · [实验 B 与环境实测](report-c.md) · [证据](evidence/c-team/experiment-b-final.json)。最终团队报告可引用 A 本机已提交的实验 A/C 证据，并明确两个实验集群的边界。 |
 
 ## 团队环境与联调记录
@@ -19,9 +19,10 @@ A、B、C 在这里登记成果链接和联调结果，每项信息记录一次�
 | Kubernetes context、应用 namespace、监控 namespace | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | C 主机 `kind-venue-lab2`；应用 `venue-booking`；监控 `monitoring`。跨主机不能仅凭 context 名称连接，执行边界见下文。 |
 | Helm release、Chart 版本、Prometheus/Grafana 访问命令 | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | `kps` / Chart `96.2.1`；本机 9090/3000；完整 port-forward 命令见[监控说明](../../observability/README.md#访问和联调)。 |
 | API 实际镜像、就绪副本、Prometheus API Targets | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | `venue-booking-api:lab3-c-2707100-20261214`；API 2/2；两个不同 Pod `up=1`、lastError 为空。[就绪快照](evidence/c-team/team-ready.json) · [Targets 截图](evidence/c-team/prometheus-targets.png)。 |
-| Dashboard 数据源、API 查询和实验时间范围 | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | 数据源 UID `prometheus`；健康查询通过；A Dashboard 已导入，20 条 PromQL 有数据。[查询核查](evidence/c-team/dashboard-queries.json)。C 冒烟不替代 A/C，正式实验时间与结论仍待 A。 |
+| Dashboard 数据源、API 查询和实验时间范围 | 2026-12-14 10:39:00 +08:00 | A | C（kodia） | 数据源 UID `prometheus`；健康查询通过；A Dashboard 已导入，20 条 PromQL 有数据。[查询核查](evidence/c-team/dashboard-queries.json)。C 冒烟不替代 A/C；A 的独立集群正式实验时间与结论见下节。 |
+| B 复核团队 Targets 与 API 面板口径 | 2026-12-14 11:56:51 +08:00 | C（kodia） | B | 对照 C 在 `kind-venue-lab2` 的实际快照与已合入的 Dashboard JSON，确认两个 UP 目标、7 个 API 面板的 8 条 PromQL、201/409/取消 200 累计值及平均/P95 查询。隔离集群另有重复取消证据。A 可按报告的采样说明核对正式实验数据。[复核结果](report-b.md#团队集群交叉复核) |
 
-B 已在隔离 kind 集群验证两个 API Pod 分别为 UP。C 主机的结果填在上表；A 本机复现与实验见下节。C 部署时可按 [报告第 3.4 节](report-b.md#34-servicemonitor-和部署) 的说明核对 namespace 和 release。出现指标名称、标签或计算口径问题时，B 在对应 PR 协助核对。
+B 已在隔离 kind 集群验证两个 API Pod 分别为 UP。C 主机的实测由 C 采集，B 已复核归档中的 Targets 和 Dashboard 查询；A 本机复现与实验见下节。核对业务事件时结合原始计数与客户端输出，各阶段趋势采用固定 5 分钟窗口。Grafana 错误速率和 5xx 比例的纵轴已由 A 修正，见下方交接说明。C 部署时可按 [报告第 3.4 节](report-b.md#34-servicemonitor-和部署) 核对 namespace 和 release；指标语义与查询见 [第 3.5 节](report-b.md#35-指标正确性验证)。
 
 A 的[实验 A 记录](report-a.md#3-实验-a正常业务负载)包含集群内发压、四阶段时间与结果。此前准备阶段的“待实测”状态已由本机实测记录取代。
 
