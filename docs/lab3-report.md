@@ -512,4 +512,3 @@ kube_daemonset_status_number_ready{namespace="$namespace"}
 ```promql
 up{namespace="$namespace",service="api",endpoint="http"}
 ```
-
