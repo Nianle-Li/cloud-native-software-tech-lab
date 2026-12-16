@@ -34,8 +34,8 @@ Dashboard 由[构建脚本](../../scripts/build-lab3-dashboard.py)生成，[导�
 | 5xx 比例 | `(sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*",status=~"5.."}[5m])) or 0 * sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m]))) / (sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) > 0)` | 查询结果为 0–1，Grafana 显示为 0–100%；无业务请求时无样本 | 有业务请求时显示 0%；空闲无样本时不把空结果解释为 0%。 |
 | API 响应时间 · 平均 | `sum(rate(http_server_requests_seconds_sum{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) / (sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) > 0)` | 秒；按请求数加权 | 正常末 18.4 ms，较高负载 13.8 ms；按请求数加权。 |
 | API 响应时间 · P95 | `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])))` | 秒；跨 Pod 合并桶后估算 | 正常末 69.1 ms，较高负载 43.6 ms；是直方图桶估计值。 |
-| Pod CPU 使用 | `sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="$namespace",container!="",container!="POD"}[5m]))` | 核；cAdvisor 容器使用量 | API 两 Pod 合计约 0.0505 核增至 0.0882 核。 |
-| Pod 内存使用 | `sum by (pod) (container_memory_working_set_bytes{namespace="$namespace",container!="",container!="POD"})` | 字节；working set | API 两 Pod 工作集由约 269/263 MiB 增至 274/271 MiB。 |
+| Pod CPU 使用 | `sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="$namespace",container!="",container!="POD"}[5m]))` | 核；cAdvisor 容器使用量 | API 两 Pod 合计约 0.0505 核增至 0.0883 核。 |
+| Pod 内存使用 | `sum by (pod) (container_memory_working_set_bytes{namespace="$namespace",container!="",container!="POD"})` | 字节；working set | API 两 Pod 工作集由约 269/263 MiB 增至 275/271 MiB。 |
 | Deployment 副本 | `kube_deployment_spec_replicas{namespace="$namespace"}`；`kube_deployment_status_replicas_available{namespace="$namespace"}` | 期望/可用 | 正常 API 2/2；故障窗口可用副本 1/2，再恢复 2/2。 |
 | StatefulSet 副本 | `kube_statefulset_replicas{namespace="$namespace"}`；`kube_statefulset_status_replicas_ready{namespace="$namespace"}` | 期望/就绪 | database StatefulSet 期望/就绪为 1/1。 |
 | Pod 容器重启 | `sum by (pod) (kube_pod_container_status_restarts_total{namespace="$namespace"})` | 次；Pod 更替会换时间序列 | 当前 API Pod 重启计数为 0；Pod 删除是更换序列。 |
@@ -74,7 +74,7 @@ kubectl --context kind-venue-lab2-a -n venue-booking exec lab3-a-load-client -- 
 
 正常阶段末 API 合计 1.258 req/s，较高负载阶段 17:03:00 合计 3.118 req/s，约为前者的 2.48 倍；两个 Pod 在两阶段都有正速率，证明本次请求确实经过 Service 分流。409 速率从 0.096 升至 0.246 req/s，业务 `TIME_CONFLICT` 速率从 0.099 升至 0.246 次/s，与脚本产生的预期冲突方向一致。409 是特意触发的业务拒绝，不能解释为 5xx 服务故障；两阶段客户端读取失败数为 0，有业务请求时 5xx 比例为 0%。
 
-正常与较高负载取证点的平均响应时间分别为 18.4 ms、13.8 ms，P95 分别为 69.1 ms、43.6 ms；响应时间并未随本次负载增加而升高。两个 API Pod 的 CPU 合计约从 0.0505 增至 0.0882 核，内存工作集分别约从 269/263 MiB 增至 274/271 MiB。资源使用与请求量增长方向相符，但短时、非饱和实验不能推断容量上限，也不能单凭两个快照证明因果关系。临时负载客户端在实验后已删除。
+正常与较高负载取证点的平均响应时间分别为 18.4 ms、13.8 ms，P95 分别为 69.1 ms、43.6 ms；响应时间并未随本次负载增加而升高。两个 API Pod 的 CPU 合计约从 0.0505 增至 0.0883 核，内存工作集分别约从 269/263 MiB 增至 275/271 MiB。资源使用与请求量增长方向相符，但短时、非饱和实验不能推断容量上限，也不能单凭两个快照证明因果关系。临时负载客户端在实验后已删除。
 
 ## 4. 实验 C：单个 API Pod 删除与恢复
 
@@ -110,4 +110,4 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 实验 A 观察到请求速率、预期 409 和业务冲突指标随负载上升，两个 API 副本均承担请求；实验 C 观察到单 Pod 删除引起的短暂副本下降、抓取失败及自动恢复。最有用的单个面板是“API 请求速率 · Pod”：它既能验证 Service 分流，也能显示故障后存活副本承接请求、新副本开始处理请求；判断恢复仍需同时查看 Deployment 副本和 `up`。
 
-指标能说明“何时、多少、是否恢复”，却无法独立确定某次 409 的完整业务上下文、某个请求的慢路径或启动探针失败的代码原因。这些问题需要带请求标识的应用日志及调用追踪。5 分钟 `rate` 窗口平滑了短时变化，低流量时 P95 容易受样本不足影响；本次未进行并发容量上限测试。本机复现中的 Maven 下载、Grafana 镜像代理及 Helm 4 升级问题和解决过程见[监控环境说明](../../observability/README.md#windows-amd64-本机复现2026-12-14)。本次故障注入仅作用于已用于本组 Lab 2 验收的 `kind-venue-lab2-a / venue-booking`；它符合任务书“不要在非本组实验集群上进行故障实验”的操作边界。分工计划原拟在统一集群联调，而 A 的实验 A/C 与 C 主机的实验 B 实际使用不同集群；最终报告须分别标注 context、镜像、时间范围与证据，并以[联调文档](integration.md)登记共同复核，不能声称已经完成同场复测。
+指标能说明“何时、多少、是否恢复”，却无法独立确定某次 409 的完整业务上下文、某个请求的慢路径或启动探针失败的代码原因。这些问题需要带请求标识的应用日志及调用追踪。5 分钟 `rate` 窗口平滑了短时变化，低流量时 P95 容易受样本不足影响；本次未进行并发容量上限测试。本机复现中的 Maven 下载、Grafana 镜像代理及 Helm 4 升级问题和解决过程见[监控环境说明](../../observability/README.md#windows-amd64-本机复现2026-12-14)。本次故障注入仅作用于已用于本组 Lab 2 验收的 `kind-venue-lab2-a / venue-booking`；它符合任务书“不要在非本组实验集群上进行故障实验”的操作边界。分工计划原拟在统一集群联调，而 A 的实验 A/C 与 C 主机的实验 B 实际使用不同集群；报告已分别标注 context、镜像、时间范围与证据，复核记录见[联调文档](integration.md)。统一集群复测为团队原计划中的补充验证，本次未执行；任务书未明确要求三组实验必须在同一集群完成。

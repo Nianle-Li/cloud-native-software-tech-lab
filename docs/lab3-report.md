@@ -1,8 +1,6 @@
 # Lab 3 实验报告：场地预约系统可观测性
 
-整合日期：2026-12-15。报告基线：PR #20 合入后的 develop `0ff8b20`。成员：A 李佳凝、B 张玳瑗、C 吴柯蝶。
-
-**交付状态：待 A/B/C 共同核准的整合稿。** 指标、监控、Dashboard 和实验 A/B/C 已有归档证据；统一集群共同复核尚未完成，未建立最终 `lab3` 标签，未提交 elearning。本次整合未重新执行集群实验。
+成员：A 李佳凝、B 张玳瑗、C 吴柯蝶。
 
 ## 1. 目标与实验范围
 
@@ -208,8 +206,8 @@ Dashboard 由[构建脚本](../scripts/build-lab3-dashboard.py)生成，[导入 
 | 5xx 比例 | `(sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*",status=~"5.."}[5m])) or 0 * sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m]))) / (sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) > 0)` | 查询结果为 0–1，Grafana 显示为 0–100%；无业务请求时无样本 | 有业务请求时显示 0%；空闲无样本时不把空结果解释为 0%。 |
 | API 响应时间 · 平均 | `sum(rate(http_server_requests_seconds_sum{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) / (sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) > 0)` | 秒；按请求数加权 | 正常末 18.4 ms，较高负载 13.8 ms；按请求数加权。 |
 | API 响应时间 · P95 | `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])))` | 秒；跨 Pod 合并桶后估算 | 正常末 69.1 ms，较高负载 43.6 ms；是直方图桶估计值。 |
-| Pod CPU 使用 | `sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="$namespace",container!="",container!="POD"}[5m]))` | 核；cAdvisor 容器使用量 | API 两 Pod 合计约 0.0505 核增至 0.0882 核。 |
-| Pod 内存使用 | `sum by (pod) (container_memory_working_set_bytes{namespace="$namespace",container!="",container!="POD"})` | 字节；working set | API 两 Pod 工作集由约 269/263 MiB 增至 274/271 MiB。 |
+| Pod CPU 使用 | `sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="$namespace",container!="",container!="POD"}[5m]))` | 核；cAdvisor 容器使用量 | API 两 Pod 合计约 0.0505 核增至 0.0883 核。 |
+| Pod 内存使用 | `sum by (pod) (container_memory_working_set_bytes{namespace="$namespace",container!="",container!="POD"})` | 字节；working set | API 两 Pod 工作集由约 269/263 MiB 增至 275/271 MiB。 |
 | Deployment 副本 | `kube_deployment_spec_replicas{namespace="$namespace"}`；`kube_deployment_status_replicas_available{namespace="$namespace"}` | 期望/可用 | 正常 API 2/2；故障窗口可用副本 1/2，再恢复 2/2。 |
 | StatefulSet 副本 | `kube_statefulset_replicas{namespace="$namespace"}`；`kube_statefulset_status_replicas_ready{namespace="$namespace"}` | 期望/就绪 | database StatefulSet 期望/就绪为 1/1。 |
 | Pod 容器重启 | `sum by (pod) (kube_pod_container_status_restarts_total{namespace="$namespace"})` | 次；Pod 更替会换时间序列 | 当前 API Pod 重启计数为 0；Pod 删除是更换序列。 |
@@ -250,7 +248,7 @@ kubectl --context kind-venue-lab2-a -n venue-booking exec lab3-a-load-client -- 
 
 正常阶段末 API 合计 1.258 req/s，较高负载阶段 17:03:00 合计 3.118 req/s，约为前者的 2.48 倍；两个 Pod 在两阶段都有正速率，证明本次请求确实经过 Service 分流。409 速率从 0.096 升至 0.246 req/s，业务 `TIME_CONFLICT` 速率从 0.099 升至 0.246 次/s，与脚本产生的预期冲突方向一致。409 是特意触发的业务拒绝，不能解释为 5xx 服务故障；两阶段客户端读取失败数为 0，有业务请求时 5xx 比例为 0%。
 
-正常与较高负载取证点的平均响应时间分别为 18.4 ms、13.8 ms，P95 分别为 69.1 ms、43.6 ms；响应时间并未随本次负载增加而升高。两个 API Pod 的 CPU 合计约从 0.0505 增至 0.0882 核，内存工作集分别约从 269/263 MiB 增至 274/271 MiB。资源使用与请求量增长方向相符，但短时、非饱和实验不能推断容量上限，也不能单凭两个快照证明因果关系。临时负载客户端在实验后已删除。
+正常与较高负载取证点的平均响应时间分别为 18.4 ms、13.8 ms，P95 分别为 69.1 ms、43.6 ms；响应时间并未随本次负载增加而升高。两个 API Pod 的 CPU 合计约从 0.0505 增至 0.0883 核，内存工作集分别约从 269/263 MiB 增至 275/271 MiB。资源使用与请求量增长方向相符，但短时、非饱和实验不能推断容量上限，也不能单凭两个快照证明因果关系。临时负载客户端在实验后已删除。
 
 ### 5.2 实验 B：Kubernetes 工作负载观测
 
@@ -379,7 +377,7 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 实验 A 观察到请求速率、预期 409 和业务冲突指标随负载上升，两个 API 副本均承担请求；实验 C 观察到单 Pod 删除引起的短暂副本下降、抓取失败及自动恢复。最有用的单个面板是“API 请求速率 · Pod”：它既能验证 Service 分流，也能显示故障后存活副本承接请求、新副本开始处理请求；判断恢复仍需同时查看 Deployment 副本和 `up`。
 
-指标能说明“何时、多少、是否恢复”，却无法独立确定某次 409 的完整业务上下文、某个请求的慢路径或启动探针失败的代码原因。这些问题需要带请求标识的应用日志及调用追踪。5 分钟 `rate` 窗口平滑了短时变化，低流量时 P95 容易受样本不足影响；本次未进行并发容量上限测试。本机复现中的 Maven 下载、Grafana 镜像代理及 Helm 4 升级问题和解决过程见[监控环境说明](../observability/README.md#windows-amd64-本机复现2026-12-14)。本次故障注入仅作用于已用于本组 Lab 2 验收的 `kind-venue-lab2-a / venue-booking`；它符合任务书“不要在非本组实验集群上进行故障实验”的操作边界。分工计划原拟在统一集群联调，而 A 的实验 A/C 与 C 主机的实验 B 实际使用不同集群；最终报告须分别标注 context、镜像、时间范围与证据，并以[联调文档](lab3/integration.md)登记共同复核，不能声称已经完成同场复测。
+指标能说明“何时、多少、是否恢复”，却无法独立确定某次 409 的完整业务上下文、某个请求的慢路径或启动探针失败的代码原因。这些问题需要带请求标识的应用日志及调用追踪。5 分钟 `rate` 窗口平滑了短时变化，低流量时 P95 容易受样本不足影响；本次未进行并发容量上限测试。本机复现中的 Maven 下载、Grafana 镜像代理及 Helm 4 升级问题和解决过程见[监控环境说明](../observability/README.md#windows-amd64-本机复现2026-12-14)。本次故障注入仅作用于已用于本组 Lab 2 验收的 `kind-venue-lab2-a / venue-booking`；它符合任务书“不要在非本组实验集群上进行故障实验”的操作边界。实验 A/C 与实验 B 分别在两台本组主机的独立集群执行；报告按 context、镜像、时间范围和证据目录区分实验批次，结果仅在对应环境内解释。
 
 **总结与反思（B）**。最有用的组合是按 Pod 的请求速率与抓取状态。前者帮助判断哪些副本处理了业务流量，后者显示 Prometheus 能否抓取各目标。15 秒采样、5 分钟窗口和单机 kind 环境会影响短时变化的解读。定位某次拒绝应查看 API 错误码和该时间点的日志。定位单次慢请求可结合请求日志或追踪进一步区分应用处理、锁等待与数据库访问。
 
@@ -388,28 +386,22 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 当前证据覆盖两台本组主机的独立实验批次，尚未证明同一集群下三组实验的连续结果。采样间隔、窗口平滑、低流量分位值和进程重启均限制结论范围；不能据此推断系统容量上限或所有故障下均无中断。
 
-## 7. 分工、问题解决与交付检查
+## 7. 小组分工与问题解决
 
-| 成员 | 负责内容 | 当前状态 |
+| 成员 | 负责内容 | 对应提交与记录 |
 | --- | --- | --- |
-| A 李佳凝 | Dashboard、负载脚本、实验 A/C、截图和恢复时间线 | 已归档；最终图文结论待本人共同核准 |
-| B 张玳瑗 | API 指标、ServiceMonitor、指标测试、API PromQL 语义核对 | PR #20 已合并；最终指标表和查询待本人共同核准 |
-| C 吴柯蝶 | 监控环境、架构、实验 B、证据归档、Markdown 报告整合 | 本整合稿已整理；统一集群共同复核与最终交付待完成 |
+| A 李佳凝 | Dashboard、负载脚本、实验 A/C、截图和恢复时间线 | Dashboard 与实验记录见 [A 分报告](lab3/report-a.md)；报告修订 `ce1a2ac`，复核记录 `ac0f043` |
+| B 张玳瑗 | API 指标、ServiceMonitor、指标测试、API PromQL 语义核对 | 指标接入与验证见 [B 分报告](lab3/report-b.md)；报告修订 `4eb500c`（PR #22） |
+| C 吴柯蝶 | 监控环境、架构、实验 B、证据归档、Markdown 报告整合 | 环境与实验 B 见 [C 分报告](lab3/report-c.md)；总报告整合 `33bf317`（PR #21） |
 
 ### 7.1 主要问题与处理
 
 - B 初次注册创建计数时遇到 `_created` 保留后缀，改用 `venue.reservation.creations` 后验证导出名。HTTP 409 累计值与速率的差异通过累计快照、业务计数和客户端输出交叉解释，具体口径见第 3 章。
 - A 已校正 Dashboard 纵轴：错误速率从 0 起自适应，软上限为 0.01 req/s；5xx 查询返回 0–1，面板上限为 1，显示 0–100%。Windows 镜像代理、Maven 下载和 Helm 升级处理见 [部署说明](../observability/README.md#windows-amd64-本机复现2026-12-14)。
 - C 将 Prometheus namespace selector 修正为标签选择器并应用 Helm revision 2；本机 502 通过绕过 localhost 代理解决。标准 Dockerfile 构建完成，客户端镜像导入的缺失平台提示以实际节点 Ready 和请求验证处理，未宣称所有节点导入成功。
-- C 采用真实 headless Chromium 界面取证，原图未重绘。A 与 C 的集群不能凭同名 context 跨机器连接，独立批次分别归档；统一集群共同复核仍待安排。
+- C 采用真实 headless Chromium 界面取证，原图未重绘。A 与 C 的集群不能凭同名 context 跨机器连接，独立批次分别归档；未进行跨主机连接或统一集群复测。
 
-### 7.2 交付检查与未完成事项
-
-1. 三人分别核准指标表、查询、Dashboard 及实验图文；在 [联调记录](lab3/integration.md) 登记真实核准时间和人员，本整合不代签。
-2. 完成分工计划中的统一集群共同复核；若要声明单一集群完成 A/B/C，应在同一集群重新取证。本报告保留两集群事实。
-3. 最终报告合入后检查 Markdown 报告、截图和链接，再由 C 建立并推送 `lab3` 标签，团队提交 elearning。当前未执行标签和提交。
-
-### 7.3 原始证据入口
+### 7.2 原始证据入口
 
 - A 的 [实验与分析](lab3/report-a.md)、[环境快照](lab3/evidence/a-local/E-02-a-environment.txt)、[故障原始时序](lab3/evidence/a-local/E-08-a-fault-timeline-full.json)。
 - B 的 [指标报告](lab3/report-b.md)、[22 项测试摘要](lab3/evidence/E-03-b-backend-test-summary.txt)、[隔离集群查询](lab3/evidence/E-03-b-prometheus.json)。
@@ -417,7 +409,7 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 ## 附录 A. 最终 Dashboard 查询目录
 
-以下从 `observability/dashboards/venue-booking-lab3.json` 原样列出，每个 target 单列；`$namespace` 在正式实验中为 `venue-booking`。指标定义见第 3 章，实验值和解释见第 5 章。该目录供 A/B 最终核准，不将 B 的隔离集群数值混入 A/C 结论。
+以下从 `observability/dashboards/venue-booking-lab3.json` 原样列出，每个 target 单列；`$namespace` 在正式实验中为 `venue-booking`。指标定义见第 3 章，实验值和解释见第 5 章。各实验的实际查询值与分析见第 5 章，按对应集群和实验批次解释。
 
 ### 面板 1 · API 请求速率 · 路由/状态 · 查询 A
 
