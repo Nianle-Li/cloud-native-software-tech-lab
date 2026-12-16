@@ -1,0 +1,333 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "kps",
+                    "meta.helm.sh/release-namespace": "monitoring"
+                },
+                "creationTimestamp": "2026-12-14T02:27:53Z",
+                "labels": {
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "grafana",
+                    "app.kubernetes.io/version": "13.4.0",
+                    "helm.sh/chart": "grafana-15.0.0"
+                },
+                "name": "kps-grafana",
+                "namespace": "monitoring",
+                "resourceVersion": "1071402",
+                "uid": "4439cf1d-66a7-4e82-a177-b383bfd38231"
+            },
+            "spec": {
+                "clusterIP": "10.96.248.179",
+                "clusterIPs": [
+                    "10.96.248.179"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http-web",
+                        "port": 80,
+                        "protocol": "TCP",
+                        "targetPort": "grafana"
+                    }
+                ],
+                "selector": {
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/name": "grafana"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "kps",
+                    "meta.helm.sh/release-namespace": "monitoring"
+                },
+                "creationTimestamp": "2026-12-14T02:27:53Z",
+                "labels": {
+                    "app": "kube-prometheus-stack-operator",
+                    "app.kubernetes.io/component": "prometheus-operator",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "kube-prometheus-stack-prometheus-operator",
+                    "app.kubernetes.io/part-of": "kube-prometheus-stack",
+                    "app.kubernetes.io/version": "96.2.1",
+                    "chart": "kube-prometheus-stack-96.2.1",
+                    "heritage": "Helm",
+                    "release": "kps"
+                },
+                "name": "kps-kube-prometheus-stack-operator",
+                "namespace": "monitoring",
+                "resourceVersion": "1071395",
+                "uid": "d66b5db6-11b5-467d-a40c-d1053ce705df"
+            },
+            "spec": {
+                "clusterIP": "10.96.141.235",
+                "clusterIPs": [
+                    "10.96.141.235"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "https",
+                        "port": 443,
+                        "protocol": "TCP",
+                        "targetPort": "https"
+                    }
+                ],
+                "selector": {
+                    "app": "kube-prometheus-stack-operator",
+                    "release": "kps"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "kps",
+                    "meta.helm.sh/release-namespace": "monitoring"
+                },
+                "creationTimestamp": "2026-12-14T02:27:53Z",
+                "labels": {
+                    "app": "kube-prometheus-stack-prometheus",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/part-of": "kube-prometheus-stack",
+                    "app.kubernetes.io/version": "96.2.1",
+                    "chart": "kube-prometheus-stack-96.2.1",
+                    "heritage": "Helm",
+                    "release": "kps",
+                    "self-monitor": "true"
+                },
+                "name": "kps-kube-prometheus-stack-prometheus",
+                "namespace": "monitoring",
+                "resourceVersion": "1071397",
+                "uid": "1c658c10-c760-423d-8532-93a1da2c9e87"
+            },
+            "spec": {
+                "clusterIP": "10.96.27.99",
+                "clusterIPs": [
+                    "10.96.27.99"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http-web",
+                        "port": 9090,
+                        "protocol": "TCP",
+                        "targetPort": 9090
+                    },
+                    {
+                        "appProtocol": "http",
+                        "name": "reloader-web",
+                        "port": 8080,
+                        "protocol": "TCP",
+                        "targetPort": "reloader-web"
+                    }
+                ],
+                "selector": {
+                    "app.kubernetes.io/name": "prometheus",
+                    "operator.prometheus.io/name": "kps-kube-prometheus-stack-prometheus"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "kps",
+                    "meta.helm.sh/release-namespace": "monitoring"
+                },
+                "creationTimestamp": "2026-12-14T02:27:53Z",
+                "labels": {
+                    "app.kubernetes.io/component": "metrics",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "kube-state-metrics",
+                    "app.kubernetes.io/part-of": "kube-state-metrics",
+                    "app.kubernetes.io/version": "2.21.0",
+                    "helm.sh/chart": "kube-state-metrics-9.2.0",
+                    "release": "kps"
+                },
+                "name": "kps-kube-state-metrics",
+                "namespace": "monitoring",
+                "resourceVersion": "1071411",
+                "uid": "71307863-fc1f-4424-9c8e-6045c4d39628"
+            },
+            "spec": {
+                "clusterIP": "10.96.235.151",
+                "clusterIPs": [
+                    "10.96.235.151"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 8080,
+                        "protocol": "TCP",
+                        "targetPort": "http"
+                    }
+                ],
+                "selector": {
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/name": "kube-state-metrics"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "meta.helm.sh/release-name": "kps",
+                    "meta.helm.sh/release-namespace": "monitoring"
+                },
+                "creationTimestamp": "2026-12-14T02:27:53Z",
+                "labels": {
+                    "app.kubernetes.io/component": "metrics",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "prometheus-node-exporter",
+                    "app.kubernetes.io/part-of": "prometheus-node-exporter",
+                    "app.kubernetes.io/version": "1.13.1",
+                    "helm.sh/chart": "prometheus-node-exporter-6.0.0",
+                    "jobLabel": "node-exporter",
+                    "release": "kps"
+                },
+                "name": "kps-prometheus-node-exporter",
+                "namespace": "monitoring",
+                "resourceVersion": "1071399",
+                "uid": "c4265d59-0cfb-4261-9c3d-24c9996bff56"
+            },
+            "spec": {
+                "clusterIP": "10.96.94.40",
+                "clusterIPs": [
+                    "10.96.94.40"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http-metrics",
+                        "port": 9100,
+                        "protocol": "TCP",
+                        "targetPort": 9100
+                    }
+                ],
+                "selector": {
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/name": "prometheus-node-exporter"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T02:28:08Z",
+                "labels": {
+                    "app.kubernetes.io/managed-by": "prometheus-operator",
+                    "managed-by": "prometheus-operator",
+                    "operated-prometheus": "true"
+                },
+                "name": "prometheus-operated",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "monitoring.coreos.com/v1",
+                        "kind": "Prometheus",
+                        "name": "kps-kube-prometheus-stack-prometheus",
+                        "uid": "0e8f459d-f1d4-4fc4-972e-d9b314488784"
+                    }
+                ],
+                "resourceVersion": "1071593",
+                "uid": "cb4375d0-dfaf-47b9-9f46-daa086407953"
+            },
+            "spec": {
+                "clusterIP": "None",
+                "clusterIPs": [
+                    "None"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http-web",
+                        "port": 9090,
+                        "protocol": "TCP",
+                        "targetPort": "http-web"
+                    }
+                ],
+                "selector": {
+                    "app.kubernetes.io/name": "prometheus"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

@@ -1,0 +1,3235 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "checksum/config": "457c16ae5fdf9a6ab84c8aeadd5b7e2ca3e10c8b2f0e8c50a2cb40fe8ac9adf3",
+                    "checksum/sc-dashboard-provider-config": "e70bf6a851099d385178a76de9757bb0bef8299da6d8443602590e44f05fdf24",
+                    "checksum/sidecar-reload": "dd16d64b2c3bb7ab82a8539aaf5ccb4a89bfc9349d5fe18ba5ef0cc86c837c50",
+                    "kubectl.kubernetes.io/default-container": "grafana"
+                },
+                "creationTimestamp": "2026-12-14T02:27:54Z",
+                "generateName": "kps-grafana-7ccb764947-",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/name": "grafana",
+                    "app.kubernetes.io/version": "13.4.0",
+                    "pod-template-hash": "7ccb764947"
+                },
+                "name": "kps-grafana-7ccb764947-fg6bn",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "kps-grafana-7ccb764947",
+                        "uid": "c54c1dfe-342e-4c72-92d3-ce2a7d3f386a"
+                    }
+                ],
+                "resourceVersion": "1071952",
+                "uid": "f6958dfb-6067-4662-ba86-6da9ee4feb68"
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "METHOD",
+                                "value": "WATCH"
+                            },
+                            {
+                                "name": "LABEL",
+                                "value": "grafana_dashboard"
+                            },
+                            {
+                                "name": "LABEL_VALUE",
+                                "value": "1"
+                            },
+                            {
+                                "name": "FOLDER",
+                                "value": "/tmp/dashboards"
+                            },
+                            {
+                                "name": "RESOURCE",
+                                "value": "both"
+                            },
+                            {
+                                "name": "NAMESPACE",
+                                "value": "ALL"
+                            },
+                            {
+                                "name": "SCRIPT",
+                                "value": "/opt/sidecar-reload/sidecar-reload.py"
+                            },
+                            {
+                                "name": "RELOAD_URL",
+                                "value": "http://localhost:3000/api/admin/provisioning/dashboards/reload"
+                            },
+                            {
+                                "name": "RELOAD_METHOD",
+                                "value": "POST"
+                            },
+                            {
+                                "name": "GRAFANA_API_USERNAME",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "admin-user",
+                                        "name": "lab3-grafana-admin"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "GRAFANA_API_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "admin-password",
+                                        "name": "lab3-grafana-admin"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "quay.io/kiwigrid/k8s-sidecar:2.14.3",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "grafana-sc-dashboard",
+                        "resources": {},
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/opt/sidecar-reload",
+                                "name": "sc-reload-script",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/tmp/dashboards",
+                                "name": "sc-dashboard-volume"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2nv7j",
+                                "readOnly": true
+                            }
+                        ]
+                    },
+                    {
+                        "env": [
+                            {
+                                "name": "METHOD",
+                                "value": "WATCH"
+                            },
+                            {
+                                "name": "LABEL",
+                                "value": "grafana_datasource"
+                            },
+                            {
+                                "name": "LABEL_VALUE",
+                                "value": "1"
+                            },
+                            {
+                                "name": "FOLDER",
+                                "value": "/etc/grafana/provisioning/datasources"
+                            },
+                            {
+                                "name": "RESOURCE",
+                                "value": "both"
+                            },
+                            {
+                                "name": "SCRIPT",
+                                "value": "/opt/sidecar-reload/sidecar-reload.py"
+                            },
+                            {
+                                "name": "RELOAD_URL",
+                                "value": "http://localhost:3000/api/admin/provisioning/datasources/reload"
+                            },
+                            {
+                                "name": "RELOAD_METHOD",
+                                "value": "POST"
+                            },
+                            {
+                                "name": "GRAFANA_API_USERNAME",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "admin-user",
+                                        "name": "lab3-grafana-admin"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "GRAFANA_API_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "admin-password",
+                                        "name": "lab3-grafana-admin"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "quay.io/kiwigrid/k8s-sidecar:2.14.3",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "grafana-sc-datasources",
+                        "resources": {},
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/opt/sidecar-reload",
+                                "name": "sc-reload-script",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/etc/grafana/provisioning/datasources",
+                                "name": "sc-datasources-volume"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2nv7j",
+                                "readOnly": true
+                            }
+                        ]
+                    },
+                    {
+                        "env": [
+                            {
+                                "name": "POD_IP",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "status.podIP"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "GF_SECURITY_ADMIN_USER",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "admin-user",
+                                        "name": "lab3-grafana-admin"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "GF_SECURITY_ADMIN_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "admin-password",
+                                        "name": "lab3-grafana-admin"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "GF_PATHS_DATA",
+                                "value": "/var/lib/grafana/"
+                            },
+                            {
+                                "name": "GF_PATHS_LOGS",
+                                "value": "/var/log/grafana"
+                            },
+                            {
+                                "name": "GF_PATHS_PLUGINS",
+                                "value": "/var/lib/grafana/plugins"
+                            },
+                            {
+                                "name": "GF_PATHS_PROVISIONING",
+                                "value": "/etc/grafana/provisioning"
+                            },
+                            {
+                                "name": "GF_UNIFIED_STORAGE_INDEX_PATH",
+                                "value": "/var/lib/grafana-search/bleve"
+                            },
+                            {
+                                "name": "GOMEMLIMIT",
+                                "value": "460MiB"
+                            }
+                        ],
+                        "image": "docker.io/grafana/grafana:13.4.0-distroless",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 10,
+                            "httpGet": {
+                                "path": "/healthz",
+                                "port": "grafana",
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 60,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 30
+                        },
+                        "name": "grafana",
+                        "ports": [
+                            {
+                                "containerPort": 3000,
+                                "name": "grafana",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 9094,
+                                "name": "gossip-tcp",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 9094,
+                                "name": "gossip-udp",
+                                "protocol": "UDP"
+                            },
+                            {
+                                "containerPort": 6060,
+                                "name": "profiling",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/api/health",
+                                "port": "grafana",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "privileged": false,
+                            "readOnlyRootFilesystem": true,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            },
+                            {
+                                "mountPath": "/etc/grafana/grafana.ini",
+                                "name": "config",
+                                "subPath": "grafana.ini"
+                            },
+                            {
+                                "mountPath": "/var/lib/grafana",
+                                "name": "storage"
+                            },
+                            {
+                                "mountPath": "/var/lib/grafana-search",
+                                "name": "search"
+                            },
+                            {
+                                "mountPath": "/tmp/dashboards",
+                                "name": "sc-dashboard-volume"
+                            },
+                            {
+                                "mountPath": "/etc/grafana/provisioning/dashboards/sc-dashboardproviders.yaml",
+                                "name": "sc-dashboard-provider",
+                                "subPath": "provider.yaml"
+                            },
+                            {
+                                "mountPath": "/etc/grafana/provisioning/datasources",
+                                "name": "sc-datasources-volume"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2nv7j",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "initContainers": [
+                    {
+                        "command": [
+                            "chown",
+                            "-R",
+                            "472:472",
+                            "/var/lib/grafana"
+                        ],
+                        "image": "docker.io/library/busybox:1.38.0",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "init-chown-data",
+                        "resources": {},
+                        "securityContext": {
+                            "capabilities": {
+                                "add": [
+                                    "CHOWN",
+                                    "DAC_OVERRIDE"
+                                ],
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": false,
+                            "runAsNonRoot": false,
+                            "runAsUser": 0,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/lib/grafana",
+                                "name": "storage"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2nv7j",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "nodeName": "venue-lab2-worker2",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 472,
+                    "runAsGroup": 472,
+                    "runAsNonRoot": true,
+                    "runAsUser": 472
+                },
+                "serviceAccount": "kps-grafana",
+                "serviceAccountName": "kps-grafana",
+                "shareProcessNamespace": false,
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "emptyDir": {},
+                        "name": "tmp"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "kps-grafana"
+                        },
+                        "name": "config"
+                    },
+                    {
+                        "name": "storage",
+                        "persistentVolumeClaim": {
+                            "claimName": "kps-grafana"
+                        }
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "search"
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "sc-dashboard-volume"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "kps-grafana-config-dashboards"
+                        },
+                        "name": "sc-dashboard-provider"
+                    },
+                    {
+                        "emptyDir": {},
+                        "name": "sc-datasources-volume"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 365,
+                            "name": "kps-grafana-sidecar-reload"
+                        },
+                        "name": "sc-reload-script"
+                    },
+                    {
+                        "name": "kube-api-access-2nv7j",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:25Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:25Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:30:45Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:30:45Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:57Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "50m",
+                            "memory": "128Mi"
+                        },
+                        "containerID": "containerd://5f82bc6503994ae07f90862bd49efb037d7b2454006dcaac12c2b708222274a0",
+                        "image": "docker.io/grafana/grafana:13.4.0-distroless",
+                        "imageID": "docker.io/grafana/grafana@sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c",
+                        "lastState": {},
+                        "name": "grafana",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:30:33Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 472,
+                                "supplementalGroups": [
+                                    472
+                                ],
+                                "uid": 472
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            },
+                            {
+                                "mountPath": "/etc/grafana/grafana.ini",
+                                "name": "config"
+                            },
+                            {
+                                "mountPath": "/var/lib/grafana",
+                                "name": "storage"
+                            },
+                            {
+                                "mountPath": "/var/lib/grafana-search",
+                                "name": "search"
+                            },
+                            {
+                                "mountPath": "/tmp/dashboards",
+                                "name": "sc-dashboard-volume"
+                            },
+                            {
+                                "mountPath": "/etc/grafana/provisioning/dashboards/sc-dashboardproviders.yaml",
+                                "name": "sc-dashboard-provider"
+                            },
+                            {
+                                "mountPath": "/etc/grafana/provisioning/datasources",
+                                "name": "sc-datasources-volume"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2nv7j",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    },
+                    {
+                        "containerID": "containerd://a4870ff519a8e1617a48ec9c31d61c06622e2b78c853c114d3562066dff77627",
+                        "image": "quay.io/kiwigrid/k8s-sidecar:2.14.3",
+                        "imageID": "quay.io/kiwigrid/k8s-sidecar@sha256:52d311dcedd587421a236c4d6c621f05614c40a51386e955e0699dca97ec0880",
+                        "lastState": {},
+                        "name": "grafana-sc-dashboard",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:40Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 472,
+                                "supplementalGroups": [
+                                    472
+                                ],
+                                "uid": 472
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/opt/sidecar-reload",
+                                "name": "sc-reload-script",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/tmp/dashboards",
+                                "name": "sc-dashboard-volume"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2nv7j",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    },
+                    {
+                        "containerID": "containerd://41f34c377649b18dd9c047791edabe0d624d56f75745b4cb4bcdc7744924506e",
+                        "image": "quay.io/kiwigrid/k8s-sidecar:2.14.3",
+                        "imageID": "quay.io/kiwigrid/k8s-sidecar@sha256:52d311dcedd587421a236c4d6c621f05614c40a51386e955e0699dca97ec0880",
+                        "lastState": {},
+                        "name": "grafana-sc-datasources",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:40Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 472,
+                                "supplementalGroups": [
+                                    472
+                                ],
+                                "uid": 472
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/opt/sidecar-reload",
+                                "name": "sc-reload-script",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/etc/grafana/provisioning/datasources",
+                                "name": "sc-datasources-volume"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2nv7j",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.20.0.2",
+                "hostIPs": [
+                    {
+                        "ip": "172.20.0.2"
+                    }
+                ],
+                "initContainerStatuses": [
+                    {
+                        "containerID": "containerd://49d734713efb280b793ee8023d05e11e1b88d373d54c13576cd998ecf0c58022",
+                        "image": "docker.io/library/busybox:1.38.0",
+                        "imageID": "docker.io/library/busybox@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4",
+                        "lastState": {},
+                        "name": "init-chown-data",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": false,
+                        "state": {
+                            "terminated": {
+                                "containerID": "containerd://49d734713efb280b793ee8023d05e11e1b88d373d54c13576cd998ecf0c58022",
+                                "exitCode": 0,
+                                "finishedAt": "2026-12-14T02:28:25Z",
+                                "reason": "Completed",
+                                "startedAt": "2026-12-14T02:28:25Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 472,
+                                "supplementalGroups": [
+                                    10,
+                                    472
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/lib/grafana",
+                                "name": "storage"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2nv7j",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.244.1.15",
+                "podIPs": [
+                    {
+                        "ip": "10.244.1.15"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-14T02:27:57Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T02:27:54Z",
+                "generateName": "kps-kube-prometheus-stack-operator-66b6c59ffd-",
+                "generation": 1,
+                "labels": {
+                    "app": "kube-prometheus-stack-operator",
+                    "app.kubernetes.io/component": "prometheus-operator",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "kube-prometheus-stack-prometheus-operator",
+                    "app.kubernetes.io/part-of": "kube-prometheus-stack",
+                    "heritage": "Helm",
+                    "pod-template-hash": "66b6c59ffd",
+                    "release": "kps"
+                },
+                "name": "kps-kube-prometheus-stack-operator-66b6c59ffd-bgs6v",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "kps-kube-prometheus-stack-operator-66b6c59ffd",
+                        "uid": "5fdb5ca0-0fba-455b-8c21-79f63bb85a37"
+                    }
+                ],
+                "resourceVersion": "1071618",
+                "uid": "f53f31d7-3e9d-43e6-8d18-136ba72cf3cc"
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "--kubelet-service=kube-system/kps-kube-prometheus-stack-kubelet",
+                            "--kubelet-endpoints=true",
+                            "--kubelet-endpointslice=false",
+                            "--localhost=127.0.0.1",
+                            "--prometheus-config-reloader=quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+                            "--config-reloader-cpu-request=0",
+                            "--config-reloader-cpu-limit=0",
+                            "--config-reloader-memory-request=0",
+                            "--config-reloader-memory-limit=0",
+                            "--thanos-default-base-image=quay.io/thanos/thanos:v0.42.5",
+                            "--secret-field-selector=type!=kubernetes.io/dockercfg,type!=helm.sh/release.v1",
+                            "--web.enable-tls=true",
+                            "--web.cert-file=/cert/tls.crt",
+                            "--web.key-file=/cert/tls.key",
+                            "--web.listen-address=:10250",
+                            "--web.tls-min-version=VersionTLS13"
+                        ],
+                        "env": [
+                            {
+                                "name": "GOGC",
+                                "value": "30"
+                            }
+                        ],
+                        "image": "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/healthz",
+                                "port": "https",
+                                "scheme": "HTTPS"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "name": "kube-prometheus-stack",
+                        "ports": [
+                            {
+                                "containerPort": 10250,
+                                "name": "https",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/healthz",
+                                "port": "https",
+                                "scheme": "HTTPS"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/cert",
+                                "name": "tls-secret",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2kjw8",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "venue-lab2-worker",
+                "nodeSelector": {
+                    "kubernetes.io/os": "linux"
+                },
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 65534,
+                    "runAsGroup": 65534,
+                    "runAsNonRoot": true,
+                    "runAsUser": 65534,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "kps-kube-prometheus-stack-operator",
+                "serviceAccountName": "kps-kube-prometheus-stack-operator",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "tls-secret",
+                        "secret": {
+                            "defaultMode": 420,
+                            "secretName": "kps-kube-prometheus-stack-admission"
+                        }
+                    },
+                    {
+                        "name": "kube-api-access-2kjw8",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:08Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:08Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:08Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "50m",
+                            "memory": "128Mi"
+                        },
+                        "containerID": "containerd://0ed7f027fea6552365bd532739d448443c3fa6afd60cae4f6be351984e9a1156",
+                        "image": "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
+                        "imageID": "quay.io/prometheus-operator/prometheus-operator@sha256:7986c2afa118c9dea07d01c5e1a29555824582e92f6ee8607591d1a7178acf29",
+                        "lastState": {},
+                        "name": "kube-prometheus-stack",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:07Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65534,
+                                "supplementalGroups": [
+                                    65534
+                                ],
+                                "uid": 65534
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/cert",
+                                "name": "tls-secret",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-2kjw8",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.20.0.3",
+                "hostIPs": [
+                    {
+                        "ip": "172.20.0.3"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.244.2.14",
+                "podIPs": [
+                    {
+                        "ip": "10.244.2.14"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-14T02:27:54Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T02:27:54Z",
+                "generateName": "kps-kube-state-metrics-6775bfc56f-",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "metrics",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "kube-state-metrics",
+                    "app.kubernetes.io/part-of": "kube-state-metrics",
+                    "app.kubernetes.io/version": "2.21.0",
+                    "pod-template-hash": "6775bfc56f",
+                    "release": "kps"
+                },
+                "name": "kps-kube-state-metrics-6775bfc56f-jxscv",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "kps-kube-state-metrics-6775bfc56f",
+                        "uid": "6d34876e-6df9-4506-9add-619fdd650748"
+                    }
+                ],
+                "resourceVersion": "1071672",
+                "uid": "cb87726f-f6fa-4849-8e02-072ea47e717d"
+            },
+            "spec": {
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "--port=8080",
+                            "--resources=certificatesigningrequests,configmaps,cronjobs,daemonsets,deployments,endpointslices,horizontalpodautoscalers,ingresses,jobs,leases,limitranges,mutatingwebhookconfigurations,namespaces,networkpolicies,nodes,persistentvolumeclaims,persistentvolumes,poddisruptionbudgets,pods,replicasets,replicationcontrollers,resourcequotas,secrets,services,statefulsets,storageclasses,validatingwebhookconfigurations,volumeattachments"
+                        ],
+                        "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/livez",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 5,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "name": "kube-state-metrics",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "http",
+                                "protocol": "TCP"
+                            },
+                            {
+                                "containerPort": 8081,
+                                "name": "metrics",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/readyz",
+                                "port": "metrics",
+                                "scheme": "HTTP"
+                            },
+                            "initialDelaySeconds": 5,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "200m",
+                                "memory": "256Mi"
+                            },
+                            "requests": {
+                                "cpu": "20m",
+                                "memory": "64Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-b4p9x",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "venue-lab2-worker2",
+                "nodeSelector": {
+                    "kubernetes.io/os": "linux"
+                },
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 65534,
+                    "runAsGroup": 65534,
+                    "runAsNonRoot": true,
+                    "runAsUser": 65534,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "kps-kube-state-metrics",
+                "serviceAccountName": "kps-kube-state-metrics",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-b4p9x",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:07Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "20m",
+                            "memory": "64Mi"
+                        },
+                        "containerID": "containerd://f91b1ca02c884c01f06aa67b11d2a4768f21d8ef4b33df3251e79d49467ff6e0",
+                        "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0",
+                        "imageID": "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:f087de8d12aa88c73469aaec9e72371c299bab95ee662144ba7a31ce848b0b47",
+                        "lastState": {},
+                        "name": "kube-state-metrics",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "200m",
+                                "memory": "256Mi"
+                            },
+                            "requests": {
+                                "cpu": "20m",
+                                "memory": "64Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:07Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65534,
+                                "supplementalGroups": [
+                                    65534
+                                ],
+                                "uid": 65534
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-b4p9x",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.20.0.2",
+                "hostIPs": [
+                    {
+                        "ip": "172.20.0.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.244.1.13",
+                "podIPs": [
+                    {
+                        "ip": "10.244.1.13"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-14T02:27:54Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "cluster-autoscaler.kubernetes.io/safe-to-evict": "true"
+                },
+                "creationTimestamp": "2026-12-14T02:27:54Z",
+                "generateName": "kps-prometheus-node-exporter-",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "metrics",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "prometheus-node-exporter",
+                    "app.kubernetes.io/part-of": "prometheus-node-exporter",
+                    "app.kubernetes.io/version": "1.13.1",
+                    "controller-revision-hash": "65677f974d",
+                    "jobLabel": "node-exporter",
+                    "pod-template-generation": "1",
+                    "release": "kps"
+                },
+                "name": "kps-prometheus-node-exporter-52z7n",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "DaemonSet",
+                        "name": "kps-prometheus-node-exporter",
+                        "uid": "5a3570bf-7910-4da6-827c-f6faabab0032"
+                    }
+                ],
+                "resourceVersion": "1071656",
+                "uid": "e0aa03d6-4cf1-492f-a6e8-7ed4706d23d2"
+            },
+            "spec": {
+                "affinity": {
+                    "nodeAffinity": {
+                        "requiredDuringSchedulingIgnoredDuringExecution": {
+                            "nodeSelectorTerms": [
+                                {
+                                    "matchFields": [
+                                        {
+                                            "key": "metadata.name",
+                                            "operator": "In",
+                                            "values": [
+                                                "venue-lab2-worker"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "--path.procfs=/host/proc",
+                            "--path.sysfs=/host/sys",
+                            "--path.rootfs=/host/root",
+                            "--path.udev.data=/host/root/run/udev/data",
+                            "--web.listen-address=[$(HOST_IP)]:9100",
+                            "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)",
+                            "--collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$"
+                        ],
+                        "env": [
+                            {
+                                "name": "HOST_IP",
+                                "value": "0.0.0.0"
+                            }
+                        ],
+                        "image": "quay.io/prometheus/node-exporter:v1.13.1-distroless",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/",
+                                "port": "http-metrics",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "name": "node-exporter",
+                        "ports": [
+                            {
+                                "containerPort": 9100,
+                                "hostPort": 9100,
+                                "name": "http-metrics",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/",
+                                "port": "http-metrics",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "10m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/host/proc",
+                                "name": "proc",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/host/sys",
+                                "name": "sys",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/host/root",
+                                "mountPropagation": "HostToContainer",
+                                "name": "root",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "hostNetwork": true,
+                "hostPID": true,
+                "nodeName": "venue-lab2-worker",
+                "nodeSelector": {
+                    "kubernetes.io/os": "linux"
+                },
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 65534,
+                    "runAsGroup": 65534,
+                    "runAsNonRoot": true,
+                    "runAsUser": 65534
+                },
+                "serviceAccount": "kps-prometheus-node-exporter",
+                "serviceAccountName": "kps-prometheus-node-exporter",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoSchedule",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/disk-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/memory-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/pid-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/unschedulable",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/network-unavailable",
+                        "operator": "Exists"
+                    }
+                ],
+                "volumes": [
+                    {
+                        "hostPath": {
+                            "path": "/proc",
+                            "type": ""
+                        },
+                        "name": "proc"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/sys",
+                            "type": ""
+                        },
+                        "name": "sys"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/",
+                            "type": ""
+                        },
+                        "name": "root"
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:16Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:16Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:16Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "10m",
+                            "memory": "32Mi"
+                        },
+                        "containerID": "containerd://8227c45db1d6a709bacb147c3fe779b3d5470af9c3ac25daf5dd804331dcbd62",
+                        "image": "quay.io/prometheus/node-exporter:v1.13.1-distroless",
+                        "imageID": "quay.io/prometheus/node-exporter@sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3",
+                        "lastState": {},
+                        "name": "node-exporter",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "10m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:16Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65534,
+                                "supplementalGroups": [
+                                    65534
+                                ],
+                                "uid": 65534
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/host/proc",
+                                "name": "proc",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/host/sys",
+                                "name": "sys",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/host/root",
+                                "name": "root",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.20.0.3",
+                "hostIPs": [
+                    {
+                        "ip": "172.20.0.3"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "172.20.0.3",
+                "podIPs": [
+                    {
+                        "ip": "172.20.0.3"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-14T02:27:54Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "cluster-autoscaler.kubernetes.io/safe-to-evict": "true"
+                },
+                "creationTimestamp": "2026-12-14T02:27:54Z",
+                "generateName": "kps-prometheus-node-exporter-",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "metrics",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "prometheus-node-exporter",
+                    "app.kubernetes.io/part-of": "prometheus-node-exporter",
+                    "app.kubernetes.io/version": "1.13.1",
+                    "controller-revision-hash": "65677f974d",
+                    "jobLabel": "node-exporter",
+                    "pod-template-generation": "1",
+                    "release": "kps"
+                },
+                "name": "kps-prometheus-node-exporter-d8ng6",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "DaemonSet",
+                        "name": "kps-prometheus-node-exporter",
+                        "uid": "5a3570bf-7910-4da6-827c-f6faabab0032"
+                    }
+                ],
+                "resourceVersion": "1071665",
+                "uid": "7dae1de9-069c-4966-8b52-1ee84a866dc6"
+            },
+            "spec": {
+                "affinity": {
+                    "nodeAffinity": {
+                        "requiredDuringSchedulingIgnoredDuringExecution": {
+                            "nodeSelectorTerms": [
+                                {
+                                    "matchFields": [
+                                        {
+                                            "key": "metadata.name",
+                                            "operator": "In",
+                                            "values": [
+                                                "venue-lab2-worker2"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "--path.procfs=/host/proc",
+                            "--path.sysfs=/host/sys",
+                            "--path.rootfs=/host/root",
+                            "--path.udev.data=/host/root/run/udev/data",
+                            "--web.listen-address=[$(HOST_IP)]:9100",
+                            "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)",
+                            "--collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$"
+                        ],
+                        "env": [
+                            {
+                                "name": "HOST_IP",
+                                "value": "0.0.0.0"
+                            }
+                        ],
+                        "image": "quay.io/prometheus/node-exporter:v1.13.1-distroless",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/",
+                                "port": "http-metrics",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "name": "node-exporter",
+                        "ports": [
+                            {
+                                "containerPort": 9100,
+                                "hostPort": 9100,
+                                "name": "http-metrics",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/",
+                                "port": "http-metrics",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "10m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/host/proc",
+                                "name": "proc",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/host/sys",
+                                "name": "sys",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/host/root",
+                                "mountPropagation": "HostToContainer",
+                                "name": "root",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "hostNetwork": true,
+                "hostPID": true,
+                "nodeName": "venue-lab2-worker2",
+                "nodeSelector": {
+                    "kubernetes.io/os": "linux"
+                },
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 65534,
+                    "runAsGroup": 65534,
+                    "runAsNonRoot": true,
+                    "runAsUser": 65534
+                },
+                "serviceAccount": "kps-prometheus-node-exporter",
+                "serviceAccountName": "kps-prometheus-node-exporter",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoSchedule",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/disk-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/memory-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/pid-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/unschedulable",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/network-unavailable",
+                        "operator": "Exists"
+                    }
+                ],
+                "volumes": [
+                    {
+                        "hostPath": {
+                            "path": "/proc",
+                            "type": ""
+                        },
+                        "name": "proc"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/sys",
+                            "type": ""
+                        },
+                        "name": "sys"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/",
+                            "type": ""
+                        },
+                        "name": "root"
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:17Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:17Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:17Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "10m",
+                            "memory": "32Mi"
+                        },
+                        "containerID": "containerd://eb3f9d1c4d7641234f297580f1cb8221d9738fda969ca69f88f8ca8fad493a34",
+                        "image": "quay.io/prometheus/node-exporter:v1.13.1-distroless",
+                        "imageID": "quay.io/prometheus/node-exporter@sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3",
+                        "lastState": {},
+                        "name": "node-exporter",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "10m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:16Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65534,
+                                "supplementalGroups": [
+                                    65534
+                                ],
+                                "uid": 65534
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/host/proc",
+                                "name": "proc",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/host/sys",
+                                "name": "sys",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/host/root",
+                                "name": "root",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.20.0.2",
+                "hostIPs": [
+                    {
+                        "ip": "172.20.0.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "172.20.0.2",
+                "podIPs": [
+                    {
+                        "ip": "172.20.0.2"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-14T02:27:54Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "cluster-autoscaler.kubernetes.io/safe-to-evict": "true"
+                },
+                "creationTimestamp": "2026-12-14T02:27:54Z",
+                "generateName": "kps-prometheus-node-exporter-",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/component": "metrics",
+                    "app.kubernetes.io/instance": "kps",
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "app.kubernetes.io/name": "prometheus-node-exporter",
+                    "app.kubernetes.io/part-of": "prometheus-node-exporter",
+                    "app.kubernetes.io/version": "1.13.1",
+                    "controller-revision-hash": "65677f974d",
+                    "jobLabel": "node-exporter",
+                    "pod-template-generation": "1",
+                    "release": "kps"
+                },
+                "name": "kps-prometheus-node-exporter-f47gm",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "DaemonSet",
+                        "name": "kps-prometheus-node-exporter",
+                        "uid": "5a3570bf-7910-4da6-827c-f6faabab0032"
+                    }
+                ],
+                "resourceVersion": "1071566",
+                "uid": "f43a9bf2-b7d3-4c01-95ee-aab10ec9bab9"
+            },
+            "spec": {
+                "affinity": {
+                    "nodeAffinity": {
+                        "requiredDuringSchedulingIgnoredDuringExecution": {
+                            "nodeSelectorTerms": [
+                                {
+                                    "matchFields": [
+                                        {
+                                            "key": "metadata.name",
+                                            "operator": "In",
+                                            "values": [
+                                                "venue-lab2-control-plane"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                },
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "--path.procfs=/host/proc",
+                            "--path.sysfs=/host/sys",
+                            "--path.rootfs=/host/root",
+                            "--path.udev.data=/host/root/run/udev/data",
+                            "--web.listen-address=[$(HOST_IP)]:9100",
+                            "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)",
+                            "--collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$"
+                        ],
+                        "env": [
+                            {
+                                "name": "HOST_IP",
+                                "value": "0.0.0.0"
+                            }
+                        ],
+                        "image": "quay.io/prometheus/node-exporter:v1.13.1-distroless",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/",
+                                "port": "http-metrics",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "name": "node-exporter",
+                        "ports": [
+                            {
+                                "containerPort": 9100,
+                                "hostPort": 9100,
+                                "name": "http-metrics",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/",
+                                "port": "http-metrics",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "10m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/host/proc",
+                                "name": "proc",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/host/sys",
+                                "name": "sys",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/host/root",
+                                "mountPropagation": "HostToContainer",
+                                "name": "root",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "hostNetwork": true,
+                "hostPID": true,
+                "nodeName": "venue-lab2-control-plane",
+                "nodeSelector": {
+                    "kubernetes.io/os": "linux"
+                },
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 65534,
+                    "runAsGroup": 65534,
+                    "runAsNonRoot": true,
+                    "runAsUser": 65534
+                },
+                "serviceAccount": "kps-prometheus-node-exporter",
+                "serviceAccountName": "kps-prometheus-node-exporter",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoSchedule",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/disk-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/memory-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/pid-pressure",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/unschedulable",
+                        "operator": "Exists"
+                    },
+                    {
+                        "effect": "NoSchedule",
+                        "key": "node.kubernetes.io/network-unavailable",
+                        "operator": "Exists"
+                    }
+                ],
+                "volumes": [
+                    {
+                        "hostPath": {
+                            "path": "/proc",
+                            "type": ""
+                        },
+                        "name": "proc"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/sys",
+                            "type": ""
+                        },
+                        "name": "sys"
+                    },
+                    {
+                        "hostPath": {
+                            "path": "/",
+                            "type": ""
+                        },
+                        "name": "root"
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:05Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:05Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:05Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:27:54Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "10m",
+                            "memory": "32Mi"
+                        },
+                        "containerID": "containerd://9e633c1efcd2fdbd6592ec9c0e4ea268066dae6d5b9a1007ca3ad8085ef1540f",
+                        "image": "quay.io/prometheus/node-exporter:v1.13.1-distroless",
+                        "imageID": "quay.io/prometheus/node-exporter@sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3",
+                        "lastState": {},
+                        "name": "node-exporter",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            },
+                            "requests": {
+                                "cpu": "10m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:05Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 65534,
+                                "supplementalGroups": [
+                                    65534
+                                ],
+                                "uid": 65534
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/host/proc",
+                                "name": "proc",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/host/sys",
+                                "name": "sys",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/host/root",
+                                "name": "root",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.20.0.4",
+                "hostIPs": [
+                    {
+                        "ip": "172.20.0.4"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "172.20.0.4",
+                "podIPs": [
+                    {
+                        "ip": "172.20.0.4"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-14T02:27:54Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/default-container": "prometheus"
+                },
+                "creationTimestamp": "2026-12-14T02:28:08Z",
+                "generateName": "prometheus-kps-kube-prometheus-stack-prometheus-",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/instance": "kps-kube-prometheus-stack-prometheus",
+                    "app.kubernetes.io/managed-by": "prometheus-operator",
+                    "app.kubernetes.io/name": "prometheus",
+                    "app.kubernetes.io/version": "3.17.0-distroless",
+                    "apps.kubernetes.io/pod-index": "0",
+                    "controller-revision-hash": "prometheus-kps-kube-prometheus-stack-prometheus-d665dcdf5",
+                    "operator.prometheus.io/name": "kps-kube-prometheus-stack-prometheus",
+                    "operator.prometheus.io/shard": "0",
+                    "prometheus": "kps-kube-prometheus-stack-prometheus",
+                    "statefulset.kubernetes.io/pod-name": "prometheus-kps-kube-prometheus-stack-prometheus-0"
+                },
+                "name": "prometheus-kps-kube-prometheus-stack-prometheus-0",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "StatefulSet",
+                        "name": "prometheus-kps-kube-prometheus-stack-prometheus",
+                        "uid": "2258f1a7-e1b0-48a8-86ec-c701a4102b0e"
+                    }
+                ],
+                "resourceVersion": "1071772",
+                "uid": "31ce3528-e600-4412-853d-14cad4c36988"
+            },
+            "spec": {
+                "affinity": {
+                    "podAntiAffinity": {
+                        "preferredDuringSchedulingIgnoredDuringExecution": [
+                            {
+                                "podAffinityTerm": {
+                                    "labelSelector": {
+                                        "matchExpressions": [
+                                            {
+                                                "key": "app.kubernetes.io/name",
+                                                "operator": "In",
+                                                "values": [
+                                                    "prometheus"
+                                                ]
+                                            },
+                                            {
+                                                "key": "app.kubernetes.io/instance",
+                                                "operator": "In",
+                                                "values": [
+                                                    "kps-kube-prometheus-stack-prometheus"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "topologyKey": "kubernetes.io/hostname"
+                                },
+                                "weight": 100
+                            }
+                        ]
+                    }
+                },
+                "automountServiceAccountToken": true,
+                "containers": [
+                    {
+                        "args": [
+                            "--config.file=/etc/prometheus/config_out/prometheus.env.yaml",
+                            "--web.enable-lifecycle",
+                            "--web.external-url=http://kps-kube-prometheus-stack-prometheus.monitoring:9090",
+                            "--web.route-prefix=/",
+                            "--storage.tsdb.path=/prometheus",
+                            "--storage.tsdb.wal-compression",
+                            "--web.config.file=/etc/prometheus/web_config/web-config.yaml"
+                        ],
+                        "image": "quay.io/prometheus/prometheus:v3.17.0-distroless",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 6,
+                            "httpGet": {
+                                "path": "/-/healthy",
+                                "port": "http-web",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "name": "prometheus",
+                        "ports": [
+                            {
+                                "containerPort": 9090,
+                                "name": "http-web",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/-/ready",
+                                "port": "http-web",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "1536Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "512Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "httpGet": {
+                                "path": "/-/ready",
+                                "port": "http-web",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 15,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "FallbackToLogsOnError",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/prometheus/config_out",
+                                "name": "config-out",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/certs",
+                                "name": "tls-assets",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/prometheus",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-db",
+                                "subPath": "prometheus-db"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                                "readOnly": true
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/web_config/web-config.yaml",
+                                "name": "web-config",
+                                "readOnly": true,
+                                "subPath": "web-config.yaml"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6hjwk",
+                                "readOnly": true
+                            }
+                        ]
+                    },
+                    {
+                        "args": [
+                            "--listen-address=:8080",
+                            "--reload-url=http://127.0.0.1:9090/-/reload",
+                            "--config-file=/etc/prometheus/config/prometheus.yaml.gz",
+                            "--config-envsubst-file=/etc/prometheus/config_out/prometheus.env.yaml",
+                            "--watched-dir=/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                            "--watched-dir=/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                            "--watched-dir=/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                            "--watched-dir=/etc/prometheus/config"
+                        ],
+                        "command": [
+                            "/bin/prometheus-config-reloader"
+                        ],
+                        "env": [
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SHARD",
+                                "value": "0"
+                            }
+                        ],
+                        "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "config-reloader",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "reloader-web",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "resources": {},
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "FallbackToLogsOnError",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/prometheus/config",
+                                "name": "config"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/config_out",
+                                "name": "config-out"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6hjwk",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "hostname": "prometheus-kps-kube-prometheus-stack-prometheus-0",
+                "initContainers": [
+                    {
+                        "args": [
+                            "--watch-interval=0",
+                            "--listen-address=:8081",
+                            "--config-file=/etc/prometheus/config/prometheus.yaml.gz",
+                            "--config-envsubst-file=/etc/prometheus/config_out/prometheus.env.yaml",
+                            "--watched-dir=/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                            "--watched-dir=/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                            "--watched-dir=/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                            "--watched-dir=/etc/prometheus/config"
+                        ],
+                        "command": [
+                            "/bin/prometheus-config-reloader"
+                        ],
+                        "env": [
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SHARD",
+                                "value": "0"
+                            }
+                        ],
+                        "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "init-config-reloader",
+                        "ports": [
+                            {
+                                "containerPort": 8081,
+                                "name": "reloader-init",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "resources": {},
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "FallbackToLogsOnError",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/prometheus/config",
+                                "name": "config"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/config_out",
+                                "name": "config-out"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6hjwk",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "nodeName": "venue-lab2-worker2",
+                "nodeSelector": {
+                    "kubernetes.io/os": "linux"
+                },
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 2000,
+                    "runAsGroup": 2000,
+                    "runAsNonRoot": true,
+                    "runAsUser": 1000,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "kps-kube-prometheus-stack-prometheus",
+                "serviceAccountName": "kps-kube-prometheus-stack-prometheus",
+                "shareProcessNamespace": false,
+                "subdomain": "prometheus-operated",
+                "terminationGracePeriodSeconds": 600,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "prometheus-kps-kube-prometheus-stack-prometheus-db",
+                        "persistentVolumeClaim": {
+                            "claimName": "prometheus-kps-kube-prometheus-stack-prometheus-db-prometheus-kps-kube-prometheus-stack-prometheus-0"
+                        }
+                    },
+                    {
+                        "name": "config",
+                        "secret": {
+                            "defaultMode": 420,
+                            "secretName": "prometheus-kps-kube-prometheus-stack-prometheus"
+                        }
+                    },
+                    {
+                        "name": "tls-assets",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "secret": {
+                                        "name": "prometheus-kps-kube-prometheus-stack-prometheus-tls-assets-0"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "emptyDir": {
+                            "medium": "Memory"
+                        },
+                        "name": "config-out"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                            "optional": true
+                        },
+                        "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                            "optional": true
+                        },
+                        "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1"
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                            "optional": true
+                        },
+                        "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2"
+                    },
+                    {
+                        "name": "web-config",
+                        "secret": {
+                            "defaultMode": 420,
+                            "secretName": "prometheus-kps-kube-prometheus-stack-prometheus-web-config"
+                        }
+                    },
+                    {
+                        "name": "kube-api-access-6hjwk",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:30Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:30Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:57Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:57Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-14T02:28:12Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "containerd://1853ae65da6e50438c6c8082a61cef1669bd8e717fa309088a719c4e5cddfa25",
+                        "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+                        "imageID": "quay.io/prometheus-operator/prometheus-config-reloader@sha256:cc74ddedad4ab1c49446971f6d51302ad4303d8660a2018af925c7f62c114304",
+                        "lastState": {},
+                        "name": "config-reloader",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:51Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 2000,
+                                "supplementalGroups": [
+                                    2000
+                                ],
+                                "uid": 1000
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/prometheus/config",
+                                "name": "config"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/config_out",
+                                "name": "config-out"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6hjwk",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    },
+                    {
+                        "allocatedResources": {
+                            "cpu": "100m",
+                            "memory": "512Mi"
+                        },
+                        "containerID": "containerd://678a351a29b0102775ed526e84495e435a4a9dbd9347887286f639d1911e5ce7",
+                        "image": "quay.io/prometheus/prometheus:v3.17.0-distroless",
+                        "imageID": "quay.io/prometheus/prometheus@sha256:733d21052814f68f8d65a336342f7f6e946a9c0575cf5a61da8a5f81dec9dba7",
+                        "lastState": {},
+                        "name": "prometheus",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "1536Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "512Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-14T02:28:51Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 2000,
+                                "supplementalGroups": [
+                                    2000
+                                ],
+                                "uid": 1000
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/prometheus/config_out",
+                                "name": "config-out",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/certs",
+                                "name": "tls-assets",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/prometheus",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-db"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/web_config/web-config.yaml",
+                                "name": "web-config",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6hjwk",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.20.0.2",
+                "hostIPs": [
+                    {
+                        "ip": "172.20.0.2"
+                    }
+                ],
+                "initContainerStatuses": [
+                    {
+                        "containerID": "containerd://75fbd21e82417288b75db37c42363fd98d8c3f50f9b9025940b222d9f2348f85",
+                        "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
+                        "imageID": "quay.io/prometheus-operator/prometheus-config-reloader@sha256:cc74ddedad4ab1c49446971f6d51302ad4303d8660a2018af925c7f62c114304",
+                        "lastState": {},
+                        "name": "init-config-reloader",
+                        "ready": true,
+                        "resources": {},
+                        "restartCount": 0,
+                        "started": false,
+                        "state": {
+                            "terminated": {
+                                "containerID": "containerd://75fbd21e82417288b75db37c42363fd98d8c3f50f9b9025940b222d9f2348f85",
+                                "exitCode": 0,
+                                "finishedAt": "2026-12-14T02:28:30Z",
+                                "reason": "Completed",
+                                "startedAt": "2026-12-14T02:28:30Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 2000,
+                                "supplementalGroups": [
+                                    2000
+                                ],
+                                "uid": 1000
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/etc/prometheus/config",
+                                "name": "config"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/config_out",
+                                "name": "config-out"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-1"
+                            },
+                            {
+                                "mountPath": "/etc/prometheus/rules/prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2",
+                                "name": "prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-2"
+                            },
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6hjwk",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.244.1.17",
+                "podIPs": [
+                    {
+                        "ip": "10.244.1.17"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-14T02:28:12Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

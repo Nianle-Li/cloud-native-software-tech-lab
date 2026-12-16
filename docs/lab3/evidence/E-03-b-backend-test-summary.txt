@@ -1,0 +1,25 @@
+Source commit: 2ca7d6c
+Command: mvn -o -B -f api/pom.xml test
+Scope: host Maven with PostgreSQL 16.15 Testcontainers and embedded Tomcat; no Kubernetes.
+
+[INFO] Running com.example.venuebooking.ReportJobRequestTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.example.venuebooking.ReportJobRequestTest
+[INFO] Running com.example.venuebooking.BookingApiIntegrationTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 32.17 s -- in com.example.venuebooking.BookingApiIntegrationTest
+[INFO] Running com.example.venuebooking.ReportIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.33 s -- in com.example.venuebooking.ReportIntegrationTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-13T11:58:49+08:00
+
+Metrics test: BookingApiIntegrationTest.prometheusMeasuresHttpRequestsAndCommittedReservationChanges
+
+Integration follow-up on develop c9c329f (feature/lab3-b-integration):
+Command: mvn -o -B -f api/pom.xml test
+Scope: host Maven with PostgreSQL 16.15 Testcontainers and embedded Tomcat; no Kubernetes.
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in com.example.venuebooking.ReportJobRequestTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0 -- in com.example.venuebooking.BookingApiIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- in com.example.venuebooking.ReportIntegrationTest
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-14T11:55:05+08:00

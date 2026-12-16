@@ -1,0 +1,30 @@
+﻿context=kind-venue-lab2-a namespace=venue-booking target=api-7858676868-cft2r
+delete_requested_at=2026-12-14T17:14:38.0819544+08:00
+pod "api-7858676868-cft2r" deleted from venue-booking namespace
+delete_command_finished_at=2026-12-14T17:14:38.3886454+08:00
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    1/2     2            1           28d
+NAME                   READY   STATUS              RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+api-7858676868-cft2r   1/1     Terminating         0          33m   10.244.1.13   venue-lab2-a-worker2   <none>           <none>
+api-7858676868-zhhrv   1/1     Running             0          34m   10.244.2.13   venue-lab2-a-worker    <none>           <none>
+api-7858676868-zrtts   0/1     ContainerCreating   0          0s    <none>        venue-lab2-a-worker2   <none>           <none>
+final_checked_at=2026-12-14T17:24:12.0296264+08:00
+NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    2/2     2            2           28d
+NAME                   READY   STATUS    RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+api-7858676868-zhhrv   1/1     Running   0          43m     10.244.2.13   venue-lab2-a-worker    <none>           <none>
+api-7858676868-zrtts   1/1     Running   0          9m34s   10.244.1.15   venue-lab2-a-worker2   <none>           <none>
+42m         Normal    SuccessfulCreate    replicaset/api-7858676868       Created pod: api-7858676868-cft2r
+42m         Normal    Scheduled           pod/api-7858676868-cft2r        Successfully assigned venue-booking/api-7858676868-cft2r to venue-lab2-a-worker2
+42m         Normal    Started             pod/api-7858676868-cft2r        Started container api
+42m         Normal    Created             pod/api-7858676868-cft2r        Created container: api
+42m         Normal    Pulled              pod/api-7858676868-cft2r        Container image "venue-booking-api:lab3-a-c9c329f-20261214-amd64" already present on machine
+42m         Warning   Unhealthy           pod/api-7858676868-cft2r        Startup probe failed: Get "http://10.244.1.13:8080/actuator/health/liveness": dial tcp 10.244.1.13:8080: connect: connection refused
+9m34s       Normal    SuccessfulCreate    replicaset/api-7858676868       Created pod: api-7858676868-zrtts
+9m34s       Normal    Scheduled           pod/api-7858676868-zrtts        Successfully assigned venue-booking/api-7858676868-zrtts to venue-lab2-a-worker2
+9m34s       Normal    Killing             pod/api-7858676868-cft2r        Stopping container api
+9m33s       Normal    Started             pod/api-7858676868-zrtts        Started container api
+9m33s       Normal    Created             pod/api-7858676868-zrtts        Created container: api
+9m33s       Normal    Pulled              pod/api-7858676868-zrtts        Container image "venue-booking-api:lab3-a-c9c329f-20261214-amd64" already present on machine
+8m22s       Warning   Unhealthy           pod/api-7858676868-zrtts        Startup probe failed: Get "http://10.244.1.15:8080/actuator/health/liveness": dial tcp 10.244.1.15:8080: connect: connection refused
+8m16s       Warning   Unhealthy           pod/api-7858676868-zrtts        Startup probe failed: Get "http://10.244.1.15:8080/actuator/health/liveness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

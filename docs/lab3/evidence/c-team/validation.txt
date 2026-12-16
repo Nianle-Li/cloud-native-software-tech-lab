@@ -1,0 +1,19 @@
+2026-12-14 C team environment validation
+- Helm 3.20.0 binary SHA256 matched official checksum.
+- kube-prometheus-stack 96.2.1 OCI digest: sha256:72ab66b5eb4bf7524aa751b4da6c33f1defb168cae12434631b71b8f8943650f
+- Helm lint: 1 chart, 0 failures.
+- Kustomize render and Kubernetes server dry-run: passed.
+- Standard api/Dockerfile linux/arm64 image build: passed.
+- API rollout: 2/2; 2 distinct API UP targets, lastError empty.
+- Final snapshot 2026-12-14T10:39:43.173209+08:00: all 22 configured targets UP.
+- Grafana datasource health and proxy query: passed.
+- A Dashboard: imported; all 20 PromQL queries succeeded with nonempty results.
+- Single-cycle business smoke: read 200, create 201, TIME_CONFLICT 409, cancel 200, no client failure.
+- Service distribution: 32 independent instance requests, 20/12 responses across API Pods.
+- Manual Job: succeeded 1; API MANUAL / SUCCEEDED.
+- Automatic CronJob child: started 10:39:00, completed 10:39:24; API SCHEDULED / SUCCEEDED.
+- Schedule restored 10:39:26 to 10 0 * * *, Asia/Shanghai, PREVIOUS_DAY, Forbid.
+- New Python script compilation, evidence JSON parsing, local Markdown links and git diff --check: passed.
+- Existing Grafana Secret retained on repeat preparation; no credential printed or committed.
+- Temporary lab3-c-client Pod removed; application and monitoring remain healthy.
+- Full experiment A/C and final PDF/tag are pending team follow-up; not represented as complete.

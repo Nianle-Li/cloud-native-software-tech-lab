@@ -1,0 +1,15 @@
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                      SELECTOR
+deployment.apps/api        2/2     2            2           27d   api          venue-booking-api:lab3-c-2707100-20261214   app.kubernetes.io/component=api,app.kubernetes.io/name=venue-booking
+deployment.apps/frontend   1/1     1            1           27d   frontend     venue-booking-frontend:lab2-eda8edd         app.kubernetes.io/component=frontend,app.kubernetes.io/name=venue-booking
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/database   1/1     28d   database     postgres:16.15-bookworm
+
+NAME                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE   CONTAINERS   IMAGES                                      SELECTOR
+daemonset.apps/node-check   2         2         2       2            2           <none>          27d   node-check   venue-booking-node-check:lab2-20261116-01   app.kubernetes.io/component=node-check,app.kubernetes.io/name=venue-booking
+
+NAME                               SCHEDULE     TIMEZONE        SUSPEND   ACTIVE   LAST SCHEDULE   AGE   CONTAINERS   IMAGES                                      SELECTOR
+cronjob.batch/venue-report-daily   10 0 * * *   Asia/Shanghai   False     0        43s             27d   report       venue-booking-api:lab3-c-2707100-20261214   <none>
+
+NAME                                             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/postgres-data-database-0   Bound    pvc-aebde979-7e14-4e77-8590-1bfdc4afa95f   1Gi        RWO            standard       <unset>                 28d   Filesystem

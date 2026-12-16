@@ -1,0 +1,127 @@
+{
+  "results": {
+    "A": {
+      "status": 200,
+      "frames": [
+        {
+          "schema": {
+            "refId": "A",
+            "meta": {
+              "type": "numeric-multi",
+              "typeVersion": [
+                0,
+                1
+              ],
+              "custom": {
+                "calculatedMinStep": 15000,
+                "resultType": "vector"
+              },
+              "executedQueryString": "Expr: kube_deployment_status_replicas_available{namespace=\"venue-booking\"}\nStep: 15s"
+            },
+            "fields": [
+              {
+                "name": "Time",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time"
+                },
+                "config": {
+                  "interval": 15000
+                }
+              },
+              {
+                "name": "kube_deployment_status_replicas_available",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64"
+                },
+                "labels": {
+                  "__name__": "kube_deployment_status_replicas_available",
+                  "container": "kube-state-metrics",
+                  "deployment": "api",
+                  "endpoint": "http",
+                  "instance": "10.244.1.13:8080",
+                  "job": "kube-state-metrics",
+                  "namespace": "venue-booking",
+                  "pod": "kps-kube-state-metrics-6775bfc56f-jxscv",
+                  "service": "kps-kube-state-metrics"
+                },
+                "config": {
+                  "displayNameFromDS": "kube_deployment_status_replicas_available{container=\"kube-state-metrics\", deployment=\"api\", endpoint=\"http\", instance=\"10.244.1.13:8080\", job=\"kube-state-metrics\", namespace=\"venue-booking\", pod=\"kps-kube-state-metrics-6775bfc56f-jxscv\", service=\"kps-kube-state-metrics\"}"
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1797215654650
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "schema": {
+            "refId": "A",
+            "meta": {
+              "type": "numeric-multi",
+              "typeVersion": [
+                0,
+                1
+              ],
+              "custom": {
+                "resultType": "vector"
+              }
+            },
+            "fields": [
+              {
+                "name": "Time",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time"
+                },
+                "config": {
+                  "interval": 15000
+                }
+              },
+              {
+                "name": "kube_deployment_status_replicas_available",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64"
+                },
+                "labels": {
+                  "__name__": "kube_deployment_status_replicas_available",
+                  "container": "kube-state-metrics",
+                  "deployment": "frontend",
+                  "endpoint": "http",
+                  "instance": "10.244.1.13:8080",
+                  "job": "kube-state-metrics",
+                  "namespace": "venue-booking",
+                  "pod": "kps-kube-state-metrics-6775bfc56f-jxscv",
+                  "service": "kps-kube-state-metrics"
+                },
+                "config": {
+                  "displayNameFromDS": "kube_deployment_status_replicas_available{container=\"kube-state-metrics\", deployment=\"frontend\", endpoint=\"http\", instance=\"10.244.1.13:8080\", job=\"kube-state-metrics\", namespace=\"venue-booking\", pod=\"kps-kube-state-metrics-6775bfc56f-jxscv\", service=\"kps-kube-state-metrics\"}"
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1797215654650
+              ],
+              [
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

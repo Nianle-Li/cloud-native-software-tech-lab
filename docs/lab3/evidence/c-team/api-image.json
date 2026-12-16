@@ -1,0 +1,14 @@
+{
+  "Id": "sha256:2ecb0b7f503f156569bb10ea7bfdd5a3f52ce59892c22583a2bf54fed08f1d22",
+  "RepoTags": [
+    "venue-booking-api:lab3-c-2707100-20261214"
+  ],
+  "RepoDigests": [
+    "venue-booking-api@sha256:2ecb0b7f503f156569bb10ea7bfdd5a3f52ce59892c22583a2bf54fed08f1d22"
+  ],
+  "Architecture": "arm64",
+  "Os": "linux",
+  "Created": "2026-12-14T02:34:23.558368884Z",
+  "source_commit": "2707100",
+  "build": "Repository api/Dockerfile, linux/arm64, --provenance=false"
+}
