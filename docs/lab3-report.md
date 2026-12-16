@@ -5,6 +5,12 @@
 [项目仓库与实验原始证据](https://github.com/Nianle-Li/cloud-native-software-tech-lab)
 
 <style>
+body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; line-height: 1.48; }
+h1 { font-size: 23px; line-height: 1.3; }
+table { border-collapse: collapse; width: 100%; font-size: 11px; }
+th, td { border: 1px solid #d8dee6; padding: 4px 5px; vertical-align: top; }
+thead { display: table-header-group; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media print {
   figure { break-inside: avoid; margin: 12px 0; text-align: center; }
   figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
@@ -18,19 +24,19 @@
 
 在 Lab 2 场地预约系统上接入 API 与 Kubernetes 指标，通过 Prometheus 和 Grafana 观察业务请求、错误、响应时间、资源及工作负载；用正常负载实验 A、工作负载实验 B 和单 Pod 故障实验 C 验证指标与系统行为的一致性。
 
-| 实验批次 | 集群 / 主机 | API 镜像 | 实验时间（2026-12-14，北京时间 +08:00） | 证据目录 |
-| --- | --- | --- | --- | --- |
-| 实验 A、C | A 的 Windows amd64 / kind-venue-lab2-a | venue-booking-api:lab3-a-c9c329f-20261214-amd64 | A：16:44:52 基线，16:55:07–17:11:00 负载与恢复；C：17:12:35–17:22:52 | lab3/evidence/a-local/ |
-| 实验 B、团队冒烟 | C 的 ARM64 / kind-venue-lab2 | venue-booking-api:lab3-c-2707100-20261214 | 10:32:01 基线，10:37 手动任务，10:38:40–10:39:26 自动调度与恢复，10:39:43 最终取证，10:42 截图 | lab3/evidence/c-team/ |
-| 指标补充验证 | B 的隔离 kind-venue-lab3-b | lab3-b-20261213-local / lab3-b-20261213-r1 | 12-13 12:02:33–12:23:06；12-14 复查 | lab3/evidence/E-03-b-prometheus.json |
+| 实验批次 | Kubernetes context 与主机 | API 镜像 | 主要实验时间（北京时间） |
+| --- | --- | --- | --- |
+| 实验 A、C | A 的 Windows amd64；`kind-venue-lab2-a` | `venue-booking-api:lab3-a-c9c329f-20261214-amd64` | 2026-12-14：A 16:55–17:11；C 17:12–17:23 |
+| 实验 B | C 的 ARM64；`kind-venue-lab2` | `venue-booking-api:lab3-c-2707100-20261214` | 2026-12-14：10:32–10:42 |
+| 指标验证 | B 的隔离集群；`kind-venue-lab3-b` | 初始 `lab3-b-20261213-local`；复验 `lab3-b-20261213-r1` | 2026-12-13：12:02–12:23 |
 
-两组正式实验均在本组集群中执行，应用 namespace 均为 `venue-booking`，监控 namespace 均为 `monitoring`；同名 namespace、release 和 Dashboard UID 不代表同一集群。B 的隔离验证不替代 A/C 负载与故障实验，也不替代 C 的实验 B。截图、Pod 名、镜像和查询值只在各自批次内解释。
+两组正式实验均在本组集群中执行，应用 namespace 均为 `venue-booking`，监控 namespace 均为 `monitoring`；同名 namespace、release 和 Dashboard UID 不代表同一集群。B 的隔离集群用于核对指标语义。截图、Pod 名、镜像和查询值只在各自批次内解释。
 
 ## 2. 环境部署与架构
 
 ### 2.1 C 主机监控平台与实验 B 环境
 
-2026-12-14 在 C 主机沿用 Lab2 集群；本次代码基线为 develop `2707100`，实施分支 `codex/lab3-c-observability`。不修改 `venue-booking-final` 的应用和数据，Lab3 实验使用 `venue-booking`。
+实验在 C 主机的 Lab 2 kind 集群中进行，业务运行于 `venue-booking` 命名空间。另一套 `venue-booking-final` 环境未参与本次实验。
 
 | 项目 | 实际配置 |
 | --- | --- |
@@ -61,7 +67,7 @@
 | 业务 API | `venue-booking-api:lab3-a-c9c329f-20261214-amd64`；Deployment 2/2；指标端点 `/actuator/prometheus` |
 | Dashboard | UID `venue-booking-lab3`；Prometheus 数据源 UID `prometheus`；变量 `namespace=venue-booking` |
 
-[环境与组件快照](lab3/evidence/a-local/E-02-a-environment.txt)记录节点、Helm release、监控 Pod、PVC 和 API 镜像；[Grafana 健康与面板配置](lab3/evidence/a-local/E-03-a-grafana.json)记录数据源查询成功、15 个面板及错误纵轴设置。监控栈和镜像在本机的安装方式、镜像代理调整与访问命令见[监控环境说明](../observability/README.md#windows-amd64-本机复现2026-12-14)。
+[环境与组件快照](lab3/evidence/a-local/E-02-a-environment.txt)记录节点、Helm release、监控 Pod、PVC 和 API 镜像；[Grafana 健康与面板配置](lab3/evidence/a-local/E-03-a-grafana.json)记录数据源查询成功、15 个面板及错误纵轴设置。监控栈和镜像在本机的安装方式、本地配置与访问方式见[监控环境说明](../observability/README.md#windows-amd64-本机复现2026-12-14)。
 
 
 ### 2.3 采集架构
@@ -87,7 +93,7 @@ ServiceMonitor 不代理指标；Operator 根据其 selector 配置服务发现�
 | HTTP 标签 | MVC 为匹配的接口提供路由模板，例如 `/api/venues/{id}`、`/api/reports/{jobId}`。Micrometer 使用模板和状态等有限维度。业务计数的唯一自定义标签是固定枚举值 `reason="time_conflict"`。 |
 | 访问链路 | Prometheus 从集群内访问 API Pod。API Service 是 ClusterIP，前端 Nginx 只代理 `/api/`。 |
 
-HTTP 指标依赖与配置由 `8b0f2d5` 引入。`ReservationMetrics` 注册计数器，`ReservationService` 在业务分支触发计数，提交为 `2ca7d6c`。ServiceMonitor 提交为 `e645c14`。[Maven 依赖](../api/pom.xml) · [应用配置](../api/src/main/resources/application.yml) · [计数器](../api/src/main/java/com/example/venuebooking/service/ReservationMetrics.java) · [预约服务](../api/src/main/java/com/example/venuebooking/service/ReservationService.java)
+API 使用 Micrometer 记录 HTTP 请求及预约业务计数。指标依赖、暴露配置和计数逻辑分别见 [Maven 依赖](../api/pom.xml)、[应用配置](../api/src/main/resources/application.yml)、[指标注册](../api/src/main/java/com/example/venuebooking/service/ReservationMetrics.java)与[预约服务](../api/src/main/java/com/example/venuebooking/service/ReservationService.java)。
 
 ### 3.2 业务语义指标
 
@@ -97,7 +103,7 @@ HTTP 指标依赖与配置由 `8b0f2d5` 引入。`ReservationMetrics` 注册计�
 
 三个 Counter 在每个 API 进程启动时从零开始。趋势图先对各时间序列计算 `rate()` 或 `increase()`，再跨 Pod 聚合。历史预约和短暂进程在两次抓取之间发生的事件应从数据库或日志核对。报告 Job 和 CronJob 的执行结果沿用 kube-state-metrics 的 Kubernetes 工作负载指标。
 
-首次抓取测试发现 Prometheus 客户端会处理保留的 `_created` 后缀。创建计数改用 `venue.reservation.creations` 注册，抓取和查询均验证了导出名 `venue_reservation_creations_total`。
+创建计数以 `venue.reservation.creations` 注册，实际导出为 `venue_reservation_creations_total`。
 
 ### 3.3 指标目录
 
@@ -125,27 +131,7 @@ HTTP 指标依赖与配置由 `8b0f2d5` 引入。`ReservationMetrics` 注册计�
 
 API 已经有稳定的 Service 标签与命名端口，因此采用 ServiceMonitor 复用 Lab 2 API Service 的 `http:8080`。`monitoring/venue-booking-api` 带有 `release: kps`，根据 `app.kubernetes.io/name=venue-booking` 与 `app.kubernetes.io/component=api` 匹配 `venue-booking` namespace 的 API Service。Prometheus Operator 根据这项配置生成服务发现规则，Prometheus 分别访问该 Service 后端各 Pod 的 `/actuator/prometheus`，间隔 15 秒、超时 5 秒。[API Service](../k8s/base/api-service.yaml) · [ServiceMonitor](../k8s/monitoring/api-servicemonitor.yaml) · [Helm values](../observability/values.yaml)
 
-在已有 Lab 2 工作负载和 C 安装的监控栈就绪后，从仓库根目录执行。用实际团队 context 替换示例值，kind 镜像名和集群名也按实际部署方式取值。
-
-```sh
-context=kind-venue-lab3
-namespace=venue-booking
-image=venue-booking-api:lab3-b-20261213-r1
-
-docker build -t "$image" api
-kind load docker-image "$image" --name venue-lab3
-kubectl --context "$context" -n "$namespace" set image deployment/api api="$image"
-kubectl --context "$context" -n "$namespace" rollout status deployment/api --timeout=180s
-kubectl --context "$context" get prometheus -A \
-  -o custom-columns=NAMESPACE:.metadata.namespace,NAME:.metadata.name,MONITOR_SELECTOR:.spec.serviceMonitorSelector,NAMESPACE_SELECTOR:.spec.serviceMonitorNamespaceSelector
-kubectl --context "$context" apply --dry-run=server -f k8s/monitoring/api-servicemonitor.yaml
-kubectl --context "$context" apply -f k8s/monitoring/api-servicemonitor.yaml
-kubectl --context "$context" -n monitoring get svc
-```
-
-清单按 Helm release `kps`、监控 namespace `monitoring` 和应用 namespace `venue-booking` 提供默认值。其他环境分别核对或调整 `metadata.labels.release`、`metadata.namespace`、`spec.namespaceSelector.matchNames`。使用 `venue-booking-final` 时，下面 PromQL 的 `namespace` 也要同步切换。创建手动报告时通过触发脚本的 `--image` 指定同一 API 镜像，团队统一部署时由 A/C 同步 CronJob 的镜像标签。
-
-若 Docker Desktop 导出的镜像索引包含其他平台，可按节点架构用 `docker image save --platform linux/arm64 -o /tmp/venue-lab3-api.tar "$image"` 导出，再用 `kind load image-archive /tmp/venue-lab3-api.tar --name venue-lab3` 导入。AMD64 节点使用 `linux/amd64`。
+ServiceMonitor 位于 `monitoring` 命名空间，标签 `release=kps` 与 Helm release 一致，`namespaceSelector.matchNames` 指向 `venue-booking`。监控部署与镜像加载步骤见[仓库复现说明](../observability/README.md)。
 
 通过 `kubectl -n monitoring port-forward svc/<实际 Prometheus Service> 9090:9090` 本地访问 Prometheus，打开 **Status → Targets**，筛选 `serviceMonitor/monitoring/venue-booking-api/0`。对照 API Deployment 的就绪副本数、Targets 的 distinct `pod` 和 `up=1`。单 Pod 指标可通过 `kubectl -n venue-booking port-forward pod/<实际 API Pod> 18080:8080` 和 `curl http://127.0.0.1:18080/actuator/prometheus` 检查。多副本请求分布从集群内客户端经 `http://api:8080` 建立独立连接来验证。
 
@@ -159,7 +145,7 @@ C 在团队集群 `kind-venue-lab2`（应用 `venue-booking`，监控 `monitorin
 
 #### B 的本地实测
 
-2026-12-13 北京时间 12:02:33–12:03:50，在隔离集群使用 `venue-booking/lab3-b-client` 发出合成业务请求，实测镜像为 `venue-booking-api:lab3-b-20261213-local`。该镜像将提交 `2ca7d6c` 通过 Maven 构建的 jar 安装到已有 Lab 2 API 运行镜像，复用原 Java 启动入口。集群由一个 control-plane 和两个 worker 组成。
+2026-12-13 北京时间 12:02:33–12:03:50，在 B 的隔离集群中通过 API Service 发出业务请求。该集群包含一个 control-plane 和两个 worker，实测镜像为 `venue-booking-api:lab3-b-20261213-local`。
 
 先在测试场地 #4 上完成一轮预约、重叠请求、取消和重复取消。等待两个抓取周期后读取累计计数作为基线。12:03:09 在次日测试窗口重复流程，生成预约 #2。经 Service 发送 `GET /api/instance` 与 `GET /api/venues/{id}`，每次请求都建立新连接。12:03:50 读取累计计数及下方 5 分钟查询结果。[请求、抓取标签、镜像摘要及原始查询结果](lab3/evidence/E-03-b-prometheus.json)
 
@@ -174,9 +160,9 @@ C 在团队集群 `kind-venue-lab2`（应用 `venue-booking`，监控 `monitorin
 
 计数截图使用 `@ 1797134630` 固定至北京时间 12:03:50。201 和 409 各累计 2 次，分别包含预热的一次与正式核对的一次。HTTP 与业务计数的速率会受首次出现时间和抓取对齐影响，核对实际事件数使用请求前后的累计值差。[201/409 查询截图](lab3/evidence/E-03-b-http-counts.png)
 
-同日 12:22:49–12:23:06，对仓库 Dockerfile 从源码构建的 `venue-booking-api:lab3-b-20261213-r1` 单独复验。隔离集群滚动更新中出现探针超时，顺序启动首个副本后恢复至 2/2。两个新 Pod 均为 UP，预约 #3 的 HTTP 响应与计数增量再次匹配，并查询到场地详情接口的耗时直方图。[最终镜像、Pod 和复验结果](lab3/evidence/E-03-b-prometheus.json)
+随后使用仓库 Dockerfile 构建的 `venue-booking-api:lab3-b-20261213-r1` 复核：API 两个副本均就绪且抓取目标为 UP，预约请求的 HTTP 响应与计数增量一致，耗时直方图可查询。[镜像与查询记录](lab3/evidence/E-03-b-prometheus.json)
 
-后端使用 PostgreSQL Testcontainers 跑完 22 项测试。新增用例从真实内嵌 Tomcat 抓取指标，核对事务回滚、HTTP 计数与耗时桶、路径模板，以及查询参数、Job ID 和预约文本的测试标记没有进入指标正文。B 在 A/B/C 合入后的 `develop` 基线 `c9c329f` 上复跑同一命令，22 项均通过。[后端测试摘要](lab3/evidence/E-03-b-backend-test-summary.txt)
+后端的 22 项测试全部通过；其中指标用例核对了事务回滚、HTTP 计数与耗时桶、路径模板，以及查询参数、Job ID 和预约文本不会进入指标标签。[测试摘要](lab3/evidence/E-03-b-backend-test-summary.txt)
 
 `E-03-b-prometheus.json` 中的 8 条查询固定在该集群 2026-12-13 12:03:50 +08:00 的采样时刻（含 7 条 Dashboard API 查询与 1 条按 `uri`/`status` 拆分的 409/5xx 排查变体），均有返回，平均 `18.4 ms`、P95 `118.3 ms`；该文件同时记录两个 API 目标均为 UP。
 
@@ -215,7 +201,7 @@ API 使用 B 接入的 Spring Boot Actuator 与 Micrometer 指标；指标名称
 
 Dashboard 由[构建脚本](../scripts/build-lab3-dashboard.py)生成，[导入 JSON](../observability/dashboards/venue-booking-lab3.json)含 15 个面板，覆盖任务书要求的请求量、错误、响应时间、资源使用、工作负载状态和后台任务六类。API 查询限定 `uri=~"/api/.*"`，排除 Actuator 抓取本身。请求速率和错误速率采用 `rate(...[5m])`：5 分钟内含约 20 次抓取，既能形成可计算的斜率，也能保留本次 5 分钟负载阶段的趋势；阶段边界因此会混入前一阶段的样本。平均耗时由请求总耗时增长率除以请求数增长率；P95 则先按 `le` 汇总全部 `/api/.*` 请求的直方图桶（同时跨 Pod、路由、方法和状态），再用 `histogram_quantile` 估计。P95 查询未加 `> 0` 过滤，无请求时各桶速率为 0，`histogram_quantile` 会返回 `NaN`（见[恢复期查询](lab3/evidence/a-local/E-07-a-recovery-after-5m.json)），表示样本不足而非 0 ms。5xx 比例在有业务请求时以 5xx 速率除以总请求速率；无业务请求时不将空结果误报为 0%。
 
-表 1 按面板列出实际 PromQL、含义和观察结果，完整查询亦见附录 A。`$namespace` 在本次实验中为 `venue-booking`；Pod CPU/内存来自 cAdvisor，工作负载与后台任务来自 kube-state-metrics。实验 A 负载阶段的[20 条查询响应](lab3/evidence/a-local/E-05-a-normal-end.json)均有序列。错误速率面板采用自适应纵轴，5xx 比例面板将 0–1 的计算值显示为 0–100%。B 的排查查询按 `uri`/`status` 拆分，正式 Dashboard 错误面板按 `status` 汇总。表中数值主要来自 A 集群；实验 B 的本轮任务执行结果来自 C 集群，两者不构成同一集群的连续观测。
+表 1 按面板列出实际 PromQL、含义和观察结果。`$namespace` 在两套正式实验环境中均为 `venue-booking`；Pod CPU/内存来自 cAdvisor，工作负载与后台任务来自 kube-state-metrics。实验 A 负载阶段的[20 条查询响应](lab3/evidence/a-local/E-05-a-normal-end.json)均有序列。错误速率面板采用自适应纵轴，5xx 比例面板将 0–1 的计算值显示为 0–100%。B 的排查查询按 `uri`/`status` 拆分，正式 Dashboard 错误面板按 `status` 汇总。表中数值主要来自 A 集群；实验 B 的本轮任务执行结果来自 C 集群，两者不构成同一集群的连续观测。
 
 表 1　Dashboard 面板、PromQL、含义与实测结果。
 
@@ -408,156 +394,27 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 实验 A 观察到请求速率、预期 409 和业务冲突指标随负载上升，两个 API 副本均承担请求；实验 C 观察到单 Pod 删除引起的短暂副本下降、抓取失败及自动恢复。最有用的单个面板是“API 请求速率 · Pod”：它既能验证 Service 分流，也能显示故障后存活副本承接请求、新副本开始处理请求；判断恢复仍需同时查看 Deployment 副本和 `up`。
 
-指标能说明“何时、多少、是否恢复”，却无法独立确定某次 409 的完整业务上下文、某个请求的慢路径或启动探针失败的代码原因。这些问题需要带请求标识的应用日志及调用追踪。5 分钟 `rate` 窗口平滑了短时变化，低流量时 P95 容易受样本不足影响；本次未进行并发容量上限测试。本机复现中的 Maven 下载、Grafana 镜像代理及 Helm 4 升级问题和解决过程见[监控环境说明](../observability/README.md#windows-amd64-本机复现2026-12-14)。本次故障注入仅作用于已用于本组 Lab 2 验收的 `kind-venue-lab2-a / venue-booking`；它符合任务书“不要在非本组实验集群上进行故障实验”的操作边界。实验 A/C 与实验 B 分别在两台本组主机的独立集群执行；报告按 context、镜像、时间范围和证据目录区分实验批次，结果仅在对应环境内解释。
+实验 B 表明对象状态指标能够对应 Deployment、StatefulSet、Job、CronJob 和 DaemonSet 的运行状态。确认任务成功时还须结合 Job 所属关系、日志与业务报告；`node-check` 的期望数 2 对应两个符合调度条件的 worker，不能直接等同于集群的三节点总数。
 
-**总结与反思（B）**。最有用的组合是按 Pod 的请求速率与抓取状态。前者帮助判断哪些副本处理了业务流量，后者显示 Prometheus 能否抓取各目标。15 秒采样、5 分钟窗口和单机 kind 环境会影响短时变化的解读。定位某次拒绝应查看 API 错误码和该时间点的日志。定位单次慢请求可结合请求日志或追踪进一步区分应用处理、锁等待与数据库访问。
-
-
-实验 B 表明对象状态指标可以对应 Deployment、StatefulSet、Job、CronJob 和 DaemonSet 的真实运行状态，但任务成功不能仅凭调度时间或单条曲线判定。新装监控已有历史 Job，必须以任务名、创建时间和 ownerReference 排除旧任务。node-check 的 2/2 来源于两个符合调度条件的 worker；node-exporter 的 3 个节点覆盖是不同调度策略。
-
-当前证据覆盖两台本组主机的独立实验批次，尚未证明同一集群下三组实验的连续结果。采样间隔、窗口平滑、低流量分位值和进程重启均限制结论范围；不能据此推断系统容量上限或所有故障下均无中断。
+指标能够回答请求量、错误、耗时、副本状态与恢复时间等问题，但无法独立还原某次 409 的业务上下文或单次慢请求的调用路径。定位这些问题还需要应用日志中的请求标识、错误码及调用追踪。15 秒抓取间隔和 5 分钟 `rate` 窗口会平滑瞬时变化；低流量下 P95 估计不稳定。本实验没有测量容量上限，两台本组集群的独立结果也不能合并为单一集群的连续观测。
 
 ## 7. 小组分工与问题解决
 
 | 成员 | 负责内容 | 对应提交与记录 |
 | --- | --- | --- |
 | A 李佳凝 | Dashboard、负载脚本、实验 A/C、截图和恢复时间线 | Dashboard `3217fd4`、负载脚本 `a6700a4`、报告修订 `ce1a2ac`、复核记录 `ac0f043` |
-| B 张玳瑗 | API 指标、ServiceMonitor、指标测试、API PromQL 语义核对 | HTTP 指标 `8b0f2d5`、业务计数 `2ca7d6c`、ServiceMonitor `e645c14`、报告修订 `4eb500c`（PR #22） |
-| C 吴柯蝶 | 监控环境、架构、实验 B、证据归档、Markdown 报告整合 | 监控部署与实验 B `d1d100b`、总报告整合 `33bf317`（PR #21） |
+| B 张玳瑗 | API 指标、ServiceMonitor、指标测试、API PromQL 语义核对 | HTTP 指标 `8b0f2d5`、业务计数 `2ca7d6c`、ServiceMonitor `e645c14`、报告修订 `4eb500c` |
+| C 吴柯蝶 | 监控环境、架构、实验 B、证据归档、报告整合 | 监控部署与实验 B `d1d100b`、报告整合 `33bf317` |
 
 ### 7.1 主要问题与处理
 
 - B 初次注册创建计数时遇到 `_created` 保留后缀，改用 `venue.reservation.creations` 后验证导出名。HTTP 409 累计值与速率的差异通过累计快照、业务计数和客户端输出交叉解释，具体口径见第 3 章。
-- A 已校正 Dashboard 纵轴：错误速率从 0 起自适应，软上限为 0.01 req/s；5xx 查询返回 0–1，面板上限为 1，显示 0–100%。Windows 镜像代理、Maven 下载和 Helm 升级处理见 [部署说明](../observability/README.md#windows-amd64-本机复现2026-12-14)。
-- C 将 Prometheus namespace selector 修正为标签选择器并应用 Helm revision 2；本机 502 通过绕过 localhost 代理解决。标准 Dockerfile 构建完成，客户端镜像导入的缺失平台提示以实际节点 Ready 和请求验证处理，未宣称所有节点导入成功。
-- C 采用真实 headless Chromium 界面取证，原图未重绘。A 与 C 的集群不能凭同名 context 跨机器连接，独立批次分别归档；未进行跨主机连接或统一集群复测。
+- Dashboard 的 5xx 比例计算结果为 0–1，面板按 0–100% 显示；错误速率采用从 0 起的自适应纵轴，以便辨认低频的 409 曲线。
+- kind 控制面部分指标端点绑定在节点 localhost。监控配置保留 API、apiserver、kubelet/cAdvisor、kube-state-metrics 和 node-exporter 等本实验所需的可达目标。
+- CronJob 的正式周期为每日一次；为观察自动调度，实验期间将其临时改为每分钟一次，确认自动子 Job 成功后恢复 `10 0 * * *`，并核对时区及任务参数。
 
 ### 7.2 原始证据入口
 
 - A 的 [实验 A](#51-实验-a正常业务负载)与[实验 C](#53-实验-c单个-api-pod-删除与恢复)、[环境快照](lab3/evidence/a-local/E-02-a-environment.txt)、[故障原始时序](lab3/evidence/a-local/E-08-a-fault-timeline-full.json)。
 - B 的 [指标验证](#35-指标正确性验证)、[22 项测试摘要](lab3/evidence/E-03-b-backend-test-summary.txt)、[隔离集群查询](lab3/evidence/E-03-b-prometheus.json)。
 - C 的 [实验 B](#52-实验-bkubernetes-工作负载观测)、[最终快照](lab3/evidence/c-team/experiment-b-final.json)、[原始截图索引](lab3/evidence/c-team/screenshots.json)、[正式选图说明](lab3/evidence/c-team/report-screenshots.md)。
-
-## 附录 A. 最终 Dashboard 查询目录
-
-以下从 `observability/dashboards/venue-booking-lab3.json` 原样列出，每个 target 单列；`$namespace` 在正式实验中为 `venue-booking`。指标定义见第 3 章，实验值和解释见第 5 章。各实验的实际查询值与分析见第 5 章，按对应集群和实验批次解释。
-
-### 面板 1 · API 请求速率 · 路由/状态 · 查询 A
-
-```promql
-sum by (uri, method, status) (rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m]))
-```
-
-### 面板 2 · API 请求速率 · Pod · 查询 A
-
-```promql
-sum by (pod) (rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m]))
-```
-
-### 面板 3 · HTTP 409 与 5xx · 查询 A
-
-```promql
-sum by (status) (rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*",status=~"409|5.."}[5m]))
-```
-
-### 面板 4 · 预约时段冲突 · 查询 A
-
-```promql
-sum(rate(venue_reservation_conflicts_total{namespace="$namespace",service="api",reason="time_conflict"}[5m]))
-```
-
-### 面板 5 · 5xx 比例 · 查询 A
-
-```promql
-(sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*",status=~"5.."}[5m])) or 0 * sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m]))) / (sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) > 0)
-```
-
-### 面板 6 · API 响应时间 · 平均/P95 · 查询 A
-
-```promql
-sum(rate(http_server_requests_seconds_sum{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) / (sum(rate(http_server_requests_seconds_count{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])) > 0)
-```
-
-### 面板 6 · API 响应时间 · 平均/P95 · 查询 B
-
-```promql
-histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="$namespace",service="api",uri=~"/api/.*"}[5m])))
-```
-
-### 面板 7 · Pod CPU 使用 · 查询 A
-
-```promql
-sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="$namespace",container!="",container!="POD"}[5m]))
-```
-
-### 面板 8 · Pod 内存使用 · 查询 A
-
-```promql
-sum by (pod) (container_memory_working_set_bytes{namespace="$namespace",container!="",container!="POD"})
-```
-
-### 面板 9 · Deployment 副本 · 查询 A
-
-```promql
-kube_deployment_spec_replicas{namespace="$namespace"}
-```
-
-### 面板 9 · Deployment 副本 · 查询 B
-
-```promql
-kube_deployment_status_replicas_available{namespace="$namespace"}
-```
-
-### 面板 10 · StatefulSet 副本 · 查询 A
-
-```promql
-kube_statefulset_replicas{namespace="$namespace"}
-```
-
-### 面板 10 · StatefulSet 副本 · 查询 B
-
-```promql
-kube_statefulset_status_replicas_ready{namespace="$namespace"}
-```
-
-### 面板 11 · Pod 容器重启 · 查询 A
-
-```promql
-sum by (pod) (kube_pod_container_status_restarts_total{namespace="$namespace"})
-```
-
-### 面板 12 · 报告 Job 执行 · 查询 A
-
-```promql
-kube_job_status_succeeded{namespace="$namespace",job_name=~"venue-report.*"}
-```
-
-### 面板 12 · 报告 Job 执行 · 查询 B
-
-```promql
-sum by (job_name) (kube_job_status_failed{namespace="$namespace",job_name=~"venue-report.*"})
-```
-
-### 面板 13 · CronJob 最近调度距今 · 查询 A
-
-```promql
-time() - kube_cronjob_status_last_schedule_time{namespace="$namespace"}
-```
-
-### 面板 14 · DaemonSet 调度/就绪 · 查询 A
-
-```promql
-kube_daemonset_status_desired_number_scheduled{namespace="$namespace"}
-```
-
-### 面板 14 · DaemonSet 调度/就绪 · 查询 B
-
-```promql
-kube_daemonset_status_number_ready{namespace="$namespace"}
-```
-
-### 面板 15 · API 抓取状态 · Pod · 查询 A
-
-```promql
-up{namespace="$namespace",service="api",endpoint="http"}
-```
