@@ -13,9 +13,13 @@ parser.add_argument('--label', required=True)
 parser.add_argument('--context', default='kind-venue-lab2')
 parser.add_argument('--namespace', default='venue-booking')
 parser.add_argument('--prometheus', default='http://127.0.0.1:9090')
+parser.add_argument('--output-dir', type=Path, default=Path('docs/lab3/evidence/c-team'))
 args = parser.parse_args()
 if not args.label.replace('-', '').replace('_', '').isalnum():
     parser.error('label must contain letters, digits, hyphens or underscores')
+output = args.output_dir / (args.label + '.json')
+if output.exists():
+    parser.error(f'evidence file already exists: {output}')
 ns = json.dumps(args.namespace)
 selector = '{namespace=' + ns + '}'
 queries = {
@@ -55,9 +59,9 @@ for name, command in {
     'monitoring': ['-n', 'monitoring', 'get', 'pods,pvc', '-o', 'json'],
 }.items():
     evidence[name] = json.loads(subprocess.check_output(['kubectl', '--context', args.context] + command, text=True))
-output = Path('docs/lab3/evidence/c-team') / (args.label + '.json')
 output.parent.mkdir(parents=True, exist_ok=True)
-output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
+with output.open('x', encoding='utf-8') as evidence_file:
+    evidence_file.write(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
 print(str(output), now.isoformat())
 for name, value in evidence['queries'].items():
     print(name, [(row['metric'], row['value'][1]) for row in value['response']['data']['result']])

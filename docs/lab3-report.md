@@ -2,6 +2,18 @@
 
 成员：A 李佳凝、B 张玳瑗、C 吴柯蝶。
 
+[项目仓库与实验原始证据](https://github.com/Nianle-Li/cloud-native-software-tech-lab)
+
+<style>
+@media print {
+  figure { break-inside: avoid; margin: 12px 0; text-align: center; }
+  figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  figure.dashboard img { max-height: 235mm; width: auto; }
+  figcaption { margin-top: 6px; }
+  td code { overflow-wrap: anywhere; }
+}
+</style>
+
 ## 1. 目标与实验范围
 
 在 Lab 2 场地预约系统上接入 API 与 Kubernetes 指标，通过 Prometheus 和 Grafana 观察业务请求、错误、响应时间、资源及工作负载；用正常负载实验 A、工作负载实验 B 和单 Pod 故障实验 C 验证指标与系统行为的一致性。
@@ -9,7 +21,7 @@
 | 实验批次 | 集群 / 主机 | API 镜像 | 实验时间（2026-12-14，北京时间 +08:00） | 证据目录 |
 | --- | --- | --- | --- | --- |
 | 实验 A、C | A 的 Windows amd64 / kind-venue-lab2-a | venue-booking-api:lab3-a-c9c329f-20261214-amd64 | A：16:44:52 基线，16:55:07–17:11:00 负载与恢复；C：17:12:35–17:22:52 | lab3/evidence/a-local/ |
-| 实验 B、团队冒烟 | C 的 ARM64 / kind-venue-lab2 | venue-booking-api:lab3-c-2707100-20261214 | 10:32:01 基线；10:37 手动任务；10:38:40–10:39:26 自动调度与恢复；10:42 截图 | lab3/evidence/c-team/ |
+| 实验 B、团队冒烟 | C 的 ARM64 / kind-venue-lab2 | venue-booking-api:lab3-c-2707100-20261214 | 10:32:01 基线，10:37 手动任务，10:38:40–10:39:26 自动调度与恢复，10:39:43 最终取证，10:42 截图 | lab3/evidence/c-team/ |
 | 指标补充验证 | B 的隔离 kind-venue-lab3-b | lab3-b-20261213-local / lab3-b-20261213-r1 | 12-13 12:02:33–12:23:06；12-14 复查 | lab3/evidence/E-03-b-prometheus.json |
 
 两组正式实验均在本组集群中执行，应用 namespace 均为 `venue-booking`，监控 namespace 均为 `monitoring`；同名 namespace、release 和 Dashboard UID 不代表同一集群。B 的隔离验证不替代 A/C 负载与故障实验，也不替代 C 的实验 B。截图、Pod 名、镜像和查询值只在各自批次内解释。
@@ -43,6 +55,7 @@
 
 | 项目 | 本次实验配置 |
 | --- | --- |
+| Docker 资源 | Windows amd64，22 CPU，约 15.42 GiB 内存 |
 | 集群 | Kubernetes v1.34.11；三个 Ready 节点；`standard` StorageClass；应用命名空间 `venue-booking` |
 | 监控 | `monitoring` 命名空间；Helm v4.3.3；`kps` release；kube-prometheus-stack Chart 96.2.1；Prometheus 15 秒抓取间隔 |
 | 业务 API | `venue-booking-api:lab3-a-c9c329f-20261214-amd64`；Deployment 2/2；指标端点 `/actuator/prometheus` |
@@ -171,7 +184,15 @@ C 在团队集群 `kind-venue-lab2`（应用 `venue-booking`，监控 `monitorin
 
 2026-12-14 10:37:12–10:37:13 +08:00，C 经集群内 `http://api:8080` 对测试场地 #4 的次日 14:00–14:30 时段发起单轮冒烟。创建 201、`TIME_CONFLICT` 409、取消 200 各一次，读请求成功。10:39:00 的 HTTP 累计快照中，三条对应 `POST` 序列的值均为 1，取消使用 `/api/reservations/{id}/cancel` 路由模板。团队记录只发出一次取消，首次取消和重复请求合计只增加一次业务计数的验证见 B 的隔离集群记录。[冒烟输出](lab3/evidence/c-team/metrics-smoke.json) · [HTTP 累计快照](lab3/evidence/c-team/team-ready.json)
 
-B 将已合入的 Dashboard JSON 展开为 `namespace="venue-booking"`，逐项对照 C 在 10:39:00 +08:00 归档的 **7 个 API 面板、8 条 PromQL**。表达式、指标名和过滤标签均匹配，查询均成功且有返回。HTTP 409/5xx 面板按 `status` 汇总；按 `uri`/`status` 拆分的排查查询见 [B 的指标报告](lab3/report-b.md) 的“给 Dashboard 的 PromQL”一节（附录 A 面板 3 为按状态汇总的正式查询）。数值对应本轮短时冒烟。[Dashboard JSON](../observability/dashboards/venue-booking-lab3.json) · [团队查询响应](lab3/evidence/c-team/dashboard-queries.json) · [Grafana 数据源健康](lab3/evidence/c-team/grafana-datasource-health.json)
+B 将已合入的 Dashboard JSON 展开为 `namespace="venue-booking"`，逐项对照 C 在 10:39:00 +08:00 归档的 **7 个 API 面板、8 条 PromQL**。表达式、指标名和过滤标签均匹配，查询均成功且有返回。HTTP 409/5xx 面板按 `status` 汇总，下方排查查询可继续按 `uri` 定位具体接口。数值对应本轮短时冒烟。[Dashboard JSON](../observability/dashboards/venue-booking-lab3.json) · [团队查询响应](lab3/evidence/c-team/dashboard-queries.json) · [Grafana 数据源健康](lab3/evidence/c-team/grafana-datasource-health.json)
+
+按接口和状态码排查 HTTP 409 与 5xx 可使用同一组业务请求和 5 分钟过滤条件。
+
+```promql
+sum by (uri, status) (
+  rate(http_server_requests_seconds_count{namespace="venue-booking",service="api",uri=~"/api/.*",status=~"409|5.."}[5m])
+)
+```
 
 | 核对项 | 团队证据与解释 |
 | --- | --- |
@@ -185,11 +206,12 @@ B 将已合入的 Dashboard JSON 展开为 `namespace="venue-booking"`，逐项�
 
 ## 4. Dashboard 设计与 PromQL
 
-API 使用 B 接入的 Spring Boot Actuator 与 Micrometer 指标；指标名称、类型、主要标签与业务含义的完整清单见[指标接入报告](lab3/report-b.md)。`monitoring/venue-booking-api` ServiceMonitor 根据 Service 发现两个 API Pod。图 1 显示两个 `/actuator/prometheus` 目标均为 UP，且 Pod 标签不同。[完整 Targets 页面](lab3/evidence/a-local/prometheus-targets.png)与[原始目标响应](lab3/evidence/a-local/E-03-a-targets.json)保留了查询条件和抓取状态。选图是实验后对同两个 Pod 的复核，原始响应采集于 17:18:07 +08:00。
+API 使用 B 接入的 Spring Boot Actuator 与 Micrometer 指标；指标名称、类型、主要标签与业务含义的完整清单见[第 3 章](#3-指标接入与采集)。`monitoring/venue-booking-api` ServiceMonitor 根据 Service 发现两个 API Pod。图 1 显示两个 `/actuator/prometheus` 目标均为 UP，且 Pod 标签不同。[完整 Targets 页面](lab3/evidence/a-local/prometheus-targets.png)与[原始目标响应](lab3/evidence/a-local/E-03-a-targets.json)保留了查询条件和抓取状态。选图是实验后对同两个 Pod 的复核，原始响应采集于 17:18:07 +08:00。
 
-<img src="lab3/附件/图1-API抓取目标.png" width="75%" alt="Prometheus 中两个 API 抓取目标均为 UP">
-
-图 1　API 的两个独立抓取目标均为 UP。
+<figure>
+  <img src="lab3/附件/图1-API抓取目标.png" width="75%" alt="Prometheus 中两个 API 抓取目标均为 UP">
+  <figcaption>图 1　API 的两个独立抓取目标均为 UP。</figcaption>
+</figure>
 
 Dashboard 由[构建脚本](../scripts/build-lab3-dashboard.py)生成，[导入 JSON](../observability/dashboards/venue-booking-lab3.json)含 15 个面板，覆盖任务书要求的请求量、错误、响应时间、资源使用、工作负载状态和后台任务六类。API 查询限定 `uri=~"/api/.*"`，排除 Actuator 抓取本身。请求速率和错误速率采用 `rate(...[5m])`：5 分钟内含约 20 次抓取，既能形成可计算的斜率，也能保留本次 5 分钟负载阶段的趋势；阶段边界因此会混入前一阶段的样本。平均耗时由请求总耗时增长率除以请求数增长率；P95 则先按 `le` 汇总全部 `/api/.*` 请求的直方图桶（同时跨 Pod、路由、方法和状态），再用 `histogram_quantile` 估计。P95 查询未加 `> 0` 过滤，无请求时各桶速率为 0，`histogram_quantile` 会返回 `NaN`（见[恢复期查询](lab3/evidence/a-local/E-07-a-recovery-after-5m.json)），表示样本不足而非 0 ms。5xx 比例在有业务请求时以 5xx 速率除以总请求速率；无业务请求时不将空结果误报为 0%。
 
@@ -224,7 +246,7 @@ Dashboard 由[构建脚本](../scripts/build-lab3-dashboard.py)生成，[导入 
 
 实验比较空闲、正常负载、较高负载和停止发压后的恢复阶段。集群内临时客户端访问 `http://api:8080`，请求经过 Kubernetes Service，因而可以用按 Pod 的速率核对实际分流。选用开放时间为 08:00–22:00 的测试场地 18，以及 2026-12-16 10:00–10:30 的空闲预约时段。客户端每轮读取场地列表和预约列表；每 5 轮创建一笔预约，随后对相同时段提交必然冲突的预约并校验 HTTP 409 与 `TIME_CONFLICT`，最后取消先前创建的预约。[负载脚本](../scripts/load-test.py)将响应计数写为 JSON；预约取消后数据库仍保留历史记录。
 
-正常阶段持续 300 秒，每 2 秒一轮；较高负载阶段持续 300 秒，每 0.5 秒一轮。两阶段使用同一场地、时段和写请求比例，停止发压后继续观察超过 5 分钟。主要执行命令如下，客户端 Pod 内的 `/tmp/load-test.py` 来自仓库脚本：
+正常阶段持续 300 秒，每 2 秒一轮。较高负载阶段持续 300 秒，每 0.5 秒一轮。两阶段使用同一场地、时段和写请求比例，停止发压后继续观察超过 5 分钟。以下命令记录实测参数。复跑前先创建客户端 Pod、复制脚本，并将预约日期改为北京时间明天或更晚，选用当前集群中开放场地的空闲时段。完整命令见[实验 A/C 复现步骤](../observability/README.md#复现实验-ac)。
 
 ```powershell
 kubectl --context kind-venue-lab2-a -n venue-booking exec lab3-a-load-client -- python /tmp/load-test.py --base-url http://api:8080 --venue-id 18 --date 2026-12-16 --start 10:00 --end 10:30 --phase normal --duration 300 --interval 2 --write-every 5
@@ -235,20 +257,21 @@ kubectl --context kind-venue-lab2-a -n venue-booking exec lab3-a-load-client -- 
 
 图 2 将 Grafana 固定为北京时间 16:50:00–17:11:30，显示负载前空闲、两档负载和完整恢复期。截图包括请求速率、409/时段冲突、5xx 比例、平均/P95 耗时、CPU/内存及两个 API Pod 的分流。数据库 Pod 的累计重启数在该时段保持不变；其最近一次历史重启发生在本实验前，不属于本次负载故障。右端低流量时的 P95 波动不用于判断性能退化。
 
-<img src="lab3/附件/图2-正常负载与恢复.png" width="100%" alt="实验 A 四阶段 Grafana Dashboard">
-
-图 2　实验 A 的空闲、正常负载、较高负载及恢复阶段；时间范围和命名空间显示在截图顶部。
+<figure class="dashboard">
+  <img src="lab3/附件/图2-正常负载与恢复.png" alt="实验 A 四阶段 Grafana Dashboard">
+  <figcaption>图 2　实验 A 的空闲、正常负载、较高负载及恢复阶段；时间范围和命名空间显示在截图顶部。</figcaption>
+</figure>
 
 | 阶段 | 北京时间（2026-12-14，+08:00） | 客户端与 Prometheus 证据 | 主要观察 |
 | --- | --- | --- | --- |
 | 空闲基线 | 16:44:52 取证；16:55 前无负载脚本 | [基线查询](lab3/evidence/a-local/E-04-a-baseline.json) | 两个 API 目标 `up=1`；业务 `rate` 无足够样本，空结果不等于 0 req/s。 |
 | 正常负载 | 16:55:07–17:00:15 | [客户端计数](lab3/evidence/a-local/E-05-a-normal.json)；[17:00:27 查询](lab3/evidence/a-local/E-05-a-normal-end.json) | 150 轮，读请求 300 次、创建/预期冲突/取消各 30 次；两个 API Pod 分别为 0.587、0.671 req/s。 |
-| 较高负载 | 17:00:29–17:05:37 | [客户端计数](lab3/evidence/a-local/E-06-a-high.json)；[17:03:00 查询](lab3/evidence/a-local/E-06-a-high-1703.json) | 600 轮，读请求 1200 次、创建/预期冲突/取消各 120 次；两个 API Pod 分别为 1.531、1.586 req/s。 |
+| 较高负载 | 17:00:29–17:05:37 | [客户端计数](lab3/evidence/a-local/E-06-a-high.json) · [17:03:00 计算，17:11:11 补采](lab3/evidence/a-local/E-06-a-high-1703.json) | 600 轮，读请求 1200 次、创建/预期冲突/取消各 120 次。两个 API Pod 分别为 1.531、1.586 req/s。 |
 | 停止与恢复 | 17:05:37 停止；17:10:16 即时查询；17:11:00 历史计算时点 | [过渡查询](lab3/evidence/a-local/E-07-a-recovery.json)；[18:11:04 补采的历史查询](lab3/evidence/a-local/E-07-a-recovery-after-5m.json) | 17:10:16 仍有 0.193 req/s 的窗口尾部流量；按 17:11:00 计算，两 Pod 的业务速率均为 0。 |
 
-正常阶段末 API 合计 1.258 req/s，较高负载阶段 17:03:00 合计 3.118 req/s，约为前者的 2.48 倍；两个 Pod 在两阶段都有正速率，证明本次请求确实经过 Service 分流。409 速率从 0.096 升至 0.246 req/s，业务 `TIME_CONFLICT` 速率从 0.099 升至 0.246 次/s，与脚本产生的预期冲突方向一致。409 是特意触发的业务拒绝，不能解释为 5xx 服务故障；两阶段客户端读取失败数为 0，有业务请求时 5xx 比例为 0%。
+17:00:27 与 17:03:00 两个观测点的 API 合计速率分别为 1.258 和 3.118 req/s，后者约为前者的 2.48 倍。17:03:00 回看的 5 分钟窗口跨过 17:00:29 的负载切换，包含正常和较高负载的样本。两个观测点均有两个 Pod 的正请求速率，说明 Service 将请求分给了两个副本。HTTP 409 从 0.096 升至 0.246 req/s，业务 `TIME_CONFLICT` 从 0.099 升至 0.246 次/s，与客户端主动触发冲突的变化方向一致。两阶段客户端读取失败均为 0，有业务请求时 5xx 比例为 0%。
 
-正常与较高负载取证点的平均响应时间分别为 18.4 ms、13.8 ms，P95 分别为 69.1 ms、43.6 ms；响应时间并未随本次负载增加而升高。两个 API Pod 的 CPU 合计约从 0.0505 增至 0.0883 核，内存工作集分别约从 269/263 MiB 增至 275/271 MiB。资源使用与请求量增长方向相符，但短时、非饱和实验不能推断容量上限，也不能单凭两个快照证明因果关系。临时负载客户端在实验后已删除。
+相同观测点的 5 分钟平均耗时分别为 18.4 ms、13.8 ms，P95 分别为 69.1 ms、43.6 ms。后一个滑动窗口的耗时估计较低。两个 API Pod 的 CPU 合计约从 0.0505 增至 0.0883 核，内存工作集分别约从 269/263 MiB 增至 275/271 MiB。资源观测限于本次短时、非饱和负载。临时负载客户端在实验后已删除。
 
 ### 5.2 实验 B：Kubernetes 工作负载观测
 
@@ -256,30 +279,32 @@ kubectl --context kind-venue-lab2-a -n venue-booking exec lab3-a-load-client -- 
 
 目的：使用对象状态指标核对 Lab2 已有 Deployment、StatefulSet、Job、CronJob、DaemonSet，并解释 Prometheus 与 kubectl 的时效差异。
 
-实验从 10:32:01 监控基线开始；10:37:13 左右创建手动报告 Job，10:38:40 开始短周期 CronJob 观测，10:39:26 恢复正式调度，最终状态见带实际采集时间的 [最终快照](lab3/evidence/c-team/experiment-b-final.json)。全部时间为北京时间 +08:00。
+实验于北京时间 10:32:01 采集监控基线，10:37:13 左右创建手动报告 Job，10:38:40 开始短周期 CronJob 观测，10:39:26 恢复正式调度。10:39:43 完成最终取证。[最终快照](lab3/evidence/c-team/experiment-b-final.json)
 
 复现时先按监控 README 部署并确认两个 API UP，然后执行：
 
 ```sh
-python3 scripts/capture-lab3-c.py --label before-experiment
+evidence_dir=$(mktemp -d "${TMPDIR:-/tmp}/venue-booking-lab3-b.XXXXXX")
+python3 scripts/capture-lab3-c.py --label before-experiment --output-dir "$evidence_dir"
 python3 scripts/create-report-job.py YYYY-MM-DD YYYY-MM-DD \
   --context kind-venue-lab2 --namespace venue-booking \
   --image venue-booking-api:lab3-c-2707100-20261214
 # 使用上一条命令实际返回的 Job ID 进行 wait、logs 和报告 API 核对。
-python3 scripts/capture-lab3-c.py --label manual-observation
-python3 scripts/observe-lab3-cron.py
-python3 scripts/capture-lab3-c.py --label after-experiment
+python3 scripts/capture-lab3-c.py --label manual-observation --output-dir "$evidence_dir"
+python3 scripts/observe-lab3-cron.py --output-dir "$evidence_dir/cron"
+python3 scripts/capture-lab3-c.py --label after-experiment --output-dir "$evidence_dir"
 ```
 
-手动脚本会新建业务报告，日期应替换为实际测试日期。CronJob 脚本仅在本团队环境使用：保存原配置，将 schedule 临时改为每分钟一次，按 CronJob UID/ownerReference 区分新自动子 Job，等待成功，在 finally 中恢复原 schedule。正常执行和 Python 异常可恢复；若进程被强制终止或主机断电，需人工核对并恢复 `10 0 * * *`，不能假定 finally 必然执行。其他配置不变，仍用 `PREVIOUS_DAY`。不要并发运行两次该脚本。
+手动任务的日期应替换为实际测试日期。CronJob 脚本在本组实验集群中临时将调度改为每分钟一次，通过 CronJob UID 和 ownerReference 识别新自动子 Job，最后恢复原 schedule。脚本要求新的输出目录，复跑证据写入本次临时目录。强制结束进程或断电后应人工核对并恢复 `10 0 * * *`。操作说明见[实验 B 取证](../observability/README.md#实验-b-取证)。
 
 #### 5.2.2 查询与对照结果
 
 图 3 为本次实验的原始全局截图，顶部显示日期、固定范围和 namespace；随后单面板图用于阅读细节。均来自 C 集群；完整来源见 [正式选图索引](lab3/evidence/c-team/report-screenshots.md)。
 
-![图 3 实验 B 原始 Dashboard，2026-12-14 10:27:01–10:42:01 +08:00，venue-booking](lab3/evidence/c-team/dashboard-smoke.png)
-
-图 3 实验 B 原始 Dashboard，2026-12-14 10:27:01–10:42:01 +08:00，venue-booking。
+<figure class="dashboard">
+  <img src="lab3/evidence/c-team/dashboard-smoke.png" alt="图 3 实验 B 原始 Dashboard，2026-12-14 10:27:01–10:42:01 +08:00，venue-booking">
+  <figcaption>图 3 实验 B 原始 Dashboard，2026-12-14 10:27:01–10:42:01 +08:00，venue-booking。</figcaption>
+</figure>
 
 完整图的 HTTP 面板保留纵轴修正前状态，仅用于实验 B 的时间与来源定位，不能作为 A/C 正式图。Job 成功还需核对任务名、ownerReference、日志和业务报告。
 
@@ -295,17 +320,20 @@ python3 scripts/capture-lab3-c.py --label after-experiment
 | node-check DaemonSet | kube_daemonset_status_desired_number_scheduled / number_ready | 期望 2、就绪 2，与 get ds 一致；对应两个可调度 worker，不等于全部三节点 |
 | Pod 重启及资源 | kube_pod_container_status_restarts_total、CPU rate、memory working set | 新 API Pod 重启 0；CPU 和内存均有序列；历史 Pod 的重启数不是本轮故障次数 |
 
-![图 4 Deployment 副本](lab3/evidence/c-team/panel-9.png)
+<figure>
+  <img src="lab3/evidence/c-team/panel-9.png" alt="图 4 Deployment 副本">
+  <figcaption>图 4 Deployment 副本。</figcaption>
+</figure>
 
-图 4 Deployment 副本。
+<figure>
+  <img src="lab3/evidence/c-team/panel-10.png" alt="图 5 StatefulSet 副本">
+  <figcaption>图 5 StatefulSet 副本。</figcaption>
+</figure>
 
-![图 5 StatefulSet 副本](lab3/evidence/c-team/panel-10.png)
-
-图 5 StatefulSet 副本。
-
-![图 6 DaemonSet 期望与就绪数](lab3/evidence/c-team/panel-14.png)
-
-图 6 DaemonSet 期望与就绪数。
+<figure>
+  <img src="lab3/evidence/c-team/panel-14.png" alt="图 6 DaemonSet 期望与就绪数">
+  <figcaption>图 6 DaemonSet 期望与就绪数。</figcaption>
+</figure>
 
 控制面节点有 NoSchedule 污点，业务 node-check 没有对应容忍，因此只覆盖两个 worker；node-exporter 有相应容忍并覆盖全部三节点。DaemonSet 的期望值取决于符合调度条件的节点，而不是机械等于集群节点总数。节点污点及两种 DaemonSet 的实际状态见最终快照。
 
@@ -313,9 +341,10 @@ python3 scripts/capture-lab3-c.py --label after-experiment
 
 手动任务 `venue-report-manual-lab3-c-20261214` 耗时 24 秒、完成 1/1。10:37:33 的 Prometheus 采样记录 active=1，后续采样 active=0、succeeded=1。Job 日志与 API 均确认业务报告成功。[运行中指标](lab3/evidence/c-team/manual-running.json) · [日志](lab3/evidence/c-team/manual-job.txt) · [报告 API](lab3/evidence/c-team/manual-report.json)
 
-![图 7 手动和自动任务的成功/失败状态](lab3/evidence/c-team/panel-12.png)
-
-图 7 手动和自动任务的成功/失败状态。
+<figure>
+  <img src="lab3/evidence/c-team/panel-12.png" alt="图 7 手动和自动任务的成功/失败状态">
+  <figcaption>图 7 手动和自动任务的成功/失败状态。</figcaption>
+</figure>
 
 CronJob 时间线：
 
@@ -330,9 +359,10 @@ CronJob 时间线：
 
 [完整采样时间线](lab3/evidence/c-team/cron-timeline.json) · [自动 Job 与 ownerReference](lab3/evidence/c-team/cron-job.json) · [日志](lab3/evidence/c-team/cron-job.txt) · [业务报告](lab3/evidence/c-team/cron-report.json) · [正式配置恢复](lab3/evidence/c-team/cron-restored.json)
 
-![图 8 最近自动调度距今](lab3/evidence/c-team/panel-13.png)
-
-图 8 最近自动调度距今。
+<figure>
+  <img src="lab3/evidence/c-team/panel-13.png" alt="图 8 最近自动调度距今">
+  <figcaption>图 8 最近自动调度距今。</figcaption>
+</figure>
 
 #### 5.2.4 结果解释与局限
 
@@ -358,9 +388,10 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 图 9 固定北京时间 17:12:00–17:18:30，至少同时呈现可用副本、按 Pod 的请求速率和抓取状态三种独立观测；[完整 10 分钟负载图](lab3/evidence/a-local/dashboard-experiment-c-complete.png)延伸至 17:23:00。旧 Pod 的 5 分钟速率在删除后短暂保留，是滑动窗口计算结果，并不表示其仍在处理新请求。
 
-<img src="lab3/附件/图3-单Pod故障与恢复.png" width="100%" alt="实验 C 单个 API Pod 删除与恢复">
-
-图 9　API 可用副本短暂从 2 降至 1、替代 Pod 抓取由 0 恢复为 1，存活 Pod 持续处理请求。
+<figure class="dashboard">
+  <img src="lab3/附件/图3-单Pod故障与恢复.png" alt="实验 C 单个 API Pod 删除与恢复">
+  <figcaption>图 9　API 可用副本短暂从 2 降至 1、替代 Pod 抓取由 0 恢复为 1，存活 Pod 持续处理请求。</figcaption>
+</figure>
 
 | 事件 | 北京时间（2026-12-14，+08:00） | 指标与辅助证据 |
 | --- | --- | --- |
@@ -390,9 +421,9 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 | 成员 | 负责内容 | 对应提交与记录 |
 | --- | --- | --- |
-| A 李佳凝 | Dashboard、负载脚本、实验 A/C、截图和恢复时间线 | Dashboard 与实验记录见 [A 分报告](lab3/report-a.md)；报告修订 `ce1a2ac`，复核记录 `ac0f043` |
-| B 张玳瑗 | API 指标、ServiceMonitor、指标测试、API PromQL 语义核对 | 指标接入与验证见 [B 分报告](lab3/report-b.md)；报告修订 `4eb500c`（PR #22） |
-| C 吴柯蝶 | 监控环境、架构、实验 B、证据归档、Markdown 报告整合 | 环境与实验 B 见 [C 分报告](lab3/report-c.md)；总报告整合 `33bf317`（PR #21） |
+| A 李佳凝 | Dashboard、负载脚本、实验 A/C、截图和恢复时间线 | Dashboard `3217fd4`、负载脚本 `a6700a4`、报告修订 `ce1a2ac`、复核记录 `ac0f043` |
+| B 张玳瑗 | API 指标、ServiceMonitor、指标测试、API PromQL 语义核对 | HTTP 指标 `8b0f2d5`、业务计数 `2ca7d6c`、ServiceMonitor `e645c14`、报告修订 `4eb500c`（PR #22） |
+| C 吴柯蝶 | 监控环境、架构、实验 B、证据归档、Markdown 报告整合 | 监控部署与实验 B `d1d100b`、总报告整合 `33bf317`（PR #21） |
 
 ### 7.1 主要问题与处理
 
@@ -403,9 +434,9 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 ### 7.2 原始证据入口
 
-- A 的 [实验与分析](lab3/report-a.md)、[环境快照](lab3/evidence/a-local/E-02-a-environment.txt)、[故障原始时序](lab3/evidence/a-local/E-08-a-fault-timeline-full.json)。
-- B 的 [指标报告](lab3/report-b.md)、[22 项测试摘要](lab3/evidence/E-03-b-backend-test-summary.txt)、[隔离集群查询](lab3/evidence/E-03-b-prometheus.json)。
-- C 的 [实验 B 报告](lab3/report-c.md)、[最终快照](lab3/evidence/c-team/experiment-b-final.json)、[原始截图索引](lab3/evidence/c-team/screenshots.json)、[正式选图说明](lab3/evidence/c-team/report-screenshots.md)。
+- A 的 [实验 A](#51-实验-a正常业务负载)与[实验 C](#53-实验-c单个-api-pod-删除与恢复)、[环境快照](lab3/evidence/a-local/E-02-a-environment.txt)、[故障原始时序](lab3/evidence/a-local/E-08-a-fault-timeline-full.json)。
+- B 的 [指标验证](#35-指标正确性验证)、[22 项测试摘要](lab3/evidence/E-03-b-backend-test-summary.txt)、[隔离集群查询](lab3/evidence/E-03-b-prometheus.json)。
+- C 的 [实验 B](#52-实验-bkubernetes-工作负载观测)、[最终快照](lab3/evidence/c-team/experiment-b-final.json)、[原始截图索引](lab3/evidence/c-team/screenshots.json)、[正式选图说明](lab3/evidence/c-team/report-screenshots.md)。
 
 ## 附录 A. 最终 Dashboard 查询目录
 

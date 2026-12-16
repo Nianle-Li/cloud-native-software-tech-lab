@@ -3,11 +3,12 @@
 交付标签：
 
 - `lab1` 对应 Docker Compose 场地预约系统的 Lab 1 完成版；
-- `lab2` 对应 Kubernetes 工作负载编排与报告功能的 Lab 2 完成版。
+- `lab2` 对应 Kubernetes 工作负载编排与报告功能的 Lab 2 完成版；
+- `lab3` 已在远端发布，对应场地预约系统的可观测性交付。
 
-两个标签分别固定各阶段的交付提交，便于查看或复现对应版本。
+各标签固定相应阶段的交付提交，便于查看或复现对应版本。
 
-本仓库的当前交付内容为 **Lab 2 Kubernetes 场地预约系统**。Lab 2 实验报告位于 [`docs/lab2-report.md`](docs/lab2-report.md)，逐项验收结论和原始证据位于 [`docs/lab2/acceptance.md`](docs/lab2/acceptance.md)。
+当前交付为 **Lab 3 场地预约系统可观测性实践**，沿用 Lab 2 的 Kubernetes 应用和工作负载。Lab 2 交付见[实验报告](docs/lab2-report.md)和[验收记录](docs/lab2/acceptance.md)。
 
 ## Lab 2：最终展示与验收
 
@@ -54,9 +55,11 @@ kubectl --context kind-venue-lab2 -n venue-booking-final port-forward service/fr
 
 ## Lab 3：可观测性
 
-[整合报告](docs/lab3-report.md)（Markdown 已完成整合与归档复核；实验 A/C 与 B 分别来自两个本组 Lab 2 集群，收尾修改尚待合入，尚未建立最终标签）。
+[报告 Markdown](docs/lab3-report.md) · [联调与交付记录](docs/lab3/integration.md)
 
-Lab 3 的 API 采集清单位于 [`k8s/monitoring/`](k8s/monitoring/api-servicemonitor.yaml)，复用 `k8s/base/` 中的 API Service。部署与验证命令、Dashboard 使用的 PromQL 和 B 的隔离集群证据见[报告第三章](docs/lab3/report-b.md)。团队部署信息和各成员的成果链接统一登记在 [Lab 3 联调与交付](docs/lab3/integration.md)。
+课程报告从 `docs/lab3-report.md` 导出为 `docs/lab3-report.pdf`。
+
+实验 A/C 和实验 B 分别在两个本组 Lab 2 集群执行。监控安装、访问、Dashboard 导入及实验复现见[监控环境说明](observability/README.md)。Kubernetes 清单位于 `k8s/`，其中的 [ServiceMonitor](k8s/monitoring/api-servicemonitor.yaml)复用 Lab 2 的 API Service。
 
 ## Lab 1：归档内容
 
@@ -74,6 +77,8 @@ docker compose ps
 
 | 路径 | 内容 |
 | --- | --- |
+| `docs/lab3-report.pdf`、`docs/lab3-report.md` | Lab 3 正式报告和 Markdown 源文件 |
+| `observability/` | Lab 3 监控配置、Dashboard 和复现步骤 |
 | `docs/lab2-report.md` | Lab 2 实验报告 |
 | `docs/lab2/acceptance.md` | Lab 2 最终逐项验收记录 |
 | `docs/lab2/` | Lab 2 的截图、证据和补充材料 |
@@ -82,5 +87,3 @@ docker compose ps
 | `frontend/` | 前端页面、测试和 Nginx 配置 |
 | `api/` | Spring Boot API、报告程序、迁移和测试 |
 | `docs/lab1-report.md`、`docs/lab1/` | Lab 1 归档报告及其材料 |
-
-监控栈安装、指标镜像部署、访问、Dashboard 导入与复现步骤见[监控环境说明](observability/README.md)。C 主机的环境实测、工作负载实验 B、架构及证据见[实验 B 报告章节](docs/lab3/report-c.md)；A 已在独立的本机 kind 集群完成[实验 A/C 与 Dashboard 验证](docs/lab3/report-a.md)。两个集群的 context、镜像和实验时间分别记录在[联调文档](docs/lab3/integration.md)，最终小组报告整合时应保留这些边界。

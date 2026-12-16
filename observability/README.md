@@ -61,22 +61,22 @@ kube_deployment_status_replicas_available{namespace="venue-booking"}
 container_memory_working_set_bytes{namespace="venue-booking",container!="",container!="POD"}
 ```
 
-应有两个不同 Pod 的 `up=1`，并与 API 两个就绪副本对应。产生业务请求并等待多次抓取后再核对请求和耗时指标；稳定速率面板需等待至少 5 分钟。实验 B 的查询、证据和结果见 `docs/lab3/report-c.md`；A 的负载与故障步骤见 `docs/lab3/report-a.md`。
+应有两个不同 Pod 的 `up=1`，并与 API 两个就绪副本对应。产生业务请求并等待多次抓取后再核对请求和耗时指标；稳定速率面板需等待至少 5 分钟。总报告保留[实验 B 的查询和原始证据](../docs/lab3-report.md#52-实验-bkubernetes-工作负载观测)。本页的[实验 A/C 复现步骤](#复现实验-ac)包含负载客户端准备和运行命令。
 
 A 在另一台电脑上的 `kind-venue-lab2-a` 与此集群不同；A 已按下文步骤在本机独立复现，并完成实验 A/C。本地 context 名称及 localhost 转发不能提供跨机器访问，两个集群的时间线和截图不能混用。本配置不向公网开放监控或 Kubernetes API。
 
 ## 实验 B 取证
 
-`python3 scripts/capture-lab3-c.py --label <唯一标签>` 保存同一时间点的 PromQL、原始响应和 kubectl 对象（不读取 Secret）。输出目录为 `docs/lab3/evidence/c-team/`；标签重复会覆盖对应文件，正式实验应使用新标签。
+`python3 scripts/capture-lab3-c.py --label <阶段名> --output-dir <本次取证目录>` 保存同一时点的 PromQL、原始响应和 kubectl 对象。每次复现使用新目录。脚本会拒绝覆盖同名文件。
 
-`python3 scripts/observe-lab3-cron.py` 会临时改为每分钟调度并等待一个新自动子 Job 成功，最后恢复原 schedule；它保留时区、PREVIOUS_DAY 模式和镜像，输出 cron-before / cron-job / cron-restored / cron-timeline 证据。该脚本只适用于本文的团队 context 和 namespace，不要并发运行，也不要在纯展示时运行。进程异常可走 finally 恢复；强制杀进程或断电后应人工恢复并确认：
+`python3 scripts/observe-lab3-cron.py --output-dir <尚不存在的子目录>` 会临时改为每分钟调度并等待一个新自动子 Job 成功，最后恢复原 schedule。脚本保留时区、`PREVIOUS_DAY` 模式和镜像，把 `cron-before`、`cron-job`、`cron-restored`、`cron-timeline` 写入新目录。先启动 Prometheus 端口转发，再在本文的团队 context 和 namespace 串行运行。强制结束进程或断电后，按下列命令恢复并核对正式调度。
 
 ```sh
 kubectl --context kind-venue-lab2 -n venue-booking patch cronjob venue-report-daily --type=merge -p '{"spec":{"schedule":"10 0 * * *"}}'
 kubectl --context kind-venue-lab2 -n venue-booking get cronjob venue-report-daily -o yaml
 ```
 
-确认 `schedule=10 0 * * *`、`timeZone=Asia/Shanghai`、`concurrencyPolicy=Forbid`、`REPORT_WINDOW_MODE=PREVIOUS_DAY` 及新 API 镜像。最终实验结论及截图索引见 C 报告；完整实验 A/C 由 A 补充，不能将短周期调度测试描述成正式跨日实测。
+确认 `schedule=10 0 * * *`、`timeZone=Asia/Shanghai`、`concurrencyPolicy=Forbid`、`REPORT_WINDOW_MODE=PREVIOUS_DAY` 及新 API 镜像。总报告记录了短周期自动调度的结果和截图。正式调度已在实验后恢复。
 
 ## Windows amd64 本机复现（2026-12-14）
 
@@ -108,6 +108,33 @@ kubectl --context $ctx -n venue-booking rollout status deployment/api --timeout=
 kubectl --context $ctx apply -f k8s/monitoring/api-servicemonitor.yaml
 ```
 
-在两个终端分别转发 `19090:9090`（Prometheus）和 `13000:80`（Grafana），避免与其他本地端口冲突。Grafana 数据源 UID 为 `prometheus`；导入 [Dashboard](dashboards/venue-booking-lab3.json)时选择该数据源，命名空间变量取 `venue-booking`。本机导入后 20 条 PromQL 在负载阶段均有序列，两个 API Targets 均 UP；[实验 A/C 结果与截图](../docs/lab3/report-a.md)和[联调记录](../docs/lab3/integration.md)使用这一集群。登录密码只从本机 `monitoring/lab3-grafana-admin` Secret 读取，不写入文档。
+在两个终端分别转发 `19090:9090`（Prometheus）和 `13000:80`（Grafana），避免与其他本地端口冲突。Grafana 数据源 UID 为 `prometheus`；导入 [Dashboard](dashboards/venue-booking-lab3.json)时选择该数据源，命名空间变量取 `venue-booking`。本机导入后 20 条 PromQL 在负载阶段均有序列，两个 API Targets 均 UP；[实验 A/C 结果与截图](../docs/lab3-report.md#5-实验步骤结果与分析)和[联调记录](../docs/lab3/integration.md)使用这一集群。登录密码只从本机 `monitoring/lab3-grafana-admin` Secret 读取，不写入文档。
+
+### 复现实验 A/C
+
+在仓库根目录运行。将 `$venueId` 设为当前集群中的开放测试场地，并选择该场地开放时段内可独占的空闲区间。脚本使用北京时间明天作为预约日期，按需改为更晚的日期。
+
+```powershell
+$lab3Args = @('--context', 'kind-venue-lab2-a', '-n', 'venue-booking')
+$client = 'lab3-a-load-client'
+$venueId = 18
+$bookingDate = [DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(8)).AddDays(1).ToString('yyyy-MM-dd')
+kubectl @lab3Args run $client --image=python:3.12-slim --restart=Never --command -- python -c 'import time; time.sleep(3600)'
+kubectl @lab3Args wait --for=condition=Ready "pod/$client" --timeout=180s
+kubectl @lab3Args cp scripts/load-test.py "${client}:/tmp/load-test.py"
+
+$loadArgs = @('--base-url', 'http://api:8080', '--venue-id', $venueId,
+              '--date', $bookingDate, '--start', '10:00', '--end', '10:30')
+kubectl @lab3Args exec $client -- python /tmp/load-test.py @loadArgs --phase normal --duration 300 --interval 2 --write-every 5
+kubectl @lab3Args exec $client -- python /tmp/load-test.py @loadArgs --phase high --duration 300 --interval 0.5 --write-every 5
+```
+
+实验 A 发压结束后继续观察至少 5 分钟。实验 C 沿用同样的客户端准备，在一个终端运行只读负载，在另一个终端核对当前 API Pod 名后按[实验 C](../docs/lab3-report.md#53-实验-c单个-api-pod-删除与恢复)步骤操作。若新开 PowerShell，先在该终端重新设置 `$lab3Args`。
+
+```powershell
+kubectl @lab3Args exec $client -- python /tmp/load-test.py @loadArgs --phase fault --duration 600 --interval 0.5
+```
+
+负载和恢复确认结束后，执行 `kubectl @lab3Args delete pod $client` 清理临时客户端。
 
 若需重新采集同一绝对时间范围的 Prometheus 查询或 Grafana 截图，可使用 `python scripts/capture-lab3-a.py --at <含时区的 ISO 时间> --output <新文件>`、`python scripts/capture-lab3-range.py --start <时间> --end <时间> --output <新文件>` 和 `node scripts/capture-lab3-dashboard.cjs --from <时间> --to <时间> --output <新 PNG>`。截图脚本使用 `frontend/node_modules/playwright` 和本机 Secret，首次运行前须在 `frontend` 目录安装项目 npm 依赖；输出文件名必须未使用。所有截图与查询均应注明实际查询时间，历史查询的 `captured_at` 与 `evaluated_at` 分别表示采集和指标计算时间。
