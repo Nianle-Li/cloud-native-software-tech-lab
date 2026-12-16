@@ -53,7 +53,3 @@ C 已完成实验 B：手动报告 Job 完成；10:39 自动 CronJob 子任务�
 | 实验 C Pod 删除与恢复 | 17:12:35–17:22:52 | 17:14:38 删除 `api-7858676868-cft2r`；17:14:45 新 Pod 抓取 `up=0`；17:15:00 API 可用副本 1/2；17:16:00 新 Pod `up=1`；17:16:15 可用副本 2/2。1200 轮持续读请求全部成功，`read_failures=0`；最终两个当前 Targets UP。 | [事件与最终状态](evidence/a-local/E-08-a-fault-events.txt) · [15 秒时序](evidence/a-local/E-08-a-fault-timeline-full.json) · [客户端计数](evidence/a-local/E-08-a-fault-load.json) · [故障截图](附件/图3-单Pod故障与恢复.png) · [报告分析](report-a.md#4-实验-c单个-api-pod-删除与恢复) |
 
 任务书禁止在非本组实验集群进行故障实验；本次 A 集群是本组 Lab 2 已验收的集群，因此未触及该禁止边界。分工计划提出“统一集群”指标联调与最终共同复现，当前 A 的实测结果尚未在 C 主机同场复测。最终团队报告须明确这是两个本组实验集群上的独立批次，分别标注 context、镜像和时间范围；如要宣称单一统一集群完成三组实验，应先在同一集群重新取证。
-
-## 总报告整合状态（2026-12-15）
-
-[Markdown 总报告](../lab3-report.md)已整理为待共同核准稿，实验 B 正式选图见[索引](evidence/c-team/report-screenshots.md)。本次只整理现有归档，未执行集群实验。A/B/C 尚未共同签署最终核准；统一集群复核、最终标签与 elearning 提交仍待完成。

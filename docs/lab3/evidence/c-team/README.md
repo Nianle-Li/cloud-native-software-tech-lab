@@ -12,5 +12,3 @@
 - `api-image.json`、`helm-releases.json`、`node-resources.txt`、`nodes.json`、`monitoring-pods.json`、`services.json`：镜像、版本及组件基线。
 
 快照工具只读取工作负载、节点、Targets 和查询结果，不读取 Secret。Grafana 凭据仅存于集群。CronJob 实验恢复正式 schedule 后不再继续短周期运行；临时负载客户端已清理。当前本机端口转发可因会话结束失效，按监控 README 重启即可。
-
-最终报告的选图组合与来源边界见 [正式选图索引](report-screenshots.md)。原始完整 Dashboard 包含日期、绝对范围和 namespace，单面板图用于阅读细节；不修改原图或将两组集群截图混用。

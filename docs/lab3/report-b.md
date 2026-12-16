@@ -15,7 +15,7 @@ HTTP 指标依赖与配置由 `8b0f2d5` 引入。`ReservationMetrics` 注册计�
 ## 3.2 业务语义指标
 
 - `venue_reservation_creations_total` 在预约创建事务提交后加一。
-- `venue_reservation_conflicts_total{reason="time_conflict"}` 在现有的 ACTIVE 预约重叠检查拒绝请求时加一。关闭场地（`VENUE_CLOSED`）和预约已开始后取消（`CANCELLATION_CLOSED`）也可能返回 HTTP 409，各有独立错误码，均不计入本指标。
+- `venue_reservation_conflicts_total{reason="time_conflict"}` 在现有的 ACTIVE 预约重叠检查拒绝请求时加一。关闭场地和超过可取消时间也可能返回 HTTP 409，有各自的错误码。
 - `venue_reservations_cancelled_total` 在预约首次从 ACTIVE 变为 CANCELLED 且事务提交后加一。重复取消再次返回 200，业务计数保持不变。
 
 三个 Counter 在每个 API 进程启动时从零开始。趋势图先对各时间序列计算 `rate()` 或 `increase()`，再跨 Pod 聚合。历史预约和短暂进程在两次抓取之间发生的事件应从数据库或日志核对。报告 Job 和 CronJob 的执行结果沿用 kube-state-metrics 的 Kubernetes 工作负载指标。
@@ -24,23 +24,14 @@ HTTP 指标依赖与配置由 `8b0f2d5` 引入。`ReservationMetrics` 注册计�
 
 ## 3.3 指标目录
 
-| 指标 | 来源组件 | 类型 | 主要标签 | 含义 |
-| --- | --- | --- | --- | --- |
-| `http_server_requests_seconds_count` | API（Micrometer Timer） | Counter（Timer 累计计数） | `method`、`uri`、`status`、`outcome`、`error`、`exception` | 请求次数、QPS、HTTP 409 和 5xx |
-| `http_server_requests_seconds_sum` | API（Micrometer Timer） | Counter（Timer 累计耗时） | 同上 | 平均响应耗时，单位秒 |
-| `http_server_requests_seconds_bucket` | API（Micrometer Timer） | Histogram（累计桶） | 同上及 `le` | 估算 P95（按 `le` 合并全部 `/api/.*` 请求桶），单位秒 |
-| `venue_reservation_creations_total`、`venue_reservations_cancelled_total` | API（Micrometer Counter） | Counter | Kubernetes 目标标签（`namespace`、`service`、`pod` 等） | 验证提交后业务动作数 |
-| `venue_reservation_conflicts_total` | API（Micrometer Counter） | Counter | Kubernetes 目标标签及 `reason` | 单独统计预约时段冲突 |
-| `up` | Prometheus | Gauge | `namespace`、`service`、`pod`、`instance` | 核对每个 API Pod 的抓取状态 |
-| `container_cpu_usage_seconds_total` | cAdvisor | Counter | `namespace`、`pod`、`container` | Pod CPU 使用（`rate` 后为核） |
-| `container_memory_working_set_bytes` | cAdvisor | Gauge | `namespace`、`pod`、`container` | Pod 内存工作集 |
-| `kube_deployment_spec_replicas`、`kube_deployment_status_replicas_available` | kube-state-metrics | Gauge | `namespace`、`deployment` | Deployment 期望/可用副本 |
-| `kube_statefulset_replicas`、`kube_statefulset_status_replicas_ready` | kube-state-metrics | Gauge | `namespace`、`statefulset` | StatefulSet 期望/就绪副本 |
-| `kube_pod_container_status_restarts_total` | kube-state-metrics | Counter | `namespace`、`pod`、`container` | Pod 容器重启次数 |
-| `kube_job_status_active`、`kube_job_status_succeeded`、`kube_job_status_failed` | kube-state-metrics | Gauge | `namespace`、`job_name` | Job 运行中、成功/失败的 Pod 数（不是累计任务 Counter） |
-| `kube_job_owner` | kube-state-metrics | Gauge | `namespace`、`job_name`、`owner_name`、`owner_kind` | 识别 Job 所属 CronJob |
-| `kube_cronjob_status_last_schedule_time` | kube-state-metrics | Gauge | `namespace`、`cronjob` | 最近调度时间，配合 `time()` 计算距今秒数 |
-| `kube_daemonset_status_desired_number_scheduled`、`kube_daemonset_status_number_ready` | kube-state-metrics | Gauge | `namespace`、`daemonset` | DaemonSet 期望/就绪节点数 |
+| 指标 | 来源及类型 | 主要标签 | 用途 |
+| --- | --- | --- | --- |
+| `http_server_requests_seconds_count` | Micrometer Timer 的累计计数 | `method`、`uri`、`status`、`outcome` | 请求次数、QPS、HTTP 409 和 5xx |
+| `http_server_requests_seconds_sum` | Micrometer Timer 的累计耗时 | 同上 | 平均响应耗时，单位秒 |
+| `http_server_requests_seconds_bucket` | Micrometer Timer 的累计直方图桶 | 同上及 `le` | 估算跨副本 P95，单位秒 |
+| `venue_reservation_creations_total`、`venue_reservations_cancelled_total` | Micrometer Counter | Kubernetes 目标标签 | 验证提交后业务动作数 |
+| `venue_reservation_conflicts_total` | Micrometer Counter | `reason` | 单独统计预约时段冲突 |
+| `up` | Prometheus Gauge | `namespace`、`service`、`pod`、`instance` | 核对每个 API Pod 的抓取状态 |
 
 抓取结果中的 `pod`、`namespace`、`service` 等目标标签来自 Kubernetes 服务发现。
 
@@ -89,7 +80,7 @@ C 在团队集群 `kind-venue-lab2`（应用 `venue-booking`，监控 `monitorin
 | 核对项 | 实测 |
 | --- | --- |
 | 创建与冲突 | `POST /api/reservations` 返回 201、409，409 的错误码为 `TIME_CONFLICT`。两个 HTTP 状态计数各增加 1，创建和时段冲突两个业务计数也各增加 1。 |
-| 幂等取消 | 两次取消均返回 200 和相同的 `cancelled_at`。`POST /api/reservations/{id}/cancel` 的 HTTP 200 计数增加 2，取消业务计数增加 1。 |
+| 幂等取消 | 两次取消均返回 200 和相同的 `cancelled_at`。HTTP 200 增加 2，取消业务计数增加 1。 |
 | 双副本分布 | 经 API Service 的 32 次实例查询中，两个 Pod 分别响应 12、20 次。按 Pod 的业务请求速率查询也同时有两条正值序列。 |
 | 5xx 比例 | 测量窗口存在业务流量，5xx 比例为 0；HTTP 409 序列有正值。 |
 | 平均与 P95 | 同一批 5 分钟查询，平均响应时间约 18.4 ms，P95 约 118.3 ms。这是少量样本的分布估算，性能对比使用实验 A 的负载阶段。 |
@@ -101,7 +92,7 @@ C 在团队集群 `kind-venue-lab2`（应用 `venue-booking`，监控 `monitorin
 
 后端使用 PostgreSQL Testcontainers 跑完 22 项测试。新增用例从真实内嵌 Tomcat 抓取指标，核对事务回滚、HTTP 计数与耗时桶、路径模板，以及查询参数、Job ID 和预约文本的测试标记没有进入指标正文。B 在 A/B/C 合入后的 `develop` 基线 `c9c329f` 上复跑同一命令，22 项均通过。[后端测试摘要](evidence/E-03-b-backend-test-summary.txt)
 
-`E-03-b-prometheus.json` 中的 8 条查询固定在该集群 2026-12-13 12:03:50 +08:00 的采样时刻（含 7 条 Dashboard API 查询与 1 条按 `uri`/`status` 拆分的 409/5xx 排查变体），均有返回，平均 `18.4 ms`、P95 `118.3 ms`；该文件同时记录两个 API 目标均为 UP。
+2026-12-14 11:57:42 +08:00，B 再次从本机隔离集群的 Prometheus 查询，当前两个 API 目标均为 UP。将 Dashboard 的 8 条 API 查询固定到该集群 2026-12-13 12:03:50 +08:00 的历史采样时刻，8 条均有返回，平均 `18.4 ms`、P95 `118.3 ms`，与原记录一致。
 
 ### 团队集群交叉复核
 
@@ -197,7 +188,7 @@ histogram_quantile(
 )
 ```
 
-按 `le` 汇总全部 `/api/.*` 请求的桶（同时跨 Pod、路由、方法和状态）以后，由 `histogram_quantile` 在目标桶内估算分位点。P95 查询未加 `> 0` 过滤，无请求时各桶速率为 0，`histogram_quantile` 会返回 `NaN`（见[恢复期查询](evidence/a-local/E-07-a-recovery-after-5m.json)），表示样本不足而非 0 ms。与平均耗时一起读取时，两条查询采用同一组路由和窗口。低请求量时可结合 QPS 判断样本是否足够。
+跨 Pod 汇总每个桶以后，由 `histogram_quantile` 在目标桶内估算分位点。与平均耗时一起读取时，两条查询采用同一组路由和窗口。低请求量时可结合 QPS 判断样本是否足够。
 
 ## 总报告第 6、7 章供稿
 
