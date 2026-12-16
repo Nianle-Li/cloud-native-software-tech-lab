@@ -78,6 +78,6 @@ C 对照 `E-06-a-high-1703.json` 核实 B 留下的舍入问题：两个 API Pod
 
 因此，统一集群复测归为团队原计划中的补充验证，不作为课程交付的前置条件。上文历史记录中的“统一集群复核待完成”和“待共同核准”反映当时的内部计划，当前状态以本节为准。A/B 已完成各自范围复核，C 已完成归档与 Markdown 文档收尾；这些工作不代表实际执行过同一集群下的三组实验。
 
-GitHub 的 `main` 已合入 Lab 3 实现和初版总报告，远端 `lab3` 标签指向合并提交 `d5ed9a4`。交付修订更新了[Markdown 总报告](../lab3-report.md)和复现说明，原始实验数据可从上文证据入口核对。正式 PDF 由团队使用 VS Code 的 Markdown PDF 扩展从修订后的总报告导出，输出路径为 `docs/lab3-report.pdf`。
+Lab 3 实现和初版总报告于 `d5ed9a4` 合入 `main`。最终交付通过 `lab3` 标签定位，包括[正式报告 PDF](../lab3-report.pdf)、[Markdown 总报告](../lab3-report.md)和复现说明。正式 PDF 由团队使用 VS Code 的 Markdown PDF 扩展导出，原始实验数据见上文证据入口。
 
 任务书要求在 2026-12-20 前提交 elearning。课程平台的提交状态以团队实际提交记录为准。

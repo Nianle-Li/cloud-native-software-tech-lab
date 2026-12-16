@@ -55,9 +55,7 @@ kubectl --context kind-venue-lab2 -n venue-booking-final port-forward service/fr
 
 ## Lab 3：可观测性
 
-[报告 Markdown](docs/lab3-report.md) · [联调与交付记录](docs/lab3/integration.md)
-
-课程报告从 `docs/lab3-report.md` 导出为 `docs/lab3-report.pdf`。
+[正式报告 PDF](docs/lab3-report.pdf) · [报告 Markdown](docs/lab3-report.md) · [联调与交付记录](docs/lab3/integration.md)
 
 实验 A/C 和实验 B 分别在两个本组 Lab 2 集群执行。监控安装、访问、Dashboard 导入及实验复现见[监控环境说明](observability/README.md)。Kubernetes 清单位于 `k8s/`，其中的 [ServiceMonitor](k8s/monitoring/api-servicemonitor.yaml)复用 Lab 2 的 API Service。
 
