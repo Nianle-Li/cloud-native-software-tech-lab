@@ -4,21 +4,6 @@
 
 [项目仓库与实验原始证据](https://github.com/Nianle-Li/cloud-native-software-tech-lab)
 
-<style>
-body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 13px; line-height: 1.48; }
-h1 { font-size: 23px; line-height: 1.3; }
-table { border-collapse: collapse; width: 100%; font-size: 11px; }
-th, td { border: 1px solid #d8dee6; padding: 4px 5px; vertical-align: top; }
-thead { display: table-header-group; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-@media print {
-  figure { break-inside: avoid; margin: 12px 0; text-align: center; }
-  figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-  figure.dashboard img { max-height: 235mm; width: auto; }
-  figcaption { margin-top: 6px; }
-  td code { overflow-wrap: anywhere; }
-}
-</style>
 
 ## 1. 目标与实验范围
 
@@ -74,7 +59,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 
 
-![Lab 3 可观测性采集架构：业务调用、服务发现、指标抓取与可视化查询](lab3/architecture/observability.svg)
+<img src="lab3/architecture/observability.svg" alt="Lab 3 可观测性采集架构：业务调用、服务发现、指标抓取与可视化查询" style="zoom:67%;" />
 
 *Lab 3 可观测性采集架构。两个本组集群使用相同的逻辑拓扑，具体 context、镜像和实验时间分别见第 2.1、2.2 节。* [矢量图生成源](lab3/architecture/render-observability.py) · [Mermaid 逻辑源](lab3/architecture/observability.mmd)
 
@@ -139,7 +124,7 @@ B 在隔离集群 `kind-venue-lab3-b` 使用 Kubernetes v1.34.11、Helm release 
 
 C 在团队集群 `kind-venue-lab2`（应用 `venue-booking`，监控 `monitoring`）从源码 `2707100` 构建镜像 `venue-booking-api:lab3-c-2707100-20261214`，通过 Lab 3 overlay 同步更新 API 与 CronJob。2026-12-14 10:39:00 +08:00，API 就绪 2/2，`api-7cc5874757-6bqm4` 与 `api-7cc5874757-9r66k` 两个独立目标均为 UP，`up=1` 且 `lastError` 为空。B 对照 C 归档的 Kubernetes 和 Prometheus 输出完成复核。[团队部署步骤](../observability/README.md#部署-b-的指标版本) · [镜像信息](lab3/evidence/c-team/api-image.json) · [就绪快照](lab3/evidence/c-team/team-ready.json)
 
-![C 于 2026-12-14 10:42:34 +08:00 在团队集群采集的 Prometheus Targets，两个 API 目标均 UP](lab3/evidence/c-team/prometheus-targets.png)
+<img src="lab3/evidence/c-team/prometheus-targets.png" alt="C 于 2026-12-14 10:42:34 +08:00 在团队集群采集的 Prometheus Targets，两个 API 目标均 UP" style="zoom:67%;" />
 
 ### 3.5 指标正确性验证
 
