@@ -2,7 +2,7 @@
 
 本阶段在 Lab 2 的 Kubernetes 场地预约系统上接入 Prometheus 指标，部署 Grafana Dashboard，并完成业务负载、Kubernetes 工作负载和单 Pod 故障观测。最终提交使用 Git 标签 `lab3` 标识对应的仓库版本。
 
-**交付入口：**[实验报告](docs/lab3-report.md) · [报告 PDF](docs/lab3-report.pdf) · [监控安装与实验复现说明](observability/README.md) · [Dashboard JSON](observability/dashboards/venue-booking-lab3.json) · [负载脚本](scripts/load-test.py)。报告中的截图、时间线和原始查询保存在 [`docs/lab3/`](docs/lab3/)；源码及部署清单在本仓库。PDF 由 Markdown 报告导出，提交前应使二者内容一致。
+**交付入口：**[实验报告](docs/lab3-report.md) · [报告 PDF](docs/lab3-report.pdf) · [监控安装与实验复现说明](observability/README.md) · [Dashboard JSON](observability/dashboards/venue-booking-lab3.json) · [负载脚本](scripts/load-test.py)。报告中的截图、时间线和原始查询按[证据目录说明](docs/lab3/README.md)归档；源码及部署清单在本仓库。PDF 由 Markdown 报告导出，提交前应使二者内容一致。
 
 ## Lab 3：环境与仓库结构
 
@@ -15,7 +15,7 @@
 | Helm values 与监控安装说明 | [`observability/values.yaml`](observability/values.yaml)、[`observability/README.md`](observability/README.md) |
 | 可重新导入的 Dashboard | [`observability/dashboards/venue-booking-lab3.json`](observability/dashboards/venue-booking-lab3.json) |
 | 实验 A 负载脚本 | [`scripts/load-test.py`](scripts/load-test.py) |
-| 实验报告、架构图及证据 | [`docs/lab3-report.md`](docs/lab3-report.md)、[`docs/lab3-report.pdf`](docs/lab3-report.pdf)、[`docs/lab3/`](docs/lab3/) |
+| 实验报告、架构图及证据 | [`docs/lab3-report.md`](docs/lab3-report.md)、[`docs/lab3-report.pdf`](docs/lab3-report.pdf)、[证据目录说明](docs/lab3/README.md) |
 
 任务书示例中的 `deploy/k8s/` 对应本仓库的 `k8s/`。告警规则属于选做项，本次没有单独的 `observability/rules/`。报告第 3–5 章列出指标名称、PromQL、六类 Dashboard 面板、实验步骤、时间范围及分析。
 
@@ -64,7 +64,7 @@ container_memory_working_set_bytes{namespace="venue-booking",container!="",conta
 
 ## 提交核对
 
-任务书允许提交 Git 仓库地址或压缩包；压缩包名称为 `venue-booking-lab3-group-<组号>.zip`。提交前确认 `lab3` 标签指向包含最终报告、Dashboard JSON、部署配置和负载脚本的同一提交，Markdown 与 PDF 内容一致，并于 **2026 年 12 月 20 日**前提交至 elearning。
+任务书允许提交 Git 仓库地址或压缩包；压缩包名称为 `venue-booking-lab3-group-<组号>.zip`。提交前从最新 Markdown 重新导出 PDF，检查架构图和截图均完整显示；确认 `lab3` 标签指向包含最终报告、Dashboard JSON、部署配置和负载脚本的同一提交，并于 **2026 年 12 月 20 日**前提交至 elearning。
 
 ## Lab 2：归档
 

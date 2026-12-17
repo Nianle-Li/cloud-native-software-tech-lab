@@ -108,7 +108,7 @@ kubectl --context $ctx -n venue-booking rollout status deployment/api --timeout=
 kubectl --context $ctx apply -f k8s/monitoring/api-servicemonitor.yaml
 ```
 
-在两个终端分别转发 `19090:9090`（Prometheus）和 `13000:80`（Grafana），避免与其他本地端口冲突。Grafana 数据源 UID 为 `prometheus`；导入 [Dashboard](dashboards/venue-booking-lab3.json)时选择该数据源，命名空间变量取 `venue-booking`。本机导入后 20 条 PromQL 在负载阶段均有序列，两个 API Targets 均 UP；[实验 A/C 结果与截图](../docs/lab3-report.md#5-实验步骤结果与分析)和[联调记录](../docs/lab3/integration.md)使用这一集群。登录密码只从本机 `monitoring/lab3-grafana-admin` Secret 读取，不写入文档。
+在两个终端分别转发 `19090:9090`（Prometheus）和 `13000:80`（Grafana），避免与其他本地端口冲突。Grafana 数据源 UID 为 `prometheus`；导入 [Dashboard](dashboards/venue-booking-lab3.json)时选择该数据源，命名空间变量取 `venue-booking`。本机导入后 20 条 PromQL 在负载阶段均有序列，两个 API Targets 均 UP；[实验 A/C 结果与截图](../docs/lab3-report.md#5-实验步骤结果与分析)及[证据目录说明](../docs/lab3/README.md)标明了对应集群。登录密码只从本机 `monitoring/lab3-grafana-admin` Secret 读取，不写入文档。
 
 ### 复现实验 A/C
 
