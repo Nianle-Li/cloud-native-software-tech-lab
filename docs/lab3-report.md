@@ -4,7 +4,6 @@
 
 [项目仓库与实验原始证据](https://github.com/Nianle-Li/cloud-native-software-tech-lab)
 
-
 ## 1. 目标与实验范围
 
 在 Lab 2 场地预约系统上接入 API 与 Kubernetes 指标，通过 Prometheus 和 Grafana 观察业务请求、错误、响应时间、资源及工作负载；用正常负载实验 A、工作负载实验 B 和单 Pod 故障实验 C 验证指标与系统行为的一致性。
@@ -186,7 +185,7 @@ API 使用 B 接入的 Spring Boot Actuator 与 Micrometer 指标；指标名称
 
 Dashboard 由[构建脚本](../scripts/build-lab3-dashboard.py)生成，[导入 JSON](../observability/dashboards/venue-booking-lab3.json)含 15 个面板，覆盖任务书要求的请求量、错误、响应时间、资源使用、工作负载状态和后台任务六类。API 查询限定 `uri=~"/api/.*"`，排除 Actuator 抓取本身。请求速率和错误速率采用 `rate(...[5m])`：5 分钟内含约 20 次抓取，既能形成可计算的斜率，也能保留本次 5 分钟负载阶段的趋势；阶段边界因此会混入前一阶段的样本。平均耗时由请求总耗时增长率除以请求数增长率；P95 则先按 `le` 汇总全部 `/api/.*` 请求的直方图桶（同时跨 Pod、路由、方法和状态），再用 `histogram_quantile` 估计。P95 查询未加 `> 0` 过滤，无请求时各桶速率为 0，`histogram_quantile` 会返回 `NaN`（见[恢复期查询](lab3/evidence/a-local/E-07-a-recovery-after-5m.json)），表示样本不足而非 0 ms。5xx 比例在有业务请求时以 5xx 速率除以总请求速率；无业务请求时不将空结果误报为 0%。
 
-表 1 按面板列出实际 PromQL、含义和观察结果。`$namespace` 在两套正式实验环境中均为 `venue-booking`；Pod CPU/内存来自 cAdvisor，工作负载与后台任务来自 kube-state-metrics。实验 A 负载阶段的[20 条查询响应](lab3/evidence/a-local/E-05-a-normal-end.json)均有序列。错误速率面板采用自适应纵轴，5xx 比例面板将 0–1 的计算值显示为 0–100%。B 的排查查询按 `uri`/`status` 拆分，正式 Dashboard 错误面板按 `status` 汇总。表中数值主要来自 A 集群；实验 B 的本轮任务执行结果来自 C 集群，两者不构成同一集群的连续观测。
+表 1 列出 15 个面板的实际 PromQL、含义和观察结果；其中平均与 P95 响应时间属于同一面板的两条查询，分列两行。`$namespace` 在两套正式实验环境中均为 `venue-booking`；Pod CPU/内存来自 cAdvisor，工作负载与后台任务来自 kube-state-metrics。实验 A 负载阶段的[20 条查询响应](lab3/evidence/a-local/E-05-a-normal-end.json)均有序列。错误速率面板采用自适应纵轴，5xx 比例面板将 0–1 的计算值显示为 0–100%。B 的排查查询按 `uri`/`status` 拆分，正式 Dashboard 错误面板按 `status` 汇总。表中数值主要来自 A 集群；实验 B 的本轮任务执行结果来自 C 集群，两者不构成同一集群的连续观测。
 
 表 1　Dashboard 面板、PromQL、含义与实测结果。
 
@@ -228,9 +227,9 @@ kubectl --context kind-venue-lab2-a -n venue-booking exec lab3-a-load-client -- 
 
 图 2 将 Grafana 固定为北京时间 16:50:00–17:11:30，显示负载前空闲、两档负载和完整恢复期。截图包括请求速率、409/时段冲突、5xx 比例、平均/P95 耗时、CPU/内存及两个 API Pod 的分流。数据库 Pod 的累计重启数在该时段保持不变；其最近一次历史重启发生在本实验前，不属于本次负载故障。右端低流量时的 P95 波动不用于判断性能退化。
 
-<figure class="dashboard">
-  <img src="lab3/附件/图2-正常负载与恢复.png" alt="实验 A 四阶段 Grafana Dashboard">
-  <figcaption>图 2　实验 A 的空闲、正常负载、较高负载及恢复阶段；时间范围和命名空间显示在截图顶部。</figcaption>
+<figure class="dashboard" style="break-inside: avoid; page-break-inside: avoid; text-align: center; margin: 12px 0;">
+  <img src="lab3/附件/图2-正常负载与恢复.png" alt="实验 A 四阶段 Grafana Dashboard" style="display: block; max-width: 100%; max-height: 220mm; width: auto; height: auto; margin: 0 auto;">
+  <figcaption style="margin-top: 6px;">图 2　实验 A 的空闲、正常负载、较高负载及恢复阶段；时间范围和命名空间显示在截图顶部。</figcaption>
 </figure>
 
 | 阶段 | 北京时间（2026-12-14，+08:00） | 客户端与 Prometheus 证据 | 主要观察 |
@@ -272,9 +271,9 @@ python3 scripts/capture-lab3-c.py --label after-experiment --output-dir "$eviden
 
 图 3 为本次实验的原始全局截图，顶部显示日期、固定范围和 namespace；随后单面板图用于阅读细节。均来自 C 集群；完整来源见 [正式选图索引](lab3/evidence/c-team/report-screenshots.md)。
 
-<figure class="dashboard">
-  <img src="lab3/evidence/c-team/dashboard-smoke.png" alt="图 3 实验 B 原始 Dashboard，2026-12-14 10:27:01–10:42:01 +08:00，venue-booking">
-  <figcaption>图 3 实验 B 原始 Dashboard，2026-12-14 10:27:01–10:42:01 +08:00，venue-booking。</figcaption>
+<figure class="dashboard" style="break-inside: avoid; page-break-inside: avoid; text-align: center; margin: 12px 0;">
+  <img src="lab3/evidence/c-team/dashboard-smoke.png" alt="图 3 实验 B 原始 Dashboard，2026-12-14 10:27:01–10:42:01 +08:00，venue-booking" style="display: block; max-width: 100%; max-height: 220mm; width: auto; height: auto; margin: 0 auto;">
+  <figcaption style="margin-top: 6px;">图 3 实验 B 原始 Dashboard，2026-12-14 10:27:01–10:42:01 +08:00，venue-booking。</figcaption>
 </figure>
 
 完整图的 HTTP 面板保留纵轴修正前状态，仅用于实验 B 的时间与来源定位，不能作为 A/C 正式图。Job 成功还需核对任务名、ownerReference、日志和业务报告。
@@ -359,9 +358,9 @@ kubectl --context kind-venue-lab2-a -n venue-booking rollout status deployment/a
 
 图 9 固定北京时间 17:12:00–17:18:30，至少同时呈现可用副本、按 Pod 的请求速率和抓取状态三种独立观测；[完整 10 分钟负载图](lab3/evidence/a-local/dashboard-experiment-c-complete.png)延伸至 17:23:00。旧 Pod 的 5 分钟速率在删除后短暂保留，是滑动窗口计算结果，并不表示其仍在处理新请求。
 
-<figure class="dashboard">
-  <img src="lab3/附件/图3-单Pod故障与恢复.png" alt="实验 C 单个 API Pod 删除与恢复">
-  <figcaption>图 9　API 可用副本短暂从 2 降至 1、替代 Pod 抓取由 0 恢复为 1，存活 Pod 持续处理请求。</figcaption>
+<figure class="dashboard" style="break-inside: avoid; page-break-inside: avoid; text-align: center; margin: 12px 0;">
+  <img src="lab3/附件/图3-单Pod故障与恢复.png" alt="实验 C 单个 API Pod 删除与恢复" style="display: block; max-width: 100%; max-height: 220mm; width: auto; height: auto; margin: 0 auto;">
+  <figcaption style="margin-top: 6px;">图 9　API 可用副本短暂从 2 降至 1、替代 Pod 抓取由 0 恢复为 1，存活 Pod 持续处理请求。</figcaption>
 </figure>
 
 | 事件 | 北京时间（2026-12-14，+08:00） | 指标与辅助证据 |
