@@ -74,9 +74,9 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 
 
-![团队可观测性架构](lab3/architecture/observability.svg)
+![Lab 3 可观测性采集架构：业务调用、服务发现、指标抓取与可视化查询](lab3/architecture/observability.svg)
 
-[可编辑 Mermaid 架构源](lab3/architecture/observability.mmd)
+*Lab 3 可观测性采集架构。两个本组集群使用相同的逻辑拓扑，具体 context、镜像和实验时间分别见第 2.1、2.2 节。* [矢量图生成源](lab3/architecture/render-observability.py) · [Mermaid 逻辑源](lab3/architecture/observability.mmd)
 
 
 ServiceMonitor 不代理指标；Operator 根据其 selector 配置服务发现，Prometheus 实际分别访问 API Pod 端点。kube-state-metrics 反映控制器对象状态，cAdvisor 反映容器资源，node-exporter 反映节点资源。业务 `node-check` DaemonSet 与监控 node-exporter 是不同工作负载，需分别解释其调度数量。
